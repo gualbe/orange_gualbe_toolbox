@@ -3,6 +3,14 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.7.5 (2026-12-14)
+
+- Corregido: **SMOTE**, **File Import Pro**, **Nomogram Pro** y **Test & Score Pro** conservaban en
+  memoria el resultado de todos los cálculos anteriores, también los cancelados, hasta cerrar el
+  flujo de trabajo, así que Orange ocupaba más con cada recálculo. Ahora cada resultado se libera
+  en cuanto llega otro o se cancela su cálculo (Nomogram Pro sigue guardando los cuatro últimos,
+  para volver a ellos sin recalcular). Los resultados, el progreso y los mensajes no cambian.
+
 ## 0.7.4 (2026-11-16)
 
 - **Nomogram Pro**: correcciones.

@@ -35,7 +35,6 @@ from Orange.preprocess.preprocess import Preprocess
 from Orange.widgets import gui
 from Orange.widgets.evaluate.utils import learner_name, usable_scorers
 from Orange.widgets.settings import ContextSetting, PerfectDomainContextHandler, Setting
-from Orange.widgets.utils.concurrent import ConcurrentWidgetMixin
 from Orange.widgets.utils.itemmodels import DomainModel
 from Orange.widgets.utils.widgetpreview import WidgetPreview
 from Orange.widgets.widget import Input, Msg, MultiInput, Output, OWWidget
@@ -43,6 +42,7 @@ from Orange.widgets.widget import Input, Msg, MultiInput, Output, OWWidget
 from orangecontrib.orange_gualbe_toolbox.widgets import _tsp_engine as engine
 from orangecontrib.orange_gualbe_toolbox.widgets import _tsp_stats as st
 from orangecontrib.orange_gualbe_toolbox.widgets import _tsp_window as tw
+from orangecontrib.orange_gualbe_toolbox.widgets._concurrent import ReleasingConcurrentMixin
 
 N_FOLDS = [2, 3, 5, 10, 20]
 N_REPEATS = [2, 3, 5, 10, 20, 50, 100]
@@ -358,7 +358,7 @@ class Slot:
     outcome: Optional[engine.Outcome] = None
 
 
-class OWTestScorePro(OWWidget, ConcurrentWidgetMixin):
+class OWTestScorePro(OWWidget, ReleasingConcurrentMixin):
     name = "Test & Score Pro"
     description = ("Evalúa modelos como Test & Score y los compara con tests estadísticos "
                    "rigurosos, gráficos e informe exportable.")
@@ -463,7 +463,7 @@ class OWTestScorePro(OWWidget, ConcurrentWidgetMixin):
 
     def __init__(self):
         OWWidget.__init__(self)
-        ConcurrentWidgetMixin.__init__(self)
+        ReleasingConcurrentMixin.__init__(self)
         self.data = None
         self.test_data = None
         self.preprocessor = None

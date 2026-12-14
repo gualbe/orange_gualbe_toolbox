@@ -30,7 +30,6 @@ from Orange.data import ContinuousVariable, DiscreteVariable, StringVariable, Ta
 from Orange.data.table import get_sample_datasets_dir
 from Orange.widgets import gui
 from Orange.widgets.settings import Setting
-from Orange.widgets.utils.concurrent import ConcurrentWidgetMixin
 from Orange.widgets.utils.filedialogs import (
     OWUrlDropBase, RecentPath, RecentPathsWComboMixin,
 )
@@ -39,6 +38,7 @@ from Orange.widgets.utils.widgetpreview import WidgetPreview
 from Orange.widgets.widget import Msg, Output
 
 from orangecontrib.orange_gualbe_toolbox.widgets import _fileimport as engine
+from orangecontrib.orange_gualbe_toolbox.widgets._concurrent import ReleasingConcurrentMixin
 from orangecontrib.orange_gualbe_toolbox.widgets._fileimport import (
     ATTRIBUTE, AUTO, CATEGORICAL, CLASS, DATE, HEADER_AUTO, HEADER_NONE, META, NUMERIC,
     SKIP, TEXT, ColumnChoice, Downloaded, ImportCancelled, ImportFailure, Loaded,
@@ -459,7 +459,7 @@ class StatTile(QWidget):
         layout.addWidget(caption_label)
 
 
-class OWFileImport(OWUrlDropBase, RecentPathsWComboMixin, ConcurrentWidgetMixin):
+class OWFileImport(OWUrlDropBase, RecentPathsWComboMixin, ReleasingConcurrentMixin):
     # Solo cambia el nombre visible: la clase y el módulo siguen igual para que los workflows
     # guardados con el antiguo «File Import» se abran con sus ajustes.
     name = "File Import Pro"
@@ -506,7 +506,7 @@ class OWFileImport(OWUrlDropBase, RecentPathsWComboMixin, ConcurrentWidgetMixin)
     def __init__(self):
         super().__init__()
         RecentPathsWComboMixin.__init__(self)
-        ConcurrentWidgetMixin.__init__(self)
+        ReleasingConcurrentMixin.__init__(self)
         self.setAcceptDrops(True)
         self._temp_dir = None
         self._download = None

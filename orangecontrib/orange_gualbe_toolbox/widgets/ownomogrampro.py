@@ -24,11 +24,11 @@ from Orange.base import Model
 from Orange.data import ContinuousVariable, DiscreteVariable, Domain, StringVariable, Table
 from Orange.widgets import gui
 from Orange.widgets.settings import Setting
-from Orange.widgets.utils.concurrent import ConcurrentWidgetMixin
 from Orange.widgets.utils.widgetpreview import WidgetPreview
 from Orange.widgets.widget import AttributeList, Input, Msg, OWWidget, Output
 
 from orangecontrib.orange_gualbe_toolbox.widgets import _nomo_engine as E
+from orangecontrib.orange_gualbe_toolbox.widgets._concurrent import ReleasingConcurrentMixin
 
 SORTS = ("Orden original", "Nombre", "Rango de puntos", "Importancia en los datos",
          "Contribución a la instancia")
@@ -245,7 +245,7 @@ class Row:
         return float(np.interp(pos.x(), xs, vs))
 
 
-class OWNomogramPro(OWWidget, ConcurrentWidgetMixin):
+class OWNomogramPro(OWWidget, ReleasingConcurrentMixin):
     name = "Nomogram Pro"
     description = ("Nomograma de cualquier modelo de clasificación o regresión: exacto "
                    "para los modelos aditivos y aproximado, con su fidelidad, para el "
@@ -308,7 +308,7 @@ class OWNomogramPro(OWWidget, ConcurrentWidgetMixin):
 
     def __init__(self):
         OWWidget.__init__(self)
-        ConcurrentWidgetMixin.__init__(self)
+        ReleasingConcurrentMixin.__init__(self)
         self.model = None
         self.data = None
         self.instance_data = None

@@ -20,10 +20,11 @@ from AnyQt.QtWidgets import QFrame, QScrollArea, QSizePolicy, QWidget
 from Orange.data import Table
 from Orange.widgets import gui
 from Orange.widgets.settings import Setting
-from Orange.widgets.utils.concurrent import ConcurrentWidgetMixin
 from Orange.widgets.utils.state_summary import format_summary_details
 from Orange.widgets.utils.widgetpreview import WidgetPreview
 from Orange.widgets.widget import Input, Msg, OWWidget, Output
+
+from orangecontrib.orange_gualbe_toolbox.widgets._concurrent import ReleasingConcurrentMixin
 
 STRATEGIES = (
     "Igualar todas a la clase mayoritaria",
@@ -408,7 +409,7 @@ class BalanceChart(QWidget):
         self.setToolTip(text)
 
 
-class OWSmote(OWWidget, ConcurrentWidgetMixin):
+class OWSmote(OWWidget, ReleasingConcurrentMixin):
     name = "SMOTE"
     description = ("Balancea las clases generando instancias sintéticas de las "
                    "clases minoritarias (SMOTE, SMOTENC o SMOTEN).")
@@ -476,7 +477,7 @@ class OWSmote(OWWidget, ConcurrentWidgetMixin):
 
     def __init__(self):
         OWWidget.__init__(self)
-        ConcurrentWidgetMixin.__init__(self)
+        ReleasingConcurrentMixin.__init__(self)
         self.data = None
         self._counts = None
         self._targets = None
