@@ -229,13 +229,23 @@ Antes de tocar widgets, ayuda o empaquetado lee
   relativa 1e-7); si falla, pasa a aproximado.
 - Puntuación exacta de la clase c: raw_c − media de las demás (con dos clases, el log-odds). El link
   a probabilidad es logístico exacto con dos clases (se ajusta a·s + b y se comprueba); si no, una
-  calibración isotónica aproximada, y con más de dos clases solo si su error medio es ≤ 0,05 (si no,
-  el pie muestra la puntuación). Sin probabilidades (hinge, LinearSVC): puntuación de decisión.
+  calibración isotónica aproximada, y con más de dos clases solo si es buena en casi todas las filas
+  (error medio ≤ 0,05, percentil 95 ≤ 0,10 y máximo ≤ 0,25; si no, el pie muestra la puntuación).
+  Nada que no sea finito se presenta como exacto. Sin probabilidades (hinge, LinearSVC): puntuación
+  de decisión.
 - Modo aproximado: dependencia parcial y ajuste aditivo directo (P-spline con penalización de
   segundas diferencias y λ elegido en un 30 % apartado: el más fuerte a menos de un 5 % del mejor),
   en probabilidad y en log-odds. Automático = el de menor error medio, con un 5 % de ventaja para la
-  dependencia parcial. Las filas de la dependencia parcial se ajustan a un presupuesto de 8 s según
-  lo que tarda el modelo en predecir; el ajuste aditivo, como mucho 1.200 columnas.
+  dependencia parcial. Los dos se miden en las mismas filas apartadas. El ajuste aditivo, como mucho
+  1.200 columnas.
+- El nomograma es repetible: la muestra es al azar con semilla fija y no depende del orden de las
+  filas (`canonical_order`), y ni las filas de fondo de la dependencia parcial (unas 100.000
+  predicciones) ni el tamaño de los trozos dependen del reloj. Solo un modelo que pasaría de 40 s usa
+  menos filas, con aviso. No volver a un presupuesto de tiempo (0.7.2 y 0.7.4).
+- El modelo predice por trozos en un hilo aparte y se comprueba cada 50 ms si hay que parar.
+- Datos de referencia: con menos de 20 filas o sin valores conocidos se usan los del entrenamiento, y
+  se avisa. Las categorías raras llevan filas aparte, solo para estimar su efecto.
+- Contributions: solo los atributos mostrados tienen puntos; fila Base + contribuciones = puntuación.
 - La predicción mostrada es siempre la del modelo real; aviso si la suma se aleja (en aproximado,
   más de máx(0,05, 2·error medio) en probabilidad o máx(10 % de la desviación, 2·error medio) en
   regresión). Fidelidad alta con R² ≥ 0,95, media ≥ 0,8, baja por debajo (aviso).
@@ -246,6 +256,34 @@ Antes de tocar widgets, ayuda o empaquetado lee
 - Clase por defecto: la positiva en las binarias («1», «yes», «sí»…; si no, la segunda).
 - La escena se redibuja entera al cambiar la vista y solo su parte dinámica al mover un valor; el
   arrastre lo gestiona la vista (no los items, que se recrean). El ancho reserva la barra vertical.
+
+### Tareas en segundo plano (0.7.5)
+
+- Los widgets con tareas heredan de `ReleasingConcurrentMixin` (`_concurrent.py`), no de
+  `ConcurrentWidgetMixin`: el de Orange conserva en memoria todos los resultados anteriores.
+
+### Workflows de ejemplo (0.8.0)
+
+- Cuatro, en `orangecontrib/orange_gualbe_toolbox/tutorials/`, con sus datos al lado. No se editan a
+  mano: se describen en `assets/generar_ejemplos.py`, que los monta con los widgets reales. Se
+  generan con Orange.app (3.40): generados con la 3.41 no se abrirían bien en la 3.40.
+- Los datos son copias exactas de los de `manual/datos/` (lo comprueba un test).
+- Las notas dan cifras: `comprueba_contenido`, en `tests/test_ejemplos.py`, las contrasta. Si cambia
+  un widget, regenera los ejemplos y repite sus capturas (`--imagenes`; ver el manual).
+
+## Manual de usuario
+
+Word y PDF en `manual/`; web en `docs/`, que publica GitHub Pages en
+https://gualbe.github.io/orange_gualbe_toolbox/. Ojo: `doc/` es la ayuda de Orange y sí va en el
+paquete; `manual/` y `docs/` no. Cómo se rehace todo: `manual/fuentes/LEEME.md`.
+
+- El texto está una sola vez, en `manual/fuentes/capitulos.py`, escrito con piezas (`P`, `T`, `FIG`…)
+  que `wdoc.py` convierte en Word y `manual_web.py` en HTML. La web añade la ayuda completa
+  (`doc/widgets/*.rst`) y los cuatro ejemplos con su descarga.
+- `montar.sh` lo monta y lo comprueba en una carpeta temporal; con `--guardar`, sustituye lo del
+  repo. `montar.sh --web --guardar` rehace solo la web. No edites a mano el Word ni `docs/`.
+- Las cifras y capturas salen de ejecutar los ejercicios en Orange 3.40 (`capturas.sh`). Si cambia el
+  comportamiento de un widget, repite los suyos.
 
 ## Widgets
 
@@ -269,6 +307,8 @@ código distinto de 0 si algo falla. `probar.sh` lanza los tests solo en Orange.
 para Orange-Gualbe.app, ejecuta a mano
 `PYTHONNOUSERSITE=1 PYTHONPATH=$PWD /Applications/Orange-Gualbe.app/Contents/MacOS/python tests/test_<widget>.py`.
 Las capturas de la ayuda y el README se regeneran con `assets/generar_imagenes.py`.
+`tests/comprobar_wheel_ejemplos.py <wheel>` no lo lanza `probar.sh`: comprueba que Orange encuentra y
+abre los ejemplos desde el paquete.
 
 ## Ficheros comunes con los otros add-ons
 
@@ -276,14 +316,19 @@ Iguales en todos salvo el nombre del paquete: `.github/workflows/publish.yml`,
 `.gitignore`, `LICENSE`, `doc/conf.py` (salvo idioma y estáticos), la estructura de
 `pyproject.toml` y la cabecera de `widgets/__init__.py` (`WIDGET_HELP_PATH`). Si un
 cambio toca uno de ellos, dilo en el informe a la coordinadora.
+Otros no se cambian aquí, se copian: `assets/ejemplos_lienzo.py` y
+`tests/comprobar_wheel_ejemplos.py`, de `../orange-hub/plantilla/`, y el generador de la web,
+`manual/fuentes/web/`, entero desde `../orange_gualbe_fs` (si le falta algo, se pide a su sesión).
 `../orange-hub/scripts/comparar.sh <ruta>` muestra cuánto difiere.
 
 ## Cierre obligatorio de cada mantenimiento
 
 Skill `orange-release`. En resumen: pruebas en verde → `version` en
-`pyproject.toml` (parche para correcciones, menor para funciones nuevas) →
+`pyproject.toml` (parche para correcciones, menor para funciones nuevas), en `CITATION.cff` y en la
+cita del README →
 sección `## X.Y.Z (AAAA-MM-DD)` en `CHANGELOG.md` → si cambia un widget, su ayuda y
-el README → commit en `main` («Descripción (X.Y.Z)») →
+el README → `manual/fuentes/montar.sh --web --guardar`, porque la web lleva la ayuda y la
+versión (si cambia el texto del manual, sin `--web`) → commit en `main` («Descripción (X.Y.Z)») →
 `../orange-hub/scripts/publicar.sh .` (push, release `vX.Y.Z`, CI a PyPI e
 instalación en Orange.app y Orange-Gualbe.app). Los cambios que solo afectan al
 repo no necesitan versión nueva.
