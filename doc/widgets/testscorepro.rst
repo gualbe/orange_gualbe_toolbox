@@ -104,10 +104,13 @@ final del grupo.
    :widths: 33 33 34
 
    * - .. image:: ../../assets/ventana_creciente.png
+          :alt: Ventana creciente: el entrenamiento empieza siempre en el mismo sitio y es más largo en cada iteración
           :width: 100%
      - .. image:: ../../assets/ventana_deslizante.png
+          :alt: Ventana deslizante: el entrenamiento conserva su tamaño y avanza en cada iteración
           :width: 100%
      - .. image:: ../../assets/ventana_con.png
+          :alt: Ventana con hueco y con un paso mayor que el test: quedan filas sin usar entre el entrenamiento y el test, y entre un test y el siguiente
           :width: 100%
    * - **Creciente**: el entrenamiento empieza siempre en el mismo sitio y crece con cada iteración.
        Aprovecha toda la historia.
@@ -156,7 +159,7 @@ Pestañas
 
 - **Puntuaciones**: tabla ordenable con el mejor valor de cada métrica resaltado. Elige
   las columnas en **Métricas visibles**.
-- **Ventanas**, **Iteraciones** y **Horizontes**: solo con la ventana deslizante (ver más abajo).
+- **Ventanas**, **Iteraciones** y **Horizontes**: solo con la ventana deslizante (ver más arriba).
 - **Comparación**: cada punto es una partición, el rombo el valor global y la barra el
   intervalo de confianza.
 - **Rangos**: diagrama de diferencias críticas. Los modelos unidos por una barra no se

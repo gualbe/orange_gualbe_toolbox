@@ -13,6 +13,9 @@ Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
   3. SMOTE solo en el entrenamiento, comparado con no usarlo, con **SMOTE** y **Test & Score Pro**;
   4. predecir una serie temporal a uno, dos y tres meses vista, con la ventana deslizante de
      **Test & Score Pro**.
+- Nuevo: el manual de usuario, también en la web, con buscador:
+  <https://gualbe.github.io/orange_gualbe_toolbox/>. Tiene una página por widget, con su ayuda
+  completa, y otra por ejercicio, y permite descargar los datos y los cuatro ejemplos.
 
 ## 0.7.5 (2026-12-14)
 

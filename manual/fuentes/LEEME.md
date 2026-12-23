@@ -1,7 +1,8 @@
 # Fuentes del manual
 
-Programas y capturas con los que se hacen `../Manual_Toolbox_Gualbe.docx` y `.pdf`. Hacen falta un
-Mac con LibreOffice y un Python con los paquetes de `requisitos.txt` (python-docx, Pillow y PyMuPDF).
+Programas y capturas con los que se hacen `../Manual_Toolbox_Gualbe.docx` y `.pdf`, y la versión web,
+`docs/` en la raíz del repositorio (no es `doc/`, la ayuda de Orange). Hacen falta un Mac con
+LibreOffice y un Python con los paquetes de `requisitos.txt` (python-docx, Pillow, PyMuPDF y docutils).
 Para repetir capturas, además, Orange.app. Desde esta carpeta, la primera vez:
 
 ```bash
@@ -11,12 +12,18 @@ export MANUAL_PYTHON=~/venv-manual/bin/python
 
 ## Cambiar el texto
 
-1. Edite `manual.py`.
-2. Ejecute `./montar.sh` y revise `manual.pdf` y las miniaturas `pag/hoja*.png` en la carpeta
-   temporal que indica al terminar.
-3. Si está bien, `./montar.sh --guardar` sustituye el Word y el PDF del manual.
+1. Edite `capitulos.py`: de él salen el Word, el PDF y la web. La portada y el índice del Word están
+   en `manual.py`, y lo que solo tiene la web (portada y tarjetas), en `manual_web.py`.
+2. Ejecute `./montar.sh` y revise, en la carpeta temporal que indica al terminar, `manual/`, las
+   miniaturas `pag/hoja*.png` y la web, `docs/index.html`.
+3. Si está bien, `./montar.sh --guardar` sustituye el Word, el PDF y `docs/`.
 
-Los cambios hechos a mano en el Word se pierden al guardar: páselos antes a `manual.py`.
+Si solo cambia la ayuda (`doc/widgets/*.rst`) o un workflow de ejemplo, que la web también incluye,
+basta con `./montar.sh --web --guardar`: el Word y el PDF no se tocan.
+
+Los cambios hechos a mano en el Word o en `docs/` se pierden al guardar. `montar.sh` comprueba que la
+web tiene todo el texto y las figuras del Word, los enlaces, el buscador y las descargas, y no guarda
+nada si algo falla. Aun así, mire las páginas cambiadas, también con la ventana estrecha.
 
 ## Repetir capturas
 
@@ -43,11 +50,16 @@ el tiempo de cálculo: la frase «tarda N veces menos» de Test & Score Pro (`e6
 - `arnes.py`, `comun.py`, `prep.py`, `ts.py` y `nm.py`: montan los flujos por código, manejan los
   widgets y hacen las capturas.
 - `imagenes.py`: recorta y numera las capturas de `cap/`. `wdoc.py`: piezas del Word.
+  `manual_web.py`: las mismas piezas para la web, más la ayuda completa y los ejemplos.
   `paginas.py`: números de página del índice y miniaturas. Los llama `montar.sh`.
 - `crear_datos.py <carpeta>`: genera los ficheros de `../datos/`; da siempre los mismos datos. Se
   ejecuta con el Python de Orange y necesita el add-on Timeseries.
+- `web/`: el generador de la web, común a todos los add-ons `orange_gualbe_*`. No se cambia aquí:
+  se copia entero de `orange_gualbe_fs` (vea `web/LEEME.md`).
 
-La captura `cap/ejemplo2.png` es la del segundo ejemplo de Help → Example Workflows, dibujada con
-`assets/generar_ejemplos.py --imagenes <carpeta>`.
+Las capturas `cap/ejemplo1.png` a `ejemplo4.png` son las de los cuatro ejemplos de Help → Example
+Workflows, dibujadas con `assets/generar_ejemplos.py --imagenes <carpeta>`. El Word solo usa la 2.
 
-Al publicar una versión nueva del add-on, cambie también el número de versión en `manual.py`.
+Al publicar una versión nueva del add-on, cambie también el número de versión en `manual.py` y,
+si ha repetido los ejercicios con ella, en el recuadro «Sobre los resultados» de `capitulos.py`. La
+web toma el suyo de `pyproject.toml`.

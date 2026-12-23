@@ -115,6 +115,11 @@ def T(cab, filas, anchos, tam=9.5):
                 rico(p, x, tam=tam)
                 if len(filas) <= 9 and i < len(filas): p.paragraph_format.keep_with_next = True
     aire(8); return t
+def CODIGO(*lineas):
+    t = tabla_base(1, 1, [ANCHO]); bordes(t); margenes(t, 90, 140); sombra(t.cell(0, 0), "F3F4F7")
+    for k, x in enumerate(lineas):
+        q = t.cell(0, 0).paragraphs[0] if k == 0 else t.cell(0, 0).add_paragraph(); q.paragraph_format.space_after = Pt(1); rico(q, f"`{x}`", tam=9.5)
+    aire(8)
 CAJAS = {"consejo": ("Consejo", "2E7D4F", "EDF7F0"), "atencion": ("Atención", "C2410C", "FDF1EA"), "comprueba": ("Comprueba el resultado", "1D5FA8", "EBF3FB"), "reto": ("Reto", MORADO, "F1EFFC"), "idea": ("Qué has aprendido", "5B6270", "F3F4F7")}
 def caja(tipo, *textos, titulo=None):
     n, col, fondo = CAJAS[tipo]; t = tabla_base(1, 1, [ANCHO]); bordes(t, left=(36, col)); margenes(t, 100, 180); c = t.cell(0, 0); sombra(c, fondo)

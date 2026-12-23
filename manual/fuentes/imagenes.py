@@ -27,7 +27,7 @@ def recorta_blanco(ent):
     if i.width > 1900: i = i.resize((1900, int(i.height * 1900 / i.width)), Image.LANCZOS)
     i.save(f"{FIG}/{ent}.png", optimize=True)
 for n in (1, 3, 4, 5, 6, 7, 8, 9, 10, 11): recorta_blanco(f"e{n}_flujo")
-recorta_blanco("ejemplo2")
+for n in (1, 2, 3, 4): recorta_blanco(f"ejemplo{n}")
 fig("dialogo", "dialogo_enlaces", marco=True)
 fig("smote_idea", "smote_idea", marco=False)
 fig("e1_mal", "e1_mal", crop=(0, 0, 1, .515), caja=[(.313, .221, .627, .505)])

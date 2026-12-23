@@ -23,7 +23,10 @@ pip install orange_gualbe_toolbox
 ## Manual de usuario
 
 Manual práctico y visual en español, con diez ejercicios paso a paso y un caso completo:
-[PDF](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.pdf) · [Word](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.docx).
+
+- [Manual en la web](https://gualbe.github.io/orange_gualbe_toolbox/), con buscador, la ayuda
+  completa de cada widget y los ejemplos para descargar
+- [PDF](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.pdf) · [Word](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.docx)
 
 Archivos de los ejercicios:
 [clientes_telecom.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/clientes_telecom.csv),
@@ -213,6 +216,11 @@ Orange.app:
 ```bash
 python assets/generar_ejemplos.py
 ```
+
+El manual (`manual/`, Word y PDF) y su versión web (`docs/`, que publica GitHub Pages) salen del
+mismo texto con `manual/fuentes/montar.sh`; lo explica
+[`manual/fuentes/LEEME.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/manual/fuentes/LEEME.md).
+No confundas `docs/` con `doc/`, la ayuda de los widgets.
 
 ## Licencia y autoría
 
