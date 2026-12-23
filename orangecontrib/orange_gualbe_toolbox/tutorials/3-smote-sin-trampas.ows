@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Toolbox Gualbe 3: SMOTE solo en el entrenamiento" description="Compara el mismo modelo entrenado con y sin SMOTE, midiendo siempre con clientes reales que no ha visto.">
+	<nodes>
+		<node id="0" name="File Import Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owfileimport.OWFileImport" project_name="orange_gualbe_toolbox" version="" title="Clientes" position="(80, 250)" />
+		<node id="1" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="Apartar el 30 %" position="(230, 250)" />
+		<node id="2" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="Rellenar huecos" position="(400, 110)" />
+		<node id="3" name="SMOTE" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owsmote.OWSmote" project_name="orange_gualbe_toolbox" version="" title="SMOTE" position="(570, 110)" />
+		<node id="4" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="Logistic Regression" position="(570, 410)" />
+		<node id="5" name="Test &amp; Score Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owtestscorepro.OWTestScorePro" project_name="orange_gualbe_toolbox" version="" title="Con SMOTE" position="(760, 180)" />
+		<node id="6" name="Test &amp; Score Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owtestscorepro.OWTestScorePro" project_name="orange_gualbe_toolbox" version="" title="Sin SMOTE" position="(760, 340)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="1" sink_node_id="2" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="2" source_node_id="2" sink_node_id="3" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" source_channel_id="preprocessed_data" sink_channel_id="data" />
+		<link id="3" source_node_id="3" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="4" source_node_id="1" sink_node_id="6" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="train_data" />
+		<link id="5" source_node_id="1" sink_node_id="5" source_channel="Remaining Data" sink_channel="Test Data" enabled="true" source_channel_id="remaining_data" sink_channel_id="test_data" />
+		<link id="6" source_node_id="1" sink_node_id="6" source_channel="Remaining Data" sink_channel="Test Data" enabled="true" source_channel_id="remaining_data" sink_channel_id="test_data" />
+		<link id="7" source_node_id="4" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="8" source_node_id="4" sink_node_id="6" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(40, 20, 290, 130)" font-family="Helvetica" font-size="14">Primero se aparta el 30 % de los clientes, todos reales. SMOTE solo ve el resto: si creara filas a partir de todos, el resultado saldría inflado.</text>
+		<text id="1" type="text/plain" rect="(640, 20, 270, 110)" font-family="Helvetica" font-size="14">SMOTE iguala las clases del entrenamiento: de 56 bajas pasa a 224, tantas como clientes que siguen.</text>
+		<text id="2" type="text/plain" rect="(40, 350, 400, 130)" font-family="Helvetica" font-size="14">Abre los dos Test &amp; Score Pro y compara Recall, la parte de las bajas que se detecta. La regresión logística pasa de 3 a 12 de las 24. A cambio hay más falsas alarmas: los aciertos (CA) bajan de 0,767 a 0,725.</text>
+		<text id="3" type="text/plain" rect="(640, 440, 270, 90)" font-family="Helvetica" font-size="14">Son solo 24 bajas y un único reparto: toma las cifras como orientación.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV+AEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
+Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
+B3JlbHBhdGiUjBRjbGllbnRlc190ZWxlY29tLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
+ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
+cmNlX2NvbmZpZ3OUfZSMFGNsaWVudGVzX3RlbGVjb20uY3N2lH2UKIwHb3B0aW9uc5R9lCiMCXNr
+aXBfcm93c5RLAowJbmFfdmFsdWVzlIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARh
+bHRhlH2UjARyb2xllIwEbWV0YZRzjAhhYmFuZG9ub5R9lGgkjAVjbGFzc5RzjAZjaXVkYWSUfZRo
+JIwEc2tpcJRzdXVzjAtzb3VyY2Vfa2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsB
+dS4=
+</properties>
+		<properties node_id="1" format="literal">{'compatibility_mode': False, 'controlAreaVisible': True, 'number_of_folds': 10, 'replacement': False, 'sampleSizeNumber': 1, 'sampleSizePercentage': 70, 'sampleSizeSqlPercentage': 0.1, 'sampleSizeSqlTime': 1, 'sampling_type': 0, 'savedWidgetGeometry': None, 'selectedFold': 1, 'sql_dl': False, 'stratify': True, 'use_seed': True, '__version__': 2}</properties>
+		<properties node_id="2" format="literal">{'autocommit': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'storedsettings': {'name': '', 'preprocessors': [('orange.preprocess.impute', {'method': 2})]}, '__version__': 2}</properties>
+		<properties node_id="3" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'k_neighbors': 5, 'random_seed': 42, 'savedWidgetGeometry': None, 'strategy_index': 0, 'target_percent': 80, '__version__': 1}</properties>
+		<properties node_id="4" format="literal">{'C_index': 61, 'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'learner_name': '', 'penalty_type': 1, 'savedWidgetGeometry': None, '__version__': 2}</properties>
+		<properties node_id="5" format="pickle">gASV+AQAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwLYWxwaGFfaW5kZXiUSwGMEWNvbXBhcmlz
+b25fbWV0cmljlIwGUmVjYWxslIwSY29udHJvbEFyZWFWaXNpYmxllIiMEWNvcnJlY3Rpb25fbWV0
+aG9klIwEaG9sbZSMC2N1cnJlbnRfdGFilEsAjA1jdl9zdHJhdGlmaWVklIiMDGRldGFpbHNfdGVz
+dJSMAJSMCmRtX2hvcml6b26USwCMDmhpZGRlbl9tZXRyaWNzlF2UjAttYXRyaXhfdGVzdJRoC4wH
+bl9mb2xkc5RLA4wJbl9yZXBlYXRzlEsDjA9wYXJhbGxlbF9tb2RlbHOUiIwLcmFuZG9tX3NlZWSU
+SyqMCnJlc2FtcGxpbmeUSwWMCXJvcGVfYXV0b5SIjApyb3BlX3ZhbHVllEc/hHrhR64Ue4wLc2Ft
+cGxlX3NpemWUSwmME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowSc2h1ZmZsZV9zdHJhdGlmaWVklIiM
+DndpbmRvd19hZHZhbmNllEsAjA93aW5kb3dfZW5kX21vZGWUSwCMCndpbmRvd19nYXCUSwCME3dp
+bmRvd19pbml0aWFsX21vZGWUSwCMFndpbmRvd19pbml0aWFsX3BlcmNlbnSUSzKME3dpbmRvd19p
+bml0aWFsX3Jvd3OUS2SMC3dpbmRvd19sYXN0lEsAjBV3aW5kb3dfbWF4X2l0ZXJhdGlvbnOUS8iM
+EHdpbmRvd19taW5fdHJhaW6USwqMEXdpbmRvd19zdGFydF9tb2RllEsAjBB3aW5kb3dfc3RhcnRf
+cm93lEsBjAt3aW5kb3dfc3RlcJRLCowQd2luZG93X3N0ZXBfc2FtZZSIjAt3aW5kb3dfdGVzdJRL
+CowQd2luZG93X3RpbWVfdW5pdJRLA4wLd2luZG93X3VuaXSUSwCMC19fdmVyc2lvbl9flEsCjBBj
+b250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGU
+fZQojAZ2YWx1ZXOUfZQojA9jbGFzc19zZWxlY3Rpb26UjANTw62USv////+GlIwMZm9sZF9mZWF0
+dXJllE5K/v///4aUjBVmb2xkX2ZlYXR1cmVfc2VsZWN0ZWSUiUr+////hpSMDmhvcml6b25fdGFy
+Z2V0lGgLSv////+GlIwPd2luZG93X2VuZF9kYXRllEdB2pn8QAAAAEr+////hpSME3dpbmRvd19p
+bml0aWFsX2RhdGWUR0HZxWZgAAAASv7///+GlIwRd2luZG93X3N0YXJ0X2RhdGWUR0HXXBQAAAAA
+Sv7///+GlIwPd2luZG93X3RpbWVfdmFylIwEYWx0YZRLaIaUaCpLAnWMCmF0dHJpYnV0ZXOUKIwR
+YW50aWfDvGVkYWRfbWVzZXOUSwKGlIwIY29udHJhdG+USwGGlIwFY3VvdGGUSwKGlIwQbGxhbWFk
+YXNfc29wb3J0ZZRLAoaUjApjb25zdW1vX2dilEsChpSMD2ZhY3R1cmFfZGlnaXRhbJRLAYaUdJSM
+BW1ldGFzlIwHY8OzZGlnb5RLA4aUjAZub21icmWUSwOGlGhESwSGlIeUjApjbGFzc192YXJzlIwI
+YWJhbmRvbm+USwGGlIWUjAR0aW1llEsAdWJhdS4=
+</properties>
+		<properties node_id="6" format="pickle">gASV+AQAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwLYWxwaGFfaW5kZXiUSwGMEWNvbXBhcmlz
+b25fbWV0cmljlIwGUmVjYWxslIwSY29udHJvbEFyZWFWaXNpYmxllIiMEWNvcnJlY3Rpb25fbWV0
+aG9klIwEaG9sbZSMC2N1cnJlbnRfdGFilEsAjA1jdl9zdHJhdGlmaWVklIiMDGRldGFpbHNfdGVz
+dJSMAJSMCmRtX2hvcml6b26USwCMDmhpZGRlbl9tZXRyaWNzlF2UjAttYXRyaXhfdGVzdJRoC4wH
+bl9mb2xkc5RLA4wJbl9yZXBlYXRzlEsDjA9wYXJhbGxlbF9tb2RlbHOUiIwLcmFuZG9tX3NlZWSU
+SyqMCnJlc2FtcGxpbmeUSwWMCXJvcGVfYXV0b5SIjApyb3BlX3ZhbHVllEc/hHrhR64Ue4wLc2Ft
+cGxlX3NpemWUSwmME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowSc2h1ZmZsZV9zdHJhdGlmaWVklIiM
+DndpbmRvd19hZHZhbmNllEsAjA93aW5kb3dfZW5kX21vZGWUSwCMCndpbmRvd19nYXCUSwCME3dp
+bmRvd19pbml0aWFsX21vZGWUSwCMFndpbmRvd19pbml0aWFsX3BlcmNlbnSUSzKME3dpbmRvd19p
+bml0aWFsX3Jvd3OUS2SMC3dpbmRvd19sYXN0lEsAjBV3aW5kb3dfbWF4X2l0ZXJhdGlvbnOUS8iM
+EHdpbmRvd19taW5fdHJhaW6USwqMEXdpbmRvd19zdGFydF9tb2RllEsAjBB3aW5kb3dfc3RhcnRf
+cm93lEsBjAt3aW5kb3dfc3RlcJRLCowQd2luZG93X3N0ZXBfc2FtZZSIjAt3aW5kb3dfdGVzdJRL
+CowQd2luZG93X3RpbWVfdW5pdJRLA4wLd2luZG93X3VuaXSUSwCMC19fdmVyc2lvbl9flEsCjBBj
+b250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGU
+fZQojAZ2YWx1ZXOUfZQojA9jbGFzc19zZWxlY3Rpb26UjANTw62USv////+GlIwMZm9sZF9mZWF0
+dXJllE5K/v///4aUjBVmb2xkX2ZlYXR1cmVfc2VsZWN0ZWSUiUr+////hpSMDmhvcml6b25fdGFy
+Z2V0lGgLSv////+GlIwPd2luZG93X2VuZF9kYXRllEdB2pn8QAAAAEr+////hpSME3dpbmRvd19p
+bml0aWFsX2RhdGWUR0HZxWZgAAAASv7///+GlIwRd2luZG93X3N0YXJ0X2RhdGWUR0HXXBQAAAAA
+Sv7///+GlIwPd2luZG93X3RpbWVfdmFylIwEYWx0YZRLaIaUaCpLAnWMCmF0dHJpYnV0ZXOUKIwR
+YW50aWfDvGVkYWRfbWVzZXOUSwKGlIwIY29udHJhdG+USwGGlIwFY3VvdGGUSwKGlIwQbGxhbWFk
+YXNfc29wb3J0ZZRLAoaUjApjb25zdW1vX2dilEsChpSMD2ZhY3R1cmFfZGlnaXRhbJRLAYaUdJSM
+BW1ldGFzlIwHY8OzZGlnb5RLA4aUjAZub21icmWUSwOGlGhESwSGlIeUjApjbGFzc192YXJzlIwI
+YWJhbmRvbm+USwGGlIWUjAR0aW1llEsAdWJhdS4=
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

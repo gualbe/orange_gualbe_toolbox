@@ -3,6 +3,17 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.8.0 (2026-12-23)
+
+- Nuevo: cuatro workflows de ejemplo en **Help → Example Workflows**, con sus datos incluidos y notas
+  que dicen qué mirar:
+  1. importar un CSV difícil y un Excel con varias hojas, y corregir ciudades mal escritas, con
+     **File Import Pro** y **Data Table Pro**;
+  2. por qué se marcharía un cliente, con **Nomogram Pro**;
+  3. SMOTE solo en el entrenamiento, comparado con no usarlo, con **SMOTE** y **Test & Score Pro**;
+  4. predecir una serie temporal a uno, dos y tres meses vista, con la ventana deslizante de
+     **Test & Score Pro**.
+
 ## 0.7.5 (2026-12-14)
 
 - Corregido: **SMOTE**, **File Import Pro**, **Nomogram Pro** y **Test & Score Pro** conservaban en

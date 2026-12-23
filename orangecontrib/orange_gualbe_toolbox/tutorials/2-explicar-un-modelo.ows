@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Toolbox Gualbe 2: por qué se marcharía este cliente" description="Nomogram Pro explica una regresión logística que predice qué clientes de una compañía telefónica (datos ficticios) se dan de baja.">
+	<nodes>
+		<node id="0" name="File Import Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owfileimport.OWFileImport" project_name="orange_gualbe_toolbox" version="" title="Clientes" position="(100, 200)" />
+		<node id="1" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="Logistic Regression" position="(290, 120)" />
+		<node id="2" name="Nomogram Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.ownomogrampro.OWNomogramPro" project_name="orange_gualbe_toolbox" version="" title="Nomogram Pro" position="(480, 200)" />
+		<node id="3" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Contribuciones" position="(670, 200)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="1" sink_node_id="2" source_channel="Model" sink_channel="Model" enabled="true" source_channel_id="model" sink_channel_id="model" />
+		<link id="3" source_node_id="2" sink_node_id="3" source_channel="Contributions" sink_channel="Data" enabled="true" source_channel_id="contributions" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(60, 20, 330, 90)" font-family="Helvetica" font-size="14">Clientes ficticios de una compañía telefónica. La ciudad se omite al importar, porque aún está sin limpiar (ejemplo 1).</text>
+		<text id="1" type="text/plain" rect="(430, 20, 340, 110)" font-family="Helvetica" font-size="14">Abre Nomogram Pro: cada dato suma puntos. Con 3 meses de antigüedad, contrato mensual y 4 llamadas a soporte, el riesgo de baja es del 76 %.</text>
+		<text id="2" type="text/plain" rect="(60, 290, 330, 90)" font-family="Helvetica" font-size="14">Arrastra llamadas_soporte de 4 a 1: el riesgo baja al 41 %. Con contrato de dos años, además, al 8 %.</text>
+		<text id="3" type="text/plain" rect="(430, 290, 340, 110)" font-family="Helvetica" font-size="14">Contribuciones dice cuánto empuja cada dato: lo que más, las llamadas. Explica el modelo; no demuestra la causa.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV+AEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
+Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
+B3JlbHBhdGiUjBRjbGllbnRlc190ZWxlY29tLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
+ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
+cmNlX2NvbmZpZ3OUfZSMFGNsaWVudGVzX3RlbGVjb20uY3N2lH2UKIwHb3B0aW9uc5R9lCiMCXNr
+aXBfcm93c5RLAowJbmFfdmFsdWVzlIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARh
+bHRhlH2UjARyb2xllIwEbWV0YZRzjAhhYmFuZG9ub5R9lGgkjAVjbGFzc5RzjAZjaXVkYWSUfZRo
+JIwEc2tpcJRzdXVzjAtzb3VyY2Vfa2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsB
+dS4=
+</properties>
+		<properties node_id="1" format="literal">{'C_index': 61, 'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'learner_name': '', 'penalty_type': 1, 'savedWidgetGeometry': None, '__version__': 2}</properties>
+		<properties node_id="2" format="literal">{'auto_commit': True, 'controlAreaVisible': True, 'grid_size': 20, 'method_index': 0, 'n_attributes': 7, 'sample_size': 1000, 'savedWidgetGeometry': None, 'saved_values': {'contrato': 'Mensual', 'antigüedad_meses': 3.0, 'llamadas_soporte': 4.0}, 'scale_index': 0, 'show_all': False, 'show_contributions': True, 'show_distribution': True, 'sort_index': 2, 'space_index': 0, 'target_class_name': 'Sí', '__version__': 1}</properties>
+		<properties node_id="3" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

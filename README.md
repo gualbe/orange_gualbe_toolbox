@@ -31,6 +31,12 @@ Archivos de los ejercicios:
 [pasajeros_aereos.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/pasajeros_aereos.csv). Los clientes y las ventas son
 ficticios; los pasajeros son la serie clásica de Box y Jenkins (1949-1960).
 
+## Workflows de ejemplo
+
+En Orange, menú **Help → Example Workflows**: cuatro flujos listos para abrir, con sus datos,
+cuyo título empieza por «Toolbox Gualbe»: importar y limpiar, explicar un modelo, usar SMOTE sin
+trampas y predecir una serie temporal.
+
 ## Widgets
 
 Todos los widgets son visuales, con valores por defecto sensatos y su ayuda en
@@ -199,6 +205,14 @@ release `vX.Y.Z` en GitHub, el workflow `.github/workflows/publish.yml` genera l
 ayuda, construye el paquete, lo sube a PyPI y adjunta los ficheros a la release.
 El workflow rechaza la publicación si la etiqueta no coincide con la versión de
 `pyproject.toml`.
+
+Los workflows de ejemplo se describen en `assets/generar_ejemplos.py`, que los monta con los
+widgets reales y los guarda en `orangecontrib/orange_gualbe_toolbox/tutorials/`. Con el Python de
+Orange.app:
+
+```bash
+python assets/generar_ejemplos.py
+```
 
 ## Licencia y autoría
 

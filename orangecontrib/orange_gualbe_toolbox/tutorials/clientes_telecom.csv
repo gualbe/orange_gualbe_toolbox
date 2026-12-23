@@ -1,0 +1,403 @@
+Exportación del programa de clientes (datos ficticios)
+Fecha de corte: 30/09/2026
+código;nombre;ciudad;alta;antigüedad_meses;contrato;cuota;llamadas_soporte;consumo_gb;factura_digital;abandono
+C0001;Suárez, Sofía;Málaga;19/09/2025;12;Mensual;32,40;1;s/d;No;Sí
+C0002;Ortiz, Marta;Córdoba;03/06/2026;3;Anual;52,40;2;s/d;Sí;Sí
+C0003;López, Luis;Córdoba;16/08/2023;37;Mensual;49,90;0;26,6;Sí;No
+C0004;Ortiz, Carmen;Malaga;20/03/2025;18;Anual;27,40;4;15,0;No;No
+C0005;Sánchez, Begoña;Cádiz;05/02/2025;19;Dos años;24,90;0;26,8;Sí;No
+C0006;Martín, Raúl;Córdoba;10/06/2023;39;Mensual;24,90;1;2,2;No;No
+C0007;López, Óscar;Córdoba;05/11/2024;22;Dos años;27,40;3;20,1;Sí;No
+C0008;Ortiz, Marta;Cádiz;09/07/2024;26;Anual;19,90;2;10,4;Sí;No
+C0009;López, Sofía;Málaga;16/04/2025;17;Mensual;24,90;1;22,6;Sí;No
+C0010;Castaño, Javier;Cádiz;18/12/2024;21;Anual;39,90;2;23,4;Sí;No
+C0011;Vázquez, Pedro;Málaga;13/05/2025;16;Mensual;32,40;1;21,1;Sí;No
+C0012;Peña, Irene;Sevilla;19/02/2025;19;Anual;24,90;1;23,8;Sí;No
+C0013;Gómez, Pedro;Málaga;16/08/2023;37;Anual;42,40;1;6,7;Sí;No
+C0014;Ibáñez, Elena;Sevilla;01/08/2025;13;Dos años;27,40;0;12,8;Sí;No
+C0015;Gómez, Iván;Málaga;10/02/2026;7;Mensual;19,90;1;20,5;Sí;No
+C0016;Ibáñez, Óscar;Cádiz;21/01/2026;8;Mensual;29,90;2;25,9;No;No
+C0017;García, Irene;Granada;17/06/2025;15;Anual;19,90;1;24,7;Sí;No
+C0018;Martín, Pedro;Córdoba;20/03/2023;42;Dos años;19,90;1;7,1;Sí;No
+C0019;Suárez, Ana;Málaga;13/10/2025;11;Anual;39,90;1;34,0;No;No
+C0020;Martín, Ana;Sevilla;13/06/2025;15;Anual;27,40;4;21,3;Sí;Sí
+C0021;Ibáñez, Begoña;Sevilla;03/11/2023;34;Mensual;29,90;2;36,8;Sí;No
+C0022;García, Carmen;Cádiz;16/06/2024;27;Anual;29,90;1;28,4;Sí;No
+C0023;Peña, Begoña;Cádiz;07/10/2025;11;Mensual;52,40;0;32,7;Sí;No
+C0024;Peña, Lucía;Sevilla;13/09/2023;36;Anual;19,90;1;s/d;Sí;No
+C0025;Romero, Raúl;Malaga;28/09/2019;84;Mensual;49,90;1;18,2;Sí;No
+C0026;Gómez, Elena;Sevilla;03/09/2019;84;Dos años;32,40;0;19,9;No;No
+C0027;Núñez, Elena;Cordoba;06/09/2025;12;Anual;49,90;0;30,1;No;No
+C0028;Núñez, Lucía;Córdoba;07/03/2023;42;Mensual;19,90;0;19,1;Sí;No
+C0029;Jiménez, Ana;Córdoba;24/11/2022;46;Dos años;24,90;0;5,2;Sí;No
+C0030;Sánchez, Javier;Sevilla;05/10/2024;23;Anual;22,40;1;22,2;No;No
+C0031;Molina, Óscar;Cádiz;25/04/2024;29;Anual;49,90;2;24,4;Sí;No
+C0032;López, Óscar;Cádiz;11/06/2025;15;Anual;24,90;3;26,3;No;No
+C0033;López, Ana;Málaga;20/12/2025;9;Mensual;29,90;2;28,5;No;No
+C0034;Ibáñez, Tomás;Cádiz;23/03/2026;6;Mensual;32,40;0;40,2;No;Sí
+C0035;García, Iván;Granada;13/02/2022;55;Anual;39,90;1;8,8;Sí;No
+C0036;Muñoz, Tomás;Sevilla;06/05/2024;28;Mensual;32,40;2;38,1;Sí;No
+C0037;Martín, Elena;Córdoba;15/06/2024;27;Anual;22,40;0;28,6;Sí;No
+C0038;Martín, Elena;Sevilla;24/08/2025;13;Mensual;27,40;1;22,1;No;No
+C0039;Muñoz, Begoña;Cádiz;16/07/2025;14;Anual;29,90;3;10,0;Sí;Sí
+C0040;Castaño, Irene;Málaga;07/12/2023;33;Dos años;34,90;1;22,8;No;No
+C0041;López, Irene;Granada;17/08/2025;13;Anual;27,40;3;27,6;Sí;No
+C0042;Sánchez, Iván;Cadiz;28/01/2025;20;Dos años;24,90;1;21,8;No;No
+C0043;Romero, Óscar;Málaga;05/08/2025;13;Mensual;24,90;3;18,0;Sí;Sí
+C0044;Romero, Iván;Sevilla;09/07/2025;14;Anual;19,90;0;s/d;Sí;No
+C0045;García, Nuria;Sevilla;12/12/2023;33;Mensual;29,90;1;15,0;Sí;No
+C0046;Ortiz, Marta;Granada;23/02/2026;7;Mensual;39,90;0;27,9;Sí;Sí
+C0047;Romero, Diego;Córdoba;02/01/2025;20;Anual;19,90;0;27,3;Sí;No
+C0048;Molina, Ana;sevilla;13/07/2023;38;Dos años;44,90;2;30,7;Sí;No
+C0049;Martín, Tomás;Sevilla;28/06/2026;3;Mensual;27,40;2;15,1;Sí;No
+C0050;Suárez, Andrés;Córdoba;24/02/2026;7;Mensual;24,90;4;34,1;No;Sí
+C0051;Castaño, Raúl;Granada;04/10/2019;83;Mensual;29,90;3;44,4;Sí;No
+C0052;López, Diego;Málaga;20/05/2024;28;Mensual;24,90;2;23,0;Sí;No
+C0053;Castaño, Elena;Cádiz;17/12/2025;9;Mensual;24,90;2;32,4;Sí;No
+C0054;Molina, Óscar;Cádiz;21/10/2024;23;Dos años;39,90;2;10,2;Sí;Sí
+C0055;Castaño, Elena;Sevilla;16/04/2025;17;Anual;24,90;0;43,5;Sí;No
+C0056;Vázquez, Iván;Sevilla;06/06/2024;27;Dos años;49,90;4;27,7;No;No
+C0057;Martín, Begoña;Córdoba;27/11/2023;34;Anual;24,90;2;33,2;No;No
+C0058;Romero, Nuria;Cádiz;26/06/2022;51;Dos años;24,90;1;24,7;No;No
+C0059;Jiménez, Ana;Granada;25/07/2026;2;Mensual;29,90;0;7,8;No;Sí
+C0060;Sánchez, Diego;Sevilla;03/07/2025;14;Anual;39,90;4;26,5;Sí;No
+C0061;Muñoz, Álvaro;Málaga;22/01/2021;68;Mensual;42,40;0;22,0;No;Sí
+C0062;Castaño, Elena;Sevilla;11/05/2023;40;Anual;24,90;1;30,4;No;No
+C0063;Martín, Óscar;Sevilla;20/12/2023;33;Mensual;19,90;1;14,5;Sí;No
+C0064;Peña, Marta;Málaga;24/05/2025;16;Mensual;29,90;0;0,5;No;Sí
+C0065;Romero, Javier;Sevilla;19/09/2022;48;Mensual;27,40;2;21,4;Sí;No
+C0066;Romero, Lucía;Sevilla;16/10/2021;59;Anual;22,40;2;19,0;No;No
+C0067;Muñoz, Inés;Sevilla;08/02/2021;67;Mensual;19,90;1;28,6;No;No
+C0068;Núñez, Tomás;Córdoba;12/12/2025;9;Mensual;39,90;2;14,3;No;No
+C0069;Martín, Raúl;Sevilla;07/12/2025;9;Anual;29,90;0;18,6;No;No
+C0070;Muñoz, Luis;Sevilla;07/03/2026;6;Anual;49,90;1;18,7;No;No
+C0071;Suárez, Begoña;Málaga;05/09/2019;84;Dos años;29,90;0;15,4;Sí;No
+C0072;Ibáñez, Begoña;Granada;13/08/2020;73;Anual;19,90;3;27,1;Sí;No
+C0073;Ortiz, Andrés;Málaga;24/08/2026;1;Anual;39,90;0;19,5;Sí;No
+C0074;Peña, Ana;Granada;18/03/2026;6;Mensual;19,90;1;17,6;Sí;No
+C0075;Gómez, Irene;Granada;08/06/2024;27;Dos años;24,90;4;15,9;No;Sí
+C0076;Vázquez, Luis;Málaga;28/05/2021;64;Dos años;24,90;2;19,3;No;No
+C0077;Molina, Elena;Sevilla;16/10/2023;35;Dos años;24,90;1;35,9;Sí;No
+C0078;Núñez, Javier;Córdoba;24/06/2024;27;Dos años;49,90;0;19,9;Sí;No
+C0079;Martín, Tomás;Málaga;22/02/2025;19;Dos años;24,90;1;16,1;No;No
+C0080;Jiménez, Lucía;Málaga;26/10/2025;11;Mensual;32,40;0;23,0;Sí;Sí
+C0081;Gómez, Iván;Málaga;06/03/2026;6;Anual;24,90;0;29,3;Sí;No
+C0082;Ibáñez, Lucía;Cádiz;28/07/2026;2;Mensual;34,90;2;22,1;Sí;No
+C0083;Jiménez, Tomás;Granada;07/06/2023;39;Mensual;42,40;2;25,8;No;Sí
+C0084;Jiménez, Elena;Cadiz;08/09/2019;84;Dos años;22,40;1;27,8;Sí;No
+C0085;Núñez, Raúl;Malaga;13/11/2025;10;Mensual;24,90;1;28,9;No;Sí
+C0086;Molina, Inés;Córdoba;08/11/2025;10;Anual;32,40;1;24,1;Sí;No
+C0087;Sánchez, Luis;sevilla;01/05/2023;40;Mensual;19,90;0;9,6;Sí;No
+C0088;Molina, Ana;Málaga;01/10/2021;59;Anual;34,90;3;21,0;No;No
+C0089;Romero, Raúl;Sevilla;07/10/2023;35;Dos años;49,90;1;16,2;No;No
+C0090;Muñoz, Iván;Cádiz;24/01/2022;56;Mensual;39,90;2;28,6;Sí;No
+C0091;Ortiz, Sofía;sevilla;02/05/2025;16;Dos años;29,90;3;33,6;Sí;No
+C0092;Muñoz, Nuria;Sevilla;27/03/2020;78;Anual;24,90;1;18,7;Sí;No
+C0093;Peña, Inés;Sevilla;28/08/2023;37;Dos años;24,90;1;28,7;Sí;No
+C0094;Vázquez, Álvaro;Málaga;03/09/2025;12;Mensual;39,90;0;25,4;Sí;Sí
+C0095;Castaño, Carmen;Granada;22/07/2022;50;Dos años;39,90;1;20,0;No;No
+C0096;Muñoz, Begoña;Sevilla;10/01/2025;20;Mensual;42,40;2;34,6;Sí;No
+C0097;Muñoz, Luis;Cádiz;08/01/2024;32;Anual;32,40;2;17,9;Sí;No
+C0098;Molina, Carmen;Sevilla;17/04/2025;17;Dos años;19,90;2;15,9;Sí;No
+C0099;Núñez, Javier;Sevilla;16/10/2023;35;Anual;34,90;3;14,2;Sí;Sí
+C0100;Suárez, Álvaro;Sevlla;03/04/2025;17;Mensual;29,90;1;31,5;Sí;No
+C0101;Vázquez, Carmen;Córdoba;26/05/2024;28;Dos años;22,40;1;15,4;Sí;No
+C0102;Muñoz, Ana;Sevilla;15/04/2026;5;Mensual;24,90;2;15,3;Sí;Sí
+C0103;Ortiz, Lucía;Málaga;15/02/2024;31;Mensual;29,90;1;31,7;Sí;No
+C0104;Ortiz, Iván;Cádiz;23/07/2024;26;Dos años;24,90;2;25,2;Sí;No
+C0105;Ibáñez, Javier;Sevilla;11/01/2024;32;Dos años;29,90;2;20,6;No;No
+C0106;Peña, Nuria;Sevilla;01/05/2024;28;Dos años;27,40;0;14,4;No;No
+C0107;Vázquez, Luis;Cádiz;21/05/2024;28;Anual;39,90;2;24,1;No;Sí
+C0108;Suárez, Lucía;Sevilla;14/06/2025;15;Mensual;29,90;0;12,5;Sí;No
+C0109;Suárez, Inés;Sevilla;19/08/2023;37;Anual;29,90;0;23,8;Sí;No
+C0110;Vázquez, Pedro;Cádiz;26/05/2025;16;Anual;24,90;5;23,3;Sí;Sí
+C0111;Molina, Sofía;Cádiz;23/02/2023;43;Anual;24,90;1;21,4;Sí;No
+C0112;Gómez, Iván;Granada;12/09/2024;24;Mensual;19,90;1;23,7;Sí;No
+C0113;Sánchez, Raúl;Málaga;21/08/2025;13;Mensual;24,90;4;27,5;Sí;Sí
+C0114;López, Raúl;Cádiz;02/04/2026;5;Mensual;49,90;1;5,8;Sí;Sí
+C0115;Castaño, Javier;Granada;18/04/2026;5;Anual;39,90;1;12,6;Sí;No
+C0116;Jiménez, Luis;Cadiz;23/06/2025;15;Anual;32,40;0;28,5;No;No
+C0117;Martín, Begoña;Sevilla;21/02/2024;31;Anual;42,40;1;20,6;Sí;No
+C0118;Molina, Lucía;Granada;09/09/2025;12;Anual;22,40;2;29,6;No;No
+C0119;Peña, Lucía;Cordoba;13/01/2026;8;Mensual;44,90;1;s/d;No;Sí
+C0120;Castaño, Andrés;Sevilla;12/01/2025;20;Anual;39,90;0;35,9;Sí;No
+C0121;Molina, Álvaro;Málaga;09/06/2021;63;Mensual;34,90;2;30,9;Sí;No
+C0122;Vázquez, Iván;Sevilla;15/07/2023;38;Mensual;54,90;3;22,9;Sí;Sí
+C0123;Ortiz, Sofía;Málaga;22/12/2023;33;Mensual;19,90;0;32,7;No;No
+C0124;Martín, Andrés;Málaga;19/09/2019;84;Mensual;19,90;0;16,7;Sí;No
+C0125;Núñez, Luis;Málaga;18/08/2023;37;Mensual;49,90;3;23,8;Sí;Sí
+C0126;Ibáñez, Tomás;Granada;15/01/2026;8;Mensual;24,90;3;19,8;Sí;Sí
+C0127;Gómez, Begoña;Cádiz;02/11/2024;22;Mensual;49,90;0;17,9;No;Sí
+C0128;Romero, Carmen;Sevilla;21/12/2024;21;Mensual;29,90;1;15,5;No;No
+C0129;Romero, Inés;Málaga;14/12/2022;45;Dos años;24,90;0;25,9;Sí;No
+C0130;Muñoz, Diego;Málaga;28/02/2025;19;Anual;44,90;1;s/d;No;Sí
+C0131;Vázquez, Andrés;Granada;28/06/2024;27;Anual;34,90;1;4,7;No;No
+C0132;Muñoz, Sofía;Málaga;26/12/2021;57;Dos años;19,90;0;31,0;Sí;No
+C0133;Peña, Inés;Málaga;04/03/2026;6;Mensual;27,40;0;25,7;Sí;No
+C0134;Jiménez, Sofía;Málaga;27/05/2026;4;Anual;24,90;1;29,4;Sí;No
+C0135;Suárez, Sofía;Cádiz;24/08/2023;37;Anual;49,90;3;21,0;No;No
+C0136;Romero, Nuria;Cádiz;13/08/2025;13;Mensual;39,90;1;26,3;Sí;No
+C0137;Suárez, Ana;Córdoba;13/02/2026;7;Mensual;19,90;3;17,7;Sí;No
+C0138;García, Óscar;Málaga;07/09/2024;24;Anual;27,40;3;17,4;Sí;No
+C0139;Molina, Irene;Cádiz;17/06/2021;63;Dos años;42,40;1;12,1;Sí;No
+C0140;Castaño, Raúl;Málaga;13/12/2023;33;Mensual;19,90;1;38,1;No;No
+C0141;López, Javier;Málaga;28/06/2025;15;Mensual;19,90;1;13,5;Sí;No
+C0142;Molina, Carmen;Cádiz;22/12/2022;45;Dos años;19,90;3;36,1;Sí;No
+C0143;Molina, Elena;Sevilla;06/06/2022;51;Mensual;49,90;2;11,2;Sí;No
+C0144;Castaño, Marta;Sevilla;28/09/2024;24;Dos años;29,90;0;14,0;Sí;No
+C0145;Muñoz, Nuria;Málaga;01/03/2026;6;Anual;22,40;1;32,9;Sí;Sí
+C0146;Suárez, Ana;Sevilla;03/11/2022;46;Mensual;24,90;2;27,2;No;No
+C0147;Castaño, Nuria;Córdoba;21/09/2024;24;Anual;22,40;2;25,7;No;No
+C0148;Muñoz, Inés;Córdoba;21/08/2025;13;Mensual;29,90;3;13,8;Sí;Sí
+C0149;Jiménez, Óscar;Málaga;16/11/2025;10;Mensual;24,90;4;30,7;Sí;Sí
+C0150;Vázquez, Sofía;Malaga;27/08/2025;13;Anual;32,40;2;14,4;Sí;Sí
+C0151;Molina, Javier;Córdoba;06/12/2024;21;Anual;54,90;1;24,7;Sí;No
+C0152;Núñez, Sofía;Cádiz;03/09/2019;84;Mensual;29,90;1;15,6;No;No
+C0153;Ortiz, Lucía;Sevilla;14/04/2024;29;Mensual;24,90;2;35,9;Sí;No
+C0154;Gómez, Andrés;Cádiz;06/07/2025;14;Anual;22,40;3;25,6;Sí;No
+C0155;Molina, Begoña;Córdoba;04/08/2022;49;Anual;24,90;2;34,0;No;No
+C0156;Ortiz, Sofía;Málaga;04/08/2024;25;Dos años;29,90;1;20,7;Sí;No
+C0157;Jiménez, Andrés;Málaga;04/12/2024;21;Mensual;24,90;0;15,7;Sí;No
+C0158;Ibáñez, Irene;Málaga;07/08/2025;13;Anual;19,90;1;9,8;Sí;No
+C0159;Martín, Nuria;Granada;06/02/2025;19;Dos años;39,90;3;24,3;Sí;No
+C0160;Romero, Elena;Sevilla;21/11/2025;10;Mensual;32,40;1;32,7;Sí;Sí
+C0161;Jiménez, Óscar;Cádiz;14/06/2024;27;Anual;44,90;0;26,8;No;No
+C0162;Molina, Nuria;Sevilla;28/11/2025;10;Anual;24,90;1;15,7;Sí;No
+C0163;Molina, Sofía;Sevilla;28/02/2023;43;Anual;27,40;2;18,0;Sí;No
+C0164;García, Inés;Málaga;23/09/2025;12;Mensual;32,40;2;18,0;Sí;Sí
+C0165;Ibáñez, Elena;Granada;14/04/2024;29;Anual;29,90;4;21,8;Sí;No
+C0166;Castaño, Begoña;Málaga;08/03/2025;18;Mensual;29,90;2;28,2;Sí;No
+C0167;Jiménez, Diego;Sevilla;03/12/2025;9;Mensual;39,90;1;23,3;Sí;Sí
+C0168;Peña, Marta;Málaga;26/06/2025;15;Dos años;49,90;3;28,4;Sí;No
+C0169;Suárez, Lucía;Cádiz;09/06/2025;15;Anual;42,40;1;26,0;No;No
+C0170;Ortiz, Álvaro;Málaga;09/02/2024;31;Mensual;39,90;3;12,9;Sí;No
+C0171;Ortiz, Óscar;Sevilla;05/02/2026;7;Mensual;32,40;1;22,9;Sí;No
+C0172;Muñoz, Álvaro;Málaga;23/08/2023;37;Anual;27,40;2;s/d;Sí;No
+C0173;Peña, Ana;Málaga;22/08/2025;13;Dos años;44,90;2;s/d;Sí;No
+C0174;Molina, Álvaro;Granada;04/04/2025;17;Anual;39,90;1;25,9;No;No
+C0175;Castaño, Carmen;Sevilla;15/01/2024;32;Dos años;22,40;1;15,1;Sí;No
+C0176;Jiménez, Inés;Granada;09/03/2025;18;Anual;49,90;1;10,2;No;No
+C0177;Peña, Nuria;Córdoba;28/03/2023;42;Mensual;49,90;0;23,9;Sí;Sí
+C0178;Ibáñez, Iván;Málaga;20/07/2026;2;Mensual;27,40;1;21,0;No;No
+C0179;López, Marta;sevilla;25/12/2025;9;Mensual;24,90;1;32,4;No;Sí
+C0180;Ibáñez, Ana;Sevlla;08/12/2020;69;Mensual;24,90;2;16,2;Sí;Sí
+C0181;Castaño, Irene;Córdoba;05/01/2023;44;Mensual;29,90;3;36,7;Sí;No
+C0182;Gómez, Óscar;Malaga;06/12/2025;9;Anual;24,90;0;27,9;Sí;No
+C0183;Martín, Lucía;Granada;21/05/2024;28;Mensual;22,40;1;8,6;Sí;No
+C0184;Gómez, Nuria;Córdoba;26/11/2019;82;Mensual;52,40;1;16,0;No;No
+C0185;Romero, Sofía;Granada;01/09/2025;12;Dos años;29,90;1;s/d;No;No
+C0186;Castaño, Irene;Granada;23/10/2022;47;Mensual;49,90;1;21,0;No;No
+C0187;Molina, Marta;Málaga;06/07/2025;14;Anual;29,90;1;14,1;No;No
+C0188;García, Nuria;Malaga;18/03/2026;6;Mensual;24,90;0;5,8;Sí;No
+C0189;López, Inés;Sevilla;19/10/2025;11;Mensual;39,90;0;19,3;Sí;No
+C0190;Ortiz, Iván;Sevilla;19/12/2024;21;Anual;27,40;1;20,0;Sí;No
+C0191;Vázquez, Elena;Sevilla;15/01/2023;44;Mensual;52,40;2;27,2;No;Sí
+C0192;Romero, Andrés;SEVILLA;07/01/2025;20;Dos años;24,90;2;23,7;Sí;No
+C0193;Castaño, Irene;Córdoba;23/01/2024;32;Mensual;24,90;1;12,4;No;Sí
+C0194;Jiménez, Iván;Cádiz;12/11/2021;58;Mensual;29,90;3;29,0;Sí;No
+C0195;Jiménez, Carmen;Sevilla;10/07/2026;2;Anual;24,90;1;16,7;Sí;No
+C0196;Núñez, Elena;Córdoba;06/08/2024;25;Anual;29,90;1;30,6;Sí;No
+C0197;Castaño, Andrés;Cádiz;08/07/2025;14;Dos años;24,90;2;17,8;No;No
+C0198;Suárez, Elena;granada;09/10/2023;35;Anual;19,90;1;17,1;No;No
+C0199;Jiménez, Óscar;Málaga;16/12/2021;57;Dos años;34,90;1;22,0;Sí;No
+C0200;Suárez, Tomás;Sevilla;12/05/2026;4;Mensual;34,90;0;28,9;No;No
+C0201;Gómez, Inés;Sevilla;13/09/2023;36;Dos años;24,90;0;24,4;No;No
+C0202;Molina, Javier;Malaga;11/02/2025;19;Dos años;24,90;2;10,4;Sí;No
+C0203;Suárez, Lucía;Cádiz;17/06/2024;27;Dos años;19,90;2;30,7;Sí;No
+C0204;Jiménez, Javier;Sevilla;09/04/2026;5;Mensual;24,90;4;16,0;Sí;No
+C0205;Peña, Inés;Granada;22/07/2024;26;Dos años;39,90;2;9,1;Sí;No
+C0206;Martín, Tomás;Málaga;09/01/2021;68;Anual;29,90;2;6,8;Sí;No
+C0207;Suárez, Carmen;Sevilla;27/12/2023;33;Mensual;24,90;3;33,7;Sí;No
+C0208;Castaño, Lucía;Cádiz;18/09/2025;12;Mensual;19,90;1;35,7;Sí;Sí
+C0209;Castaño, Lucía;Córdoba;23/06/2025;15;Mensual;29,90;0;17,2;Sí;No
+C0210;Núñez, Marta;Córdoba;22/11/2019;82;Anual;29,90;2;19,4;Sí;No
+C0211;López, Irene;Cádiz;13/01/2022;56;Mensual;29,90;3;21,5;No;No
+C0212;Sánchez, Marta;Málaga;23/12/2023;33;Anual;29,90;4;10,8;Sí;No
+C0213;Muñoz, Óscar;Málaga;24/11/2023;34;Mensual;29,90;1;23,2;Sí;No
+C0214;Ortiz, Tomás;Sevilla;15/08/2025;13;Mensual;29,90;1;27,0;Sí;No
+C0215;Suárez, Óscar;Sevilla;24/11/2022;46;Mensual;29,90;3;18,2;Sí;Sí
+C0216;López, Tomás;Cádiz;21/11/2023;34;Mensual;29,90;1;24,2;No;No
+C0217;García, Irene;Granada;10/08/2024;25;Dos años;24,90;2;s/d;Sí;No
+C0218;Vázquez, Óscar;Sevilla;15/06/2023;39;Anual;44,90;0;s/d;Sí;Sí
+C0219;Suárez, Nuria;Cádiz;28/08/2021;61;Anual;39,90;3;13,8;Sí;No
+C0220;Muñoz, Luis;Cádiz;04/10/2025;11;Mensual;24,90;0;17,8;No;No
+C0221;García, Tomás;Cádiz;08/05/2022;52;Anual;22,40;5;34,8;No;No
+C0222;Ibáñez, Marta;Málaga;13/07/2024;26;Dos años;39,90;2;23,6;Sí;No
+C0223;Romero, Álvaro;Sevilla;08/10/2025;11;Anual;32,40;2;43,6;No;No
+C0224;Martín, Álvaro;Sevilla;25/03/2020;78;Anual;42,40;2;28,7;Sí;No
+C0225;Romero, Inés;SEVILLA;07/06/2023;39;Anual;19,90;2;s/d;Sí;No
+C0226;Núñez, Álvaro;Málaga;05/03/2026;6;Anual;32,40;1;27,8;Sí;No
+C0227;Sánchez, Luis;Sevilla;24/07/2025;14;Mensual;24,90;2;15,2;No;Sí
+C0228;Ibáñez, Inés;Malaga;11/09/2024;24;Mensual;19,90;1;30,4;No;No
+C0229;Ortiz, Lucía;Sevilla;02/01/2025;20;Dos años;29,90;1;13,1;Sí;No
+C0230;Sánchez, Álvaro;Córdoba;12/11/2025;10;Mensual;29,90;1;7,3;Sí;No
+C0231;Castaño, Andrés;Sevilla;12/04/2022;53;Dos años;39,90;4;25,5;Sí;No
+C0232;Suárez, Álvaro;Málaga;26/08/2025;13;Anual;24,90;3;31,0;Sí;No
+C0233;Suárez, Tomás;Málaga;10/12/2024;21;Mensual;24,90;1;33,1;No;Sí
+C0234;Núñez, Marta;Córdoba;15/03/2020;78;Anual;24,90;1;25,7;Sí;No
+C0235;Ibáñez, Ana;Córdoba;08/11/2025;10;Anual;29,90;0;21,4;No;No
+C0236;Ibáñez, Diego;Granada;25/01/2025;20;Anual;32,40;2;20,8;Sí;No
+C0237;Vázquez, Marta;Córdoba;02/06/2024;27;Anual;24,90;1;26,8;Sí;No
+C0238;Suárez, Marta;Málaga;15/03/2026;6;Mensual;49,90;1;31,0;No;No
+C0239;Ibáñez, Diego;Sevilla;11/09/2022;48;Mensual;39,90;0;22,2;No;Sí
+C0240;Martín, Pedro;Córdoba;16/07/2024;26;Mensual;44,90;1;27,7;No;No
+C0241;López, Carmen;Málaga;01/03/2022;54;Mensual;29,90;2;32,4;No;No
+C0242;Suárez, Ana;Cádiz;20/01/2024;32;Dos años;27,40;2;32,8;No;No
+C0243;Jiménez, Álvaro;Córdoba;17/12/2025;9;Mensual;42,40;2;32,5;Sí;No
+C0244;Jiménez, Pedro;Sevilla;15/03/2026;6;Mensual;49,90;3;29,5;No;Sí
+C0245;Gómez, Carmen;Sevilla;12/04/2024;29;Anual;44,90;3;37,6;Sí;No
+C0246;Suárez, Inés;Málaga;26/01/2026;8;Mensual;19,90;0;14,1;Sí;No
+C0247;Romero, Raúl;Málaga;25/12/2024;21;Mensual;39,90;3;37,1;No;No
+C0248;Vázquez, Ana;Córdoba;03/09/2025;12;Anual;34,90;6;22,7;Sí;No
+C0249;Sánchez, Andrés;Cádiz;25/11/2023;34;Anual;19,90;0;8,1;Sí;No
+C0250;Romero, Nuria;sevilla;08/02/2026;7;Mensual;24,90;1;23,1;Sí;No
+C0251;Vázquez, Carmen;Málaga;13/01/2024;32;Dos años;54,90;1;24,9;No;No
+C0252;Martín, Óscar;Málaga;10/11/2025;10;Mensual;34,90;0;10,1;Sí;No
+C0253;López, Marta;Córdoba;04/08/2023;37;Mensual;44,90;3;22,3;Sí;No
+C0254;López, Diego;Sevilla;07/09/2019;84;Anual;24,90;1;2,3;Sí;No
+C0255;Muñoz, Inés;Sevilla;06/12/2025;9;Mensual;19,90;1;37,3;No;No
+C0256;Romero, Óscar;Córdoba;06/11/2025;10;Mensual;32,40;4;19,7;No;Sí
+C0257;Muñoz, Carmen;Málaga;12/03/2022;54;Mensual;24,90;2;22,0;Sí;No
+C0258;Suárez, Nuria;Cádiz;12/09/2023;36;Anual;22,40;2;30,6;No;No
+C0259;Castaño, Irene;Málaga;24/03/2024;30;Mensual;32,40;0;s/d;Sí;No
+C0260;Peña, Iván;sevilla;28/08/2025;13;Mensual;32,40;1;10,7;No;Sí
+C0261;Muñoz, Tomás;Córdoba;09/09/2024;24;Dos años;24,90;0;4,6;Sí;No
+C0262;Castaño, Tomás;Sevilla;19/06/2025;15;Anual;22,40;2;28,0;No;No
+C0263;Suárez, Lucía;Malaga;23/01/2024;32;Anual;44,90;0;29,2;Sí;No
+C0264;Romero, Inés;Malaga;04/02/2025;19;Dos años;29,90;1;18,1;Sí;No
+C0265;Martín, Raúl;Sevilla;28/04/2025;17;Anual;19,90;0;4,0;No;No
+C0266;Gómez, Sofía;Sevilla;20/06/2024;27;Dos años;42,40;2;24,9;Sí;No
+C0267;Romero, Lucía;Málaga;06/05/2023;40;Dos años;24,90;2;21,8;Sí;No
+C0268;Molina, Luis;Córdoba;04/01/2025;20;Mensual;39,90;1;27,5;Sí;Sí
+C0269;Ortiz, Carmen;Granada;02/09/2024;24;Anual;39,90;3;14,9;No;Sí
+C0270;Ibáñez, Luis;Málaga;03/02/2023;43;Mensual;22,40;0;3,2;No;No
+C0271;Ibáñez, Tomás;Sevilla;11/06/2023;39;Anual;32,40;2;17,1;No;No
+C0272;Molina, Lucía;Cádiz;04/05/2024;28;Anual;44,90;1;29,0;No;No
+C0273;Núñez, Óscar;Sevlla;28/09/2024;24;Dos años;49,90;1;31,4;No;Sí
+C0274;Peña, Carmen;Cádiz;18/05/2024;28;Mensual;29,90;4;18,9;Sí;No
+C0275;Martín, Álvaro;Málaga;14/03/2026;6;Anual;34,90;1;16,9;Sí;No
+C0276;Sánchez, Ana;SEVILLA;17/01/2023;44;Anual;49,90;1;5,7;No;No
+C0277;Martín, Álvaro;Granada;23/05/2024;28;Dos años;24,90;5;32,7;No;No
+C0278;López, Iván;Málaga;19/11/2022;46;Dos años;29,90;3;17,9;No;No
+C0279;Suárez, Andrés;Málaga;06/06/2026;3;Mensual;39,90;2;15,5;Sí;Sí
+C0280;Romero, Álvaro;Sevilla;22/06/2026;3;Mensual;27,40;0;13,9;No;No
+C0281;Castaño, Lucía;Córdoba;03/03/2026;6;Mensual;29,90;2;18,4;No;No
+C0282;Gómez, Tomás;Granada;21/09/2025;12;Anual;24,90;2;25,7;Sí;No
+C0283;Peña, Óscar;Granada;07/08/2025;13;Mensual;19,90;1;18,5;Sí;No
+C0284;Gómez, Elena;Sevilla;18/09/2024;24;Mensual;27,40;2;34,1;Sí;No
+C0285;Martín, Marta;Málaga;27/12/2023;33;Dos años;19,90;0;27,8;No;No
+C0286;Suárez, Marta;Málaga;20/08/2024;25;Dos años;39,90;1;25,3;Sí;No
+C0287;Vázquez, Lucía;Granada;19/06/2024;27;Anual;39,90;2;s/d;Sí;Sí
+C0288;Jiménez, Álvaro;Cadiz;09/04/2025;17;Mensual;24,90;2;11,1;Sí;Sí
+C0289;Molina, Pedro;Cordoba;03/05/2022;52;Mensual;44,90;2;23,2;No;No
+C0290;Molina, Iván;Sevilla;01/04/2024;29;Mensual;24,90;1;29,1;Sí;No
+C0291;Gómez, Irene;Sevilla;20/02/2025;19;Anual;19,90;2;29,3;Sí;No
+C0292;Núñez, Sofía;Córdoba;19/01/2024;32;Mensual;24,90;1;18,2;No;No
+C0293;Muñoz, Luis;Cádiz;10/02/2025;19;Mensual;27,40;4;s/d;Sí;Sí
+C0294;Muñoz, Luis;Granada;10/08/2024;25;Mensual;42,40;2;5,3;No;Sí
+C0295;Martín, Irene;Cádiz;21/04/2023;41;Mensual;29,90;2;26,4;Sí;No
+C0296;García, Pedro;Málaga;12/04/2025;17;Dos años;19,90;1;21,2;Sí;No
+C0297;Ibáñez, Álvaro;Sevilla;28/09/2025;12;Anual;24,90;0;20,4;Sí;No
+C0298;Suárez, Begoña;Sevilla;28/07/2024;26;Dos años;39,90;2;23,6;Sí;No
+C0299;Vázquez, Elena;Málaga;17/01/2023;44;Anual;29,90;1;21,5;No;No
+C0300;Jiménez, Marta;Córdoba;28/10/2025;11;Mensual;29,90;1;17,4;No;No
+C0301;Peña, Inés;Cádiz;07/06/2022;51;Anual;24,90;2;28,7;Sí;No
+C0302;García, Pedro;Sevilla;02/04/2025;17;Dos años;29,90;1;9,9;Sí;No
+C0303;Gómez, Diego;Córdoba;17/04/2023;41;Dos años;24,90;1;11,9;No;No
+C0304;Suárez, Inés;Sevilla;18/05/2025;16;Anual;22,40;0;10,3;No;No
+C0305;Ortiz, Raúl;Cádiz;26/01/2023;44;Dos años;27,40;3;18,9;Sí;No
+C0306;Ibáñez, Irene;Malaga;18/06/2023;39;Anual;32,40;4;27,6;No;No
+C0307;Vázquez, Raúl;Córdoba;10/02/2025;19;Mensual;34,90;0;15,1;Sí;Sí
+C0308;García, Andrés;Córdoba;17/10/2024;23;Anual;29,90;3;23,3;Sí;No
+C0309;Sánchez, Nuria;Córdoba;25/04/2024;29;Mensual;32,40;1;30,4;Sí;No
+C0310;Vázquez, Iván;Sevilla;10/02/2026;7;Mensual;24,90;0;37,9;No;No
+C0311;Muñoz, Begoña;Sevlla;06/09/2025;12;Anual;29,90;0;29,7;No;No
+C0312;Ortiz, Begoña;Sevilla;19/04/2025;17;Anual;39,90;3;17,5;Sí;Sí
+C0313;Ortiz, Inés;Cádiz;24/04/2022;53;Mensual;29,90;2;8,6;Sí;No
+C0314;Peña, Lucía;Sevilla;22/03/2026;6;Mensual;24,90;0;0,5;Sí;No
+C0315;Ibáñez, Luis;Cádiz;24/06/2023;39;Anual;22,40;0;16,8;Sí;No
+C0316;Molina, Carmen;Málaga;13/12/2023;33;Mensual;24,90;3;23,1;Sí;No
+C0317;Jiménez, Inés;Córdoba;10/03/2026;6;Mensual;42,40;0;18,2;Sí;Sí
+C0318;López, Marta;Sevilla;19/09/2024;24;Mensual;29,90;1;39,6;Sí;Sí
+C0319;Ortiz, Tomás;Sevilla;13/11/2023;34;Anual;29,90;1;10,5;Sí;No
+C0320;Gómez, Iván;Córdoba;14/04/2024;29;Dos años;22,40;3;16,6;Sí;No
+C0321;Ibáñez, Andrés;Granada;04/11/2021;58;Dos años;19,90;2;1,6;Sí;No
+C0322;Romero, Inés;Málaga;26/03/2024;30;Mensual;39,90;2;32,4;No;No
+C0323;Ibáñez, Luis;Sevilla;07/01/2025;20;Mensual;29,90;3;16,6;Sí;No
+C0324;Martín, Inés;Málaga;03/05/2023;40;Mensual;19,90;0;5,8;Sí;No
+C0325;Molina, Nuria;Cádiz;24/10/2024;23;Mensual;49,90;3;20,5;Sí;No
+C0326;Sánchez, Sofía;Málaga;04/11/2025;10;Mensual;39,90;2;35,1;Sí;Sí
+C0327;Castaño, Elena;Málaga;16/06/2025;15;Anual;32,40;0;39,7;Sí;No
+C0328;Castaño, Iván;Málaga;19/07/2024;26;Anual;27,40;1;19,8;Sí;No
+C0329;López, Nuria;Córdoba;17/03/2026;6;Mensual;29,90;1;27,6;Sí;Sí
+C0330;Peña, Ana;Sevilla;09/04/2025;17;Mensual;29,90;2;18,2;Sí;No
+C0331;Jiménez, Andrés;Córdoba;28/11/2024;22;Mensual;32,40;1;s/d;Sí;No
+C0332;Muñoz, Diego;Sevilla;01/06/2024;27;Dos años;27,40;0;17,3;Sí;No
+C0333;Vázquez, Pedro;Sevilla;23/08/2023;37;Mensual;39,90;1;36,1;No;No
+C0334;Molina, Sofía;Málaga;06/03/2026;6;Mensual;49,90;2;15,7;Sí;Sí
+C0335;Ibáñez, Carmen;Cádiz;22/03/2026;6;Mensual;42,40;3;3,8;No;Sí
+C0336;Núñez, Sofía;Córdoba;20/08/2025;13;Mensual;22,40;1;11,9;Sí;Sí
+C0337;Jiménez, Sofía;Granada;12/04/2024;29;Anual;29,90;2;16,4;Sí;No
+C0338;Ortiz, Óscar;Málaga;24/12/2024;21;Mensual;19,90;2;23,5;No;Sí
+C0339;Vázquez, Lucía;Cádiz;27/05/2026;4;Anual;34,90;3;16,9;Sí;Sí
+C0340;López, Óscar;Córdoba;27/08/2024;25;Mensual;24,90;0;23,7;No;No
+C0341;García, Carmen;Cádiz;05/01/2022;56;Mensual;24,90;0;23,8;No;No
+C0342;Vázquez, Irene;Sevilla;27/06/2025;15;Anual;22,40;2;18,6;No;No
+C0343;García, Elena;Málaga;07/03/2025;18;Mensual;29,90;0;28,0;No;Sí
+C0344;Sánchez, Elena;Cádiz;24/03/2024;30;Dos años;29,90;2;13,6;No;No
+C0345;Castaño, Irene;Granada;28/10/2022;47;Dos años;29,90;3;12,8;Sí;No
+C0346;García, Lucía;Málaga;05/01/2025;20;Mensual;19,90;3;s/d;No;Sí
+C0347;Peña, Iván;Granada;28/05/2024;28;Anual;44,90;0;22,5;No;No
+C0348;Sánchez, Óscar;Cádiz;25/12/2024;21;Anual;52,40;3;0,5;Sí;Sí
+C0349;Martín, Carmen;Sevilla;17/07/2022;50;Mensual;49,90;4;17,9;Sí;Sí
+C0350;Jiménez, Raúl;Sevlla;25/04/2020;77;Anual;49,90;1;26,9;Sí;No
+C0351;Martín, Diego;Sevilla;05/04/2024;29;Mensual;42,40;0;35,1;Sí;No
+C0352;López, Luis;Granada;11/10/2024;23;Mensual;39,90;0;s/d;Sí;No
+C0353;Romero, Carmen;Córdoba;25/10/2023;35;Mensual;22,40;2;s/d;Sí;No
+C0354;Castaño, Tomás;Cádiz;07/06/2022;51;Anual;54,90;1;31,2;Sí;No
+C0355;Núñez, Diego;Málaga;28/11/2024;22;Anual;27,40;1;31,0;Sí;No
+C0356;Muñoz, Diego;Granada;12/07/2026;2;Mensual;24,90;2;32,2;Sí;No
+C0357;Castaño, Inés;Cordoba;05/06/2025;15;Dos años;52,40;2;11,8;Sí;No
+C0358;Peña, Diego;Cádiz;26/05/2025;16;Dos años;49,90;0;21,2;No;No
+C0359;Gómez, Pedro;Cádiz;25/01/2025;20;Mensual;27,40;4;8,4;Sí;Sí
+C0360;Castaño, Pedro;sevilla;22/09/2019;84;Anual;49,90;1;31,4;Sí;No
+C0361;Gómez, Tomás;Sevilla;18/12/2022;45;Mensual;19,90;1;15,9;No;No
+C0362;López, Andrés;Sevilla;09/04/2025;17;Mensual;27,40;1;12,8;Sí;Sí
+C0363;Martín, Andrés;Málaga;20/10/2025;11;Mensual;19,90;0;38,1;No;No
+C0364;Ortiz, Iván;Sevilla;17/08/2021;61;Anual;32,40;2;12,2;Sí;No
+C0365;Suárez, Lucía;Sevilla;06/12/2023;33;Anual;19,90;0;18,3;Sí;No
+C0366;Gómez, Álvaro;Malaga;08/01/2026;8;Mensual;34,90;2;21,8;No;Sí
+C0367;Castaño, Marta;Málaga;12/08/2025;13;Anual;24,90;2;20,2;No;No
+C0368;Castaño, Álvaro;Málaga;08/01/2020;80;Dos años;27,40;0;32,0;Sí;No
+C0369;Castaño, Javier;Sevilla;02/10/2024;23;Anual;39,90;2;27,2;No;No
+C0370;López, Ana;Sevilla;05/01/2024;32;Anual;29,90;3;12,9;Sí;No
+C0371;Núñez, Álvaro;Sevlla;13/09/2024;24;Mensual;24,90;2;28,9;No;No
+C0372;López, Pedro;Sevilla;21/03/2025;18;Mensual;29,90;1;19,3;No;No
+C0373;Castaño, Óscar;Sevilla;13/08/2025;13;Anual;39,90;4;16,7;Sí;No
+C0374;Peña, Raúl;Málaga;09/07/2022;50;Dos años;29,90;0;27,0;No;No
+C0375;López, Tomás;Cadiz;10/09/2021;60;Mensual;54,90;2;25,6;Sí;No
+C0376;Molina, Nuria;Córdoba;04/02/2022;55;Mensual;19,90;3;23,0;Sí;No
+C0377;Peña, Sofía;Málaga;05/07/2023;38;Dos años;52,40;0;14,1;No;No
+C0378;Sánchez, Carmen;Málaga;24/02/2023;43;Mensual;52,40;4;22,5;Sí;No
+C0379;Castaño, Irene;Sevilla;12/03/2020;78;Anual;52,40;1;10,9;Sí;No
+C0380;Sánchez, Nuria;Sevilla;13/11/2025;10;Mensual;24,90;1;28,5;No;No
+C0381;Molina, Tomás;Málaga;21/02/2024;31;Dos años;44,90;0;19,1;Sí;No
+C0382;Martín, Inés;Granada;19/07/2025;14;Mensual;34,90;0;20,8;No;No
+C0383;Gómez, Irene;Málaga;21/06/2021;63;Anual;39,90;2;27,8;No;No
+C0384;Molina, Ana;Sevilla;20/11/2024;22;Dos años;24,90;1;19,9;No;No
+C0385;Romero, Irene;Sevilla;01/10/2021;59;Anual;42,40;1;25,9;Sí;No
+C0386;Molina, Irene;Córdoba;11/06/2026;3;Mensual;19,90;4;15,2;Sí;Sí
+C0387;Vázquez, Inés;Sevilla;24/11/2025;10;Mensual;24,90;0;24,1;Sí;No
+C0388;Sánchez, Luis;Granada;05/01/2024;32;Dos años;29,90;0;29,9;Sí;No
+C0389;Jiménez, Raúl;Málaga;28/03/2025;18;Anual;22,40;1;5,2;Sí;No
+C0390;López, Andrés;Cádiz;05/02/2025;19;Mensual;24,90;5;17,6;Sí;Sí
+C0391;Jiménez, Luis;Sevilla;20/11/2025;10;Mensual;39,90;1;22,5;No;Sí
+C0392;Núñez, Inés;Sevilla;23/10/2021;59;Dos años;42,40;1;20,1;No;No
+C0393;Jiménez, Lucía;sevilla;09/09/2021;60;Anual;39,90;0;25,7;Sí;No
+C0394;Sánchez, Begoña;Málaga;04/02/2024;31;Anual;52,40;2;31,8;No;No
+C0395;Muñoz, Andrés;Sevilla;06/01/2025;20;Dos años;24,90;1;22,4;Sí;No
+C0396;Peña, Diego;Cádiz;01/07/2025;14;Mensual;39,90;1;25,7;No;No
+C0397;Muñoz, Ana;Sevilla;21/10/2022;47;Mensual;22,40;0;25,2;Sí;No
+C0398;Muñoz, Iván;Sevilla;24/09/2025;12;Dos años;29,90;3;30,5;Sí;Sí
+C0399;Martín, Óscar;Sevilla;01/12/2024;21;Anual;22,40;0;28,3;Sí;No
+C0400;Muñoz, Luis;Sevilla;24/12/2022;45;Mensual;22,40;2;35,1;Sí;No

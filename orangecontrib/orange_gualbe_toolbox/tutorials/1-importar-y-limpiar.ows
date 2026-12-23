@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Toolbox Gualbe 1: importar un CSV difícil y limpiarlo" description="File Import Pro lee un CSV con líneas de título y comas decimales, y un Excel con varias hojas; Data Table Pro los muestra juntos y corrige las ciudades mal escritas.">
+	<nodes>
+		<node id="0" name="File Import Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owfileimport.OWFileImport" project_name="orange_gualbe_toolbox" version="" title="Clientes" position="(100, 170)" />
+		<node id="1" name="File Import Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owfileimport.OWFileImport" project_name="orange_gualbe_toolbox" version="" title="Ventas" position="(100, 300)" />
+		<node id="2" name="Data Table Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owdatatablepro.OWDataTablePro" project_name="orange_gualbe_toolbox" version="" title="Data Table Pro" position="(320, 235)" />
+		<node id="3" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="Ciudades sin limpiar" position="(540, 130)" />
+		<node id="4" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="Ciudades limpias" position="(540, 270)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="2" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(60, 20, 250, 110)" font-family="Helvetica" font-size="14">Abre Clientes y despliega Importación avanzada: salta las dos líneas de título y toma «s/d» por un dato que falta. Lo demás lo detecta solo.</text>
+		<text id="1" type="text/plain" rect="(60, 370, 280, 110)" font-family="Helvetica" font-size="14">Ventas lee la segunda hoja de un Excel. Su aviso amarillo solo informa: ha repetido la zona en las filas de cada celda combinada.</text>
+		<text id="2" type="text/plain" rect="(350, 20, 390, 70)" font-family="Helvetica" font-size="14">Compara las dos gráficas: hay cinco ciudades, pero mal escritas parecen 12.</text>
+		<text id="3" type="text/plain" rect="(385, 370, 370, 130)" font-family="Helvetica" font-size="14">Abre Data Table Pro: hay una pestaña por archivo. Un lápiz marca la que tiene cambios, que se guardan con el flujo. Por Data sale la pestaña abierta: vuelve a Clientes para ver las ciudades.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV4wEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
+Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
+B3JlbHBhdGiUjBRjbGllbnRlc190ZWxlY29tLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
+ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
+cmNlX2NvbmZpZ3OUfZSMFGNsaWVudGVzX3RlbGVjb20uY3N2lH2UKIwHb3B0aW9uc5R9lCiMCXNr
+aXBfcm93c5RLAowJbmFfdmFsdWVzlIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARh
+bHRhlH2UjARyb2xllIwEbWV0YZRzjAhhYmFuZG9ub5R9lGgkjAVjbGFzc5RzdXVzjAtzb3VyY2Vf
+a2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsBdS4=
+</properties>
+		<properties node_id="1" format="pickle">gASVpAEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
+Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
+B3JlbHBhdGiUjAt2ZW50YXMueGxzeJSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmlsZV9mb3JtYXSU
+TnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291cmNlX2NvbmZp
+Z3OUfZSMC3ZlbnRhcy54bHN4lH2UKIwHb3B0aW9uc5R9lGgSjAtWZW50YXMgMjAyNZRzjAdjb2x1
+bW5zlH2UjAZ0aWVuZGGUfZSMBHR5cGWUjAtjYXRlZ29yaWNhbJRzc3VzjAtzb3VyY2Vfa2luZJRL
+AIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsBdS4=
+</properties>
+		<properties node_id="2" format="literal">{'active_tab': 0, 'affix_scope': 1, 'auto_commit': True, 'color_categories': False, 'controlAreaVisible': True, 'find_case': False, 'find_regex': False, 'find_scope': 0, 'highlight_edits': True, 'savedWidgetGeometry': None, 'select_full_rows': True, 'show_bars': False, 'stored_changes': {'Clientes': {'signature': [400, ['ciudad', 'DiscreteVariable'], ['antigüedad_meses', 'ContinuousVariable'], ['contrato', 'DiscreteVariable'], ['cuota', 'ContinuousVariable'], ['llamadas_soporte', 'ContinuousVariable'], ['consumo_gb', 'ContinuousVariable'], ['factura_digital', 'DiscreteVariable'], ['abandono', 'DiscreteVariable'], ['código', 'StringVariable'], ['nombre', 'StringVariable'], ['alta', 'TimeVariable']], 'fingerprint': '329181c2ea6fad6feaf4088b', 'fingerprint_version': 2, 'log': [{'op': 'replace', 'pattern': '^sev.*la$', 'replacement': 'Sevilla', 'regex': True, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 1}, {'op': 'replace', 'pattern': '^granada$', 'replacement': 'Granada', 'regex': True, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 2}, {'op': 'replace', 'pattern': 'Malaga', 'replacement': 'Málaga', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 3}, {'op': 'replace', 'pattern': 'Cadiz', 'replacement': 'Cádiz', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 4}, {'op': 'replace', 'pattern': 'Cordoba', 'replacement': 'Córdoba', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 5}], 'sort': [], 'columns': ['ciudad', 'antigüedad_meses', 'contrato', 'cuota', 'llamadas_soporte', 'consumo_gb', 'factura_digital', 'abandono', 'código', 'nombre', 'alta'], 'colors': {'cells': {}, 'rows': {}, 'cols': {}}}}, '__version__': 1}</properties>
+		<properties node_id="3" format="pickle">gASVLgIAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
+YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowKc2hvd19wcm9ic5SJjAxzb3J0X2J5
+X2ZyZXGUiYwPc3RhY2tlZF9jb2x1bW5zlImMC19fdmVyc2lvbl9flEsCjBBjb250ZXh0X3NldHRp
+bmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOU
+fZQojARjdmFylIwIYWJhbmRvbm+US2WGlIwObnVtYmVyX29mX2JpbnOUSwVK/v///4aUjA1zZWxl
+Y3RlZF9iYXJzlI+USv7///+GlIwDdmFylIwGY2l1ZGFklEtlhpRoC0sCdYwKYXR0cmlidXRlc5R9
+lChoHksBjBFhbnRpZ8O8ZWRhZF9tZXNlc5RLAowIY29udHJhdG+USwGMBWN1b3RhlEsCjBBsbGFt
+YWRhc19zb3BvcnRllEsCjApjb25zdW1vX2dilEsCjA9mYWN0dXJhX2RpZ2l0YWyUSwFoFksBdYwF
+bWV0YXOUfZQojAdjw7NkaWdvlEsDjAZub21icmWUSwOMBGFsdGGUSwR1jAR0aW1llEsAdWJhdS4=
+</properties>
+		<properties node_id="4" format="pickle">gASVLgIAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
+YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowKc2hvd19wcm9ic5SJjAxzb3J0X2J5
+X2ZyZXGUiYwPc3RhY2tlZF9jb2x1bW5zlImMC19fdmVyc2lvbl9flEsCjBBjb250ZXh0X3NldHRp
+bmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOU
+fZQojARjdmFylIwIYWJhbmRvbm+US2WGlIwObnVtYmVyX29mX2JpbnOUSwBK/v///4aUjA1zZWxl
+Y3RlZF9iYXJzlI+USv7///+GlIwDdmFylIwGY2l1ZGFklEtlhpRoC0sCdYwKYXR0cmlidXRlc5R9
+lChoHksBjBFhbnRpZ8O8ZWRhZF9tZXNlc5RLAowIY29udHJhdG+USwGMBWN1b3RhlEsCjBBsbGFt
+YWRhc19zb3BvcnRllEsCjApjb25zdW1vX2dilEsCjA9mYWN0dXJhX2RpZ2l0YWyUSwFoFksBdYwF
+bWV0YXOUfZQojAdjw7NkaWdvlEsDjAZub21icmWUSwOMBGFsdGGUSwR1jAR0aW1llEsAdWJhdS4=
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

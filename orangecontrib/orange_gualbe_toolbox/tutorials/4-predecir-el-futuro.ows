@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Toolbox Gualbe 4: predecir el futuro sin hacer trampas" description="Test &amp; Score Pro compara tres modelos que predicen los pasajeros aéreos a uno, dos y tres meses vista, entrenando siempre con el pasado.">
+	<nodes>
+		<node id="0" name="File Import Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owfileimport.OWFileImport" project_name="orange_gualbe_toolbox" version="" title="Pasajeros aéreos" position="(100, 200)" />
+		<node id="1" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="Linear Regression" position="(290, 290)" />
+		<node id="2" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest" position="(290, 390)" />
+		<node id="3" name="Constant" qualified_name="Orange.widgets.model.owconstant.OWConstant" project_name="Orange3" version="" title="Constant" position="(290, 490)" />
+		<node id="4" name="Test &amp; Score Pro" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owtestscorepro.OWTestScorePro" project_name="orange_gualbe_toolbox" version="" title="Test &amp; Score Pro" position="(480, 200)" />
+		<node id="5" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Error por horizonte" position="(670, 200)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="1" source_node_id="1" sink_node_id="4" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="2" source_node_id="2" sink_node_id="4" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="3" source_node_id="3" sink_node_id="4" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="4" source_node_id="4" sink_node_id="5" source_channel="Horizon Scores" sink_channel="Data" enabled="true" source_channel_id="horizon_scores" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(40, 20, 330, 110)" font-family="Helvetica" font-size="14">Cada fila es un mes: los pasajeros de ese mes y de otros anteriores y, como objetivos, los de uno, dos y tres meses después.</text>
+		<text id="1" type="text/plain" rect="(400, 20, 360, 130)" font-family="Helvetica" font-size="14">Abre Test &amp; Score Pro, pestaña Ventanas: entrena con el pasado, predice los 12 meses siguientes y repite, 5 veces. El hueco de 2 meses evita que aprenda de datos que entonces aún no se conocerían.</text>
+		<text id="2" type="text/plain" rect="(400, 300, 360, 130)" font-family="Helvetica" font-size="14">Mira RMSE en Error por horizonte: la regresión lineal falla en unos 20.000 pasajeros a cualquier plazo y el bosque, en unos 50.000. La serie crece y el bosque no pasa de lo que ya ha visto.</text>
+		<text id="3" type="text/plain" rect="(400, 430, 360, 90)" font-family="Helvetica" font-size="14">El aviso amarillo recuerda qué test vale con series: Diebold-Mariano. Según él, la regresión lineal supera a los otros dos modelos.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV5wEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
+Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
+B3JlbHBhdGiUjBRwYXNhamVyb3NfYWVyZW9zLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
+ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
+cmNlX2NvbmZpZ3OUfZSMFHBhc2FqZXJvc19hZXJlb3MuY3N2lH2UKIwHb3B0aW9uc5R9lIwHY29s
+dW1uc5R9lCiMA21lc5R9lIwEcm9sZZSMBG1ldGGUc4wNcGFzYWplcm9zIHQrMZR9lGghjAVjbGFz
+c5RzjA1wYXNhamVyb3MgdCsylH2UaCFoJXOMDXBhc2FqZXJvcyB0KzOUfZRoIWglc3V1c4wLc291
+cmNlX2tpbmSUSwCMCHVybF90ZXh0lGgMjAtfX3ZlcnNpb25fX5RLAXUu
+</properties>
+		<properties node_id="1" format="literal">{'alpha_index': 0, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': '', 'reg_type': 0, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="2" format="literal">{'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'index_output': 0, 'learner_name': '', 'max_depth': 3, 'max_features': 5, 'min_samples_split': 5, 'n_estimators': 10, 'savedWidgetGeometry': None, 'use_max_depth': False, 'use_max_features': False, 'use_min_samples_split': True, 'use_random_state': True, '__version__': 1}</properties>
+		<properties node_id="3" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'learner_name': '', 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="4" format="literal">{'advanced_open': False, 'alpha_index': 1, 'comparison_metric': 'RMSE', 'controlAreaVisible': True, 'correction_method': 'holm', 'current_tab': 0, 'cv_stratified': True, 'details_test': 'diebold_mariano', 'dm_horizon': 0, 'hidden_metrics': [], 'matrix_test': 'diebold_mariano', 'n_folds': 3, 'n_repeats': 3, 'parallel_models': True, 'random_seed': 42, 'resampling': 6, 'rope_auto': True, 'rope_value': 0.01, 'sample_size': 9, 'savedWidgetGeometry': None, 'shuffle_stratified': True, 'window_advance': 0, 'window_end_mode': 0, 'window_gap': 2, 'window_initial_mode': 0, 'window_initial_percent': 50, 'window_initial_rows': 100, 'window_last': 0, 'window_max_iterations': 200, 'window_min_train': 10, 'window_start_mode': 0, 'window_start_row': 1, 'window_step': 10, 'window_step_same': True, 'window_test': 12, 'window_time_unit': 5, 'window_unit': 1, '__version__': 2, 'context_settings': []}</properties>
+		<properties node_id="5" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>
