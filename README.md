@@ -20,6 +20,17 @@ O con `pip`, en el mismo entorno de Python que Orange:
 pip install orange_gualbe_toolbox
 ```
 
+## Manual de usuario
+
+Manual práctico y visual en español, con diez ejercicios paso a paso y un caso completo:
+[PDF](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.pdf) · [Word](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.docx).
+
+Archivos de los ejercicios:
+[clientes_telecom.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/clientes_telecom.csv),
+[ventas.xlsx](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/ventas.xlsx) y
+[pasajeros_aereos.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/pasajeros_aereos.csv). Los clientes y las ventas son
+ficticios; los pasajeros son la serie clásica de Box y Jenkins (1949-1960).
+
 ## Widgets
 
 Todos los widgets son visuales, con valores por defecto sensatos y su ayuda en
