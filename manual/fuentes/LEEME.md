@@ -47,4 +47,7 @@ el tiempo de cálculo: la frase «tarda N veces menos» de Test & Score Pro (`e6
 - `crear_datos.py <carpeta>`: genera los ficheros de `../datos/`; da siempre los mismos datos. Se
   ejecuta con el Python de Orange y necesita el add-on Timeseries.
 
+La captura `cap/ejemplo2.png` es la del segundo ejemplo de Help → Example Workflows, dibujada con
+`assets/generar_ejemplos.py --imagenes <carpeta>`.
+
 Al publicar una versión nueva del add-on, cambie también el número de versión en `manual.py`.

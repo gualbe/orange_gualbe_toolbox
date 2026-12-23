@@ -9,7 +9,7 @@ def portada():
     p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(18); rico(p, "ORANGE DATA MINING · CATEGORÍA «TOOLBOX GUALBE»", "D9D3FA", 10, True)
     p = c.add_paragraph(style="Title"); p.add_run("Toolbox Gualbe")
     p = c.add_paragraph(); p.paragraph_format.space_after = Pt(16); rico(p, "Manual de usuario práctico, con ejercicios paso a paso", "FFFFFF", 17)
-    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0); rico(p, "Add-on orange_gualbe_toolbox, versión 0.7.5", "D9D3FA", 11)
+    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0); rico(p, "Add-on orange_gualbe_toolbox, versión 0.8.0", "D9D3FA", 11)
     aire(26)
     ic = ["owfileimport", "owdatatablepro", "owsmote", "owtestscorepro", "ownomogrampro"]; no = ["File Import Pro", "Data Table Pro", "SMOTE", "Test & Score Pro", "Nomogram Pro"]; ve = ["Importar", "Limpiar", "Balancear", "Evaluar", "Explicar"]
     t = tabla_base(1, 5, [3.4] * 5); bordes(t); margenes(t, 60, 40)
@@ -28,7 +28,7 @@ ancla = doc.add_paragraph()
 # ------------------------------------------------------------- 1
 H("1. Antes de empezar", 1)
 P("Toolbox Gualbe añade a Orange cinco widgets que cubren el camino completo de un análisis: traer los datos, dejarlos limpios, balancear las clases, comparar modelos con rigor y explicar el modelo elegido. Este manual enseña a usarlos **haciendo**: cada capítulo presenta un widget y después lo pone a trabajar en ejercicios guiados, con el resultado que debes obtener.")
-caja("consejo", "Los resultados de este manual se han obtenido ejecutando cada ejercicio con Orange 3.40 y Toolbox Gualbe 0.7.5. Con otra versión de Orange puede variar algún decimal. Los tiempos de cálculo dependen siempre de tu ordenador.", titulo="Sobre los resultados")
+caja("consejo", "Los resultados de este manual se han obtenido ejecutando cada ejercicio con Orange 3.40 y Toolbox Gualbe 0.8.0. Con otra versión de Orange puede variar algún decimal. Los tiempos de cálculo dependen siempre de tu ordenador.", titulo="Sobre los resultados")
 H("¿Qué widget necesito?", 2)
 T(["Quiero…", "Widget", "Capítulo"], [
   ["Abrir un CSV, un Excel, un ARFF o una dirección web, y corregir tipos y roles", "**File Import Pro**", "2"],
@@ -63,6 +63,14 @@ T(["Archivo", "Contenido", "Ejercicios"], [
   ["`ventas.xlsx`", "Ventas **ficticias** de seis tiendas, con dos hojas y celdas combinadas.", "2 y 4"],
   ["`pasajeros_aereos.csv`", "Pasajeros mensuales de líneas aéreas, 1949-1960 (serie clásica de Box y Jenkins), en miles, preparada para predecir los tres meses siguientes.", "8"],
   ["`zoo`, `heart_disease`, `housing`", "Tablas de ejemplo incluidas en Orange.", "5, 7, 9 y 10"]], [5.0, 9.0, 3.0])
+H("Ejemplos listos para abrir", 2)
+P("Desde la versión 0.8.0, el add-on trae cuatro flujos ya montados, con sus datos y con notas que los explican. Abre **Help → Example Workflows** y elige uno de los que empiezan por **Toolbox Gualbe**. Usan los **mismos archivos** que los ejercicios, así que sirven para ver el resultado antes de empezar o para comparar el tuyo.")
+T(["Ejemplo", "Qué muestra", "Relacionado con"], [
+  ["**1**. Importar un CSV difícil y limpiarlo", "Las ciudades antes y después de corregirlas, y un Excel en otra pestaña", "Ejercicios 1 a 4"],
+  ["**2**. Por qué se marcharía este cliente", "El nomograma del cliente de riesgo", "Caso práctico, pasos 4 y 5"],
+  ["**3**. SMOTE solo en el entrenamiento", "El mismo modelo, con y sin SMOTE. Omite la ciudad y rellena los huecos tras separar los datos: por eso sus cifras no son las del ejercicio", "Ejercicio 6"],
+  ["**4**. Predecir el futuro sin hacer trampas", "La ventana deslizante con hueco, con las mismas cifras", "Ejercicio 8"]], [5.2, 7.2, 4.6], 9)
+FIG("ejemplo2", "El ejemplo 2 recién abierto: las notas dicen qué mirar en cada widget.", 15.5)
 
 # ------------------------------------------------------------- 2
 H("2. File Import Pro: traer los datos", 1)
@@ -349,7 +357,7 @@ h = s.header.paragraphs[0]; h.paragraph_format.tab_stops.add_tab_stop(Cm(ANCHO),
 b = el("w:pBdr"); b.append(el("w:bottom", val="single", sz=4, space=4, color="C9CDD6")); h._p.get_or_add_pPr().append(b)
 f = s.footer.paragraphs[0]; f.alignment = 1; campo(f, "PAGE", "1")
 for r in f.runs: r.font.size = Pt(9); r.font.color.rgb = RGBColor.from_string(GRIS)
-c = doc.core_properties; c.title = "Toolbox Gualbe: manual de usuario práctico"; c.author = "Gualberto Asencio Cortés"; c.language = "es-ES"; c.subject = "Add-on orange_gualbe_toolbox 0.7.5 para Orange Data Mining"; c.keywords = "Orange, manual, ejercicios"; c.comments = ""
+c = doc.core_properties; c.title = "Toolbox Gualbe: manual de usuario práctico"; c.author = "Gualberto Asencio Cortés"; c.language = "es-ES"; c.subject = "Add-on orange_gualbe_toolbox 0.8.0 para Orange Data Mining"; c.keywords = "Orange, manual, ejercicios"; c.comments = ""
 json.dump([list(m) for m in marcas], open(TRABAJO + "/marcas.json", "w"))
 for x in (doc.element, doc.styles.element, s.header._element, s.footer._element): ordena(x)
 for k, x in enumerate(doc.element.iter("{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"), 1): x.set("id", str(k)); x.attrib.pop("title", None)
