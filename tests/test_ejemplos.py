@@ -234,4 +234,4 @@ def comprueba_contenido():
 comprueba_carpeta_movida()
 comprueba_contenido()
 print("OK" if not fallos else f"FAIL: {fallos}", flush=True)
-os._exit(1 if fallos else 0)    # sin destruir el lienzo, que a veces cierra Python con un fallo
+lienzo.termina(1 if fallos else 0)

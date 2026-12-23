@@ -15,7 +15,7 @@ Los datos de ``tutorials/`` son copias de los de ``manual/datos/``.
 import os
 import sys
 
-from ejemplos_lienzo import RecentPath, abre, dibuja, genera
+from ejemplos_lienzo import RecentPath, abre, dibuja, genera, termina
 
 IMPORTAR, TABLA, COMPARAR = "OWFileImport", "OWDataTablePro", "OWTestScorePro"
 # Preprocess y no Impute, que también sustituiría la clase: ya no sería la de los datos de prueba
@@ -222,8 +222,7 @@ def main():
             esquema, _, segundos = abre(ruta)
             dibuja(esquema, os.path.join(imagenes, ejemplo["fichero"][:-4] + ".png"))
             print(f"  abierto en {segundos:.1f} s")
-    sys.stdout.flush()
-    os._exit(0)         # sin destruir el lienzo, que a veces cierra Python con un fallo
+    termina()
 
 
 if __name__ == "__main__":

@@ -28,16 +28,15 @@
 	</annotations>
 	<thumbnail />
 	<node_properties>
-		<properties node_id="0" format="pickle">gASV+AEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+		<properties node_id="0" format="pickle">gASV4wEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
 YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
 Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
 B3JlbHBhdGiUjBRjbGllbnRlc190ZWxlY29tLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
 ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
-cmNlX2NvbmZpZ3OUfZSMFGNsaWVudGVzX3RlbGVjb20uY3N2lH2UKIwHb3B0aW9uc5R9lCiMCXNr
-aXBfcm93c5RLAowJbmFfdmFsdWVzlIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARh
-bHRhlH2UjARyb2xllIwEbWV0YZRzjAhhYmFuZG9ub5R9lGgkjAVjbGFzc5RzjAZjaXVkYWSUfZRo
-JIwEc2tpcJRzdXVzjAtzb3VyY2Vfa2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsB
-dS4=
+cmNlX2NvbmZpZ3OUfZRoEH2UKIwHb3B0aW9uc5R9lCiMCXNraXBfcm93c5RLAowJbmFfdmFsdWVz
+lIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARhbHRhlH2UjARyb2xllIwEbWV0YZRz
+jAhhYmFuZG9ub5R9lGgjjAVjbGFzc5RzjAZjaXVkYWSUfZRoI4wEc2tpcJRzdXVzjAtzb3VyY2Vf
+a2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsBdS4=
 </properties>
 		<properties node_id="1" format="literal">{'compatibility_mode': False, 'controlAreaVisible': True, 'number_of_folds': 10, 'replacement': False, 'sampleSizeNumber': 1, 'sampleSizePercentage': 70, 'sampleSizeSqlPercentage': 0.1, 'sampleSizeSqlTime': 1, 'sampling_type': 0, 'savedWidgetGeometry': None, 'selectedFold': 1, 'sql_dl': False, 'stratify': True, 'use_seed': True, '__version__': 2}</properties>
 		<properties node_id="2" format="literal">{'autocommit': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'storedsettings': {'name': '', 'preprocessors': [('orange.preprocess.impute', {'method': 2})]}, '__version__': 2}</properties>

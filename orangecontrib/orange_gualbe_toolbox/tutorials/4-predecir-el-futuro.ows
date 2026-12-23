@@ -23,15 +23,15 @@
 	</annotations>
 	<thumbnail />
 	<node_properties>
-		<properties node_id="0" format="pickle">gASV5wEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+		<properties node_id="0" format="pickle">gASV0gEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
 YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
 Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
 B3JlbHBhdGiUjBRwYXNhamVyb3NfYWVyZW9zLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
 ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
-cmNlX2NvbmZpZ3OUfZSMFHBhc2FqZXJvc19hZXJlb3MuY3N2lH2UKIwHb3B0aW9uc5R9lIwHY29s
-dW1uc5R9lCiMA21lc5R9lIwEcm9sZZSMBG1ldGGUc4wNcGFzYWplcm9zIHQrMZR9lGghjAVjbGFz
-c5RzjA1wYXNhamVyb3MgdCsylH2UaCFoJXOMDXBhc2FqZXJvcyB0KzOUfZRoIWglc3V1c4wLc291
-cmNlX2tpbmSUSwCMCHVybF90ZXh0lGgMjAtfX3ZlcnNpb25fX5RLAXUu
+cmNlX2NvbmZpZ3OUfZRoEH2UKIwHb3B0aW9uc5R9lIwHY29sdW1uc5R9lCiMA21lc5R9lIwEcm9s
+ZZSMBG1ldGGUc4wNcGFzYWplcm9zIHQrMZR9lGggjAVjbGFzc5RzjA1wYXNhamVyb3MgdCsylH2U
+aCBoJHOMDXBhc2FqZXJvcyB0KzOUfZRoIGgkc3V1c4wLc291cmNlX2tpbmSUSwCMCHVybF90ZXh0
+lGgMjAtfX3ZlcnNpb25fX5RLAXUu
 </properties>
 		<properties node_id="1" format="literal">{'alpha_index': 0, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': '', 'reg_type': 0, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
 		<properties node_id="2" format="literal">{'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'index_output': 0, 'learner_name': '', 'max_depth': 3, 'max_features': 5, 'min_samples_split': 5, 'n_estimators': 10, 'savedWidgetGeometry': None, 'use_max_depth': False, 'use_max_features': False, 'use_min_samples_split': True, 'use_random_state': True, '__version__': 1}</properties>

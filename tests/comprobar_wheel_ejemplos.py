@@ -21,10 +21,12 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def dentro(carpeta):
     sys.path.insert(1, os.path.join(RAIZ, "assets"))
     import ejemplos_lienzo as lienzo
+    from generar_ejemplos import EJEMPLOS
     from orangecanvas import config
     from orangecanvas.application import examples
 
     fallos, encontrados = 0, []
+    previstos = {e["fichero"]: e for e in EJEMPLOS}       # sus avisos y sus nodos vacíos
     print("Orange", __import__("Orange").__version__)
     for ejemplo in examples.workflows(config.default):
         ruta = os.path.realpath(ejemplo.abspath())
@@ -32,7 +34,9 @@ def dentro(carpeta):
             continue
         encontrados.append(ruta)
         esquema, errores, segundos = lienzo.abre(ruta)
-        errores = errores + [p for p in lienzo.revisa(esquema) if ": Warning: " not in p]
+        previsto = previstos.get(os.path.basename(ruta), {})
+        errores = errores + lienzo.revisa(
+            esquema, previsto.get("avisos", ()), previsto.get("vacios", ()))
         modulos = {sys.modules[type(esquema.widget_for_node(n)).__module__].__file__
                    for n in esquema.nodes if lienzo.es_propio(n)}
         if not ruta.startswith(carpeta) or not all(
@@ -45,8 +49,7 @@ def dentro(carpeta):
     if len(encontrados) != esperados:
         print(f"  FAIL Orange descubre {len(encontrados)} ejemplos y hay {esperados}")
         fallos += 1
-    sys.stdout.flush()
-    os._exit(1 if fallos else 0)
+    lienzo.termina(1 if fallos else 0)
 
 
 def main():

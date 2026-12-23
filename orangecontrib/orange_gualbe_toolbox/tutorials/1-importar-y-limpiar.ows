@@ -21,24 +21,24 @@
 	</annotations>
 	<thumbnail />
 	<node_properties>
-		<properties node_id="0" format="pickle">gASV4wEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+		<properties node_id="0" format="pickle">gASVzgEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
 YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
 Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
 B3JlbHBhdGiUjBRjbGllbnRlc190ZWxlY29tLmNzdpSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmls
 ZV9mb3JtYXSUTnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291
-cmNlX2NvbmZpZ3OUfZSMFGNsaWVudGVzX3RlbGVjb20uY3N2lH2UKIwHb3B0aW9uc5R9lCiMCXNr
-aXBfcm93c5RLAowJbmFfdmFsdWVzlIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARh
-bHRhlH2UjARyb2xllIwEbWV0YZRzjAhhYmFuZG9ub5R9lGgkjAVjbGFzc5RzdXVzjAtzb3VyY2Vf
-a2luZJRLAIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsBdS4=
+cmNlX2NvbmZpZ3OUfZRoEH2UKIwHb3B0aW9uc5R9lCiMCXNraXBfcm93c5RLAowJbmFfdmFsdWVz
+lIwPPywgTkEsIE4vQSwgcy9klHWMB2NvbHVtbnOUfZQojARhbHRhlH2UjARyb2xllIwEbWV0YZRz
+jAhhYmFuZG9ub5R9lGgjjAVjbGFzc5RzdXVzjAtzb3VyY2Vfa2luZJRLAIwIdXJsX3RleHSUaAyM
+C19fdmVyc2lvbl9flEsBdS4=
 </properties>
-		<properties node_id="1" format="pickle">gASVpAEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
+		<properties node_id="1" format="pickle">gASVmAEAAAAAAAB9lCiMDWFkdmFuY2VkX29wZW6UiYwKYXV0b19hcHBseZSIjBJjb250cm9sQXJl
 YVZpc2libGWUiIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxv
 Z3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwAlIwGcHJlZml4lIwHYmFzZWRpcpSM
 B3JlbHBhdGiUjAt2ZW50YXMueGxzeJSMBXRpdGxllGgMjAVzaGVldJRoDIwLZmlsZV9mb3JtYXSU
 TnViYYwLcmVjZW50X3VybHOUXZSME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowOc291cmNlX2NvbmZp
-Z3OUfZSMC3ZlbnRhcy54bHN4lH2UKIwHb3B0aW9uc5R9lGgSjAtWZW50YXMgMjAyNZRzjAdjb2x1
-bW5zlH2UjAZ0aWVuZGGUfZSMBHR5cGWUjAtjYXRlZ29yaWNhbJRzc3VzjAtzb3VyY2Vfa2luZJRL
-AIwIdXJsX3RleHSUaAyMC19fdmVyc2lvbl9flEsBdS4=
+Z3OUfZRoEH2UKIwHb3B0aW9uc5R9lGgSjAtWZW50YXMgMjAyNZRzjAdjb2x1bW5zlH2UjAZ0aWVu
+ZGGUfZSMBHR5cGWUjAtjYXRlZ29yaWNhbJRzc3VzjAtzb3VyY2Vfa2luZJRLAIwIdXJsX3RleHSU
+aAyMC19fdmVyc2lvbl9flEsBdS4=
 </properties>
 		<properties node_id="2" format="literal">{'active_tab': 0, 'affix_scope': 1, 'auto_commit': True, 'color_categories': False, 'controlAreaVisible': True, 'find_case': False, 'find_regex': False, 'find_scope': 0, 'highlight_edits': True, 'savedWidgetGeometry': None, 'select_full_rows': True, 'show_bars': False, 'stored_changes': {'Clientes': {'signature': [400, ['ciudad', 'DiscreteVariable'], ['antigüedad_meses', 'ContinuousVariable'], ['contrato', 'DiscreteVariable'], ['cuota', 'ContinuousVariable'], ['llamadas_soporte', 'ContinuousVariable'], ['consumo_gb', 'ContinuousVariable'], ['factura_digital', 'DiscreteVariable'], ['abandono', 'DiscreteVariable'], ['código', 'StringVariable'], ['nombre', 'StringVariable'], ['alta', 'TimeVariable']], 'fingerprint': '329181c2ea6fad6feaf4088b', 'fingerprint_version': 2, 'log': [{'op': 'replace', 'pattern': '^sev.*la$', 'replacement': 'Sevilla', 'regex': True, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 1}, {'op': 'replace', 'pattern': '^granada$', 'replacement': 'Granada', 'regex': True, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 2}, {'op': 'replace', 'pattern': 'Malaga', 'replacement': 'Málaga', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 3}, {'op': 'replace', 'pattern': 'Cadiz', 'replacement': 'Cádiz', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 4}, {'op': 'replace', 'pattern': 'Cordoba', 'replacement': 'Córdoba', 'regex': False, 'case': False, 'rows': None, 'cols': ['ciudad'], 'id': 5}], 'sort': [], 'columns': ['ciudad', 'antigüedad_meses', 'contrato', 'cuota', 'llamadas_soporte', 'consumo_gb', 'factura_digital', 'abandono', 'código', 'nombre', 'alta'], 'colors': {'cells': {}, 'rows': {}, 'cols': {}}}}, '__version__': 1}</properties>
 		<properties node_id="3" format="pickle">gASVLgIAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs

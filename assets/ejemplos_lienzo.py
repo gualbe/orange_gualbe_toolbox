@@ -15,6 +15,7 @@ reales (``tests/comprobar_wheel_ejemplos.py``).
 """
 import atexit
 import base64
+import copy
 import io
 import logging
 import os
@@ -27,7 +28,7 @@ import time
 import tomllib
 import traceback
 import warnings
-from importlib.metadata import EntryPoint
+from importlib.metadata import EntryPoint, PackageNotFoundError, distribution
 from xml.etree import ElementTree
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -51,8 +52,32 @@ if not INSTALADO:
 # --------------------------------------------------------------- aislamiento
 from AnyQt.QtCore import QCoreApplication, QRectF, QSettings, Qt  # noqa: E402
 
-_TEMPORAL = tempfile.mkdtemp(prefix="ejemplos_")
-atexit.register(shutil.rmtree, _TEMPORAL, ignore_errors=True)
+_TEMPORALES = []
+
+
+def temporal():
+    """Una carpeta que se borra al terminar, también con ``termina``."""
+    _TEMPORALES.append(tempfile.mkdtemp(prefix="ejemplos_"))
+    return _TEMPORALES[-1]
+
+
+@atexit.register
+def _borra():
+    for carpeta in _TEMPORALES:
+        shutil.rmtree(carpeta, ignore_errors=True)
+
+
+def termina(codigo=0):
+    """Sale sin destruir el lienzo, que a veces cierra Python con un fallo. ``os._exit`` se
+    salta ``atexit``: por eso borra antes las carpetas temporales."""
+    _borra()
+    sys.stdout.flush()
+    os._exit(codigo)
+
+
+_TEMPORAL = temporal()
+# Los add-ons bilingües guardan el idioma en ~/.config/<paquete>
+os.environ["XDG_CONFIG_HOME"] = _TEMPORAL
 QSettings.setDefaultFormat(QSettings.Format.IniFormat)
 QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, _TEMPORAL)
 QCoreApplication.setOrganizationName("ejemplos")
@@ -95,6 +120,18 @@ def _anota_excepcion(*a):
 sys.excepthook = _anota_excepcion
 
 
+def _puntos_de_dependencias():
+    """Los widgets de los add-ons de los que depende este (p. ej. Orange3-Timeseries)."""
+    for requisito in _PROYECTO.get("dependencies", []):
+        nombre = re.match(r"[\w.-]+", requisito).group()
+        if nombre.lower() == "orange3":
+            continue
+        try:
+            yield from distribution(nombre).entry_points.select(group="orange.widgets")
+        except PackageNotFoundError:
+            print(f"AVISO: falta {nombre}, del que depende {PAQUETE}", file=sys.stderr)
+
+
 def _registro():
     registro = WidgetRegistry()
     if INSTALADO:
@@ -102,7 +139,8 @@ def _registro():
     else:
         puntos = [EntryPoint("Orange Widgets", "Orange.widgets", "orange.widgets")] + [
             EntryPoint(nombre, modulo, "orange.widgets")
-            for nombre, modulo in _PUNTOS["orange.widgets"].items()]
+            for nombre, modulo in _PUNTOS["orange.widgets"].items()] \
+            + list(_puntos_de_dependencias())
     WidgetDiscovery(registro).run(puntos)
     for w in registro.widgets():        # sin distribución, Orange no pone el proyecto
         if not w.project_name:
@@ -139,6 +177,16 @@ def datos_del_ejemplo(fichero):
     return dict(source=0, recent_paths=[RecentPath("", "basedir", fichero)])
 
 
+def elige_filas(variable, valor):
+    """Para ``prepara``: Select Rows se queda con las filas de ese valor (discreto)."""
+    def prepara(w):
+        var = w.data.domain[variable]
+        w.remove_all_rows()
+        w.add_row(var, 0, (var.values.index(valor) + 1,))
+        w.conditions_changed()
+    return prepara
+
+
 # -------------------------------------------------------------- abrir y esperar
 def _ocupado(esquema):
     senales = esquema.signal_manager
@@ -157,9 +205,11 @@ def espera(esquema, segundos=60, calma=0.25):
     limite = time.monotonic() + segundos
     quieto = time.monotonic()
     while time.monotonic() < limite:
+        vuelta = time.monotonic()
         app.processEvents()
         time.sleep(0.005)
-        if _ocupado(esquema):
+        # Una vuelta larga es que alguien ha calculado dentro de ella: no cuenta como calma
+        if _ocupado(esquema) or time.monotonic() - vuelta > calma / 2:
             quieto = time.monotonic()
         elif time.monotonic() - quieto > calma:
             return
@@ -274,12 +324,14 @@ def genera(ejemplo, carpeta=CARPETA):
     ``enlaces`` ``[(id, salida, id, entrada)]`` y ``notas`` ``[(x, y, ancho, alto, texto)]``;
     si hace falta, ``avisos`` y ``vacios`` como en ``revisa``, y ``prepara``
     ``{id: función(widget)}`` para lo que solo se puede elegir con los datos ya cargados
-    (la clase objetivo, unas ediciones, los *contextos* de Orange…): la función lo pone en
-    el widget y solo de esos nodos se guarda el contexto.
+    (la clase objetivo, unas ediciones, los *contextos*: condiciones de Select Rows, ejes de
+    un gráfico…): la función lo pone en el widget y solo de esos nodos se guarda el contexto.
 
     Primero lo monta con los widgets de verdad, para que un ajuste, un canal o un enlace
     mal puesto falle aquí, y para guardar **todos** los ajustes: los que faltan en un
     .ows los toma Orange de los últimos que usó cada usuario.
+    Los que da ``nodos`` se guardan tal cual, aunque el widget los cambie al abrirse (p. ej.
+    los que rellena con lo de cada ordenador si están vacíos).
 
     Hay que generarlos con la Orange más antigua que se use (hoy, Orange.app 3.40): la
     nueva entiende los ajustes de la vieja, pero no al revés. File, por ejemplo, guarda
@@ -291,7 +343,7 @@ def genera(ejemplo, carpeta=CARPETA):
         # Sin versión, Orange los tomaría por ajustes de una versión antigua y los migraría
         version = getattr(name_lookup(desc.qualified_name), "settings_version", 1)
         nodos[clave] = SchemeNode(desc, title=titulo or desc.name, position=pos,
-                                  properties={"__version__": version, **ajustes})
+                                  properties={"__version__": version, **copy.deepcopy(ajustes)})
         vivo.add_node(nodos[clave])
         reales = vivo.widget_for_node(nodos[clave]).settingsHandler
         raros = set(ajustes) - set(reales.known_settings) - set(reales.provider.providers) \
@@ -321,7 +373,8 @@ def genera(ejemplo, carpeta=CARPETA):
     for clave, nodo in nodos.items():
         w = vivo.widget_for_node(nodo)
         copias[clave] = SchemeNode(nodo.description, title=nodo.title, position=nodo.position,
-                                   properties=_limpia(w.settingsHandler.pack_data(w),
+                                   properties=_limpia({**w.settingsHandler.pack_data(w),
+                                                       **ejemplo["nodos"][clave][3]},
                                                       clave in prepara))
         esquema.add_node(copias[clave])
     for de, salida, a, entrada in ejemplo["enlaces"]:
