@@ -224,20 +224,21 @@ caja("comprueba", "- AUC: regresión logística **0,909**, Naive Bayes **0,907**
 caja("atencion", "«No se puede distinguir» **no** significa «son iguales»: significa que faltan pruebas. Para afirmar que dos modelos son equivalentes, mira la parte gris de la pestaña **Bayesiano**; se considera concluyente a partir del 95 %.")
 caja("reto", "Cambia la **Métrica** a **F1**. ¿Se vuelve a entrenar? ¿Cambia el ganador?")
 
-EJER(8, "Predecir el futuro con una ventana deslizante", "Evaluar modelos de series temporales sin hacer trampas y ver cómo empeoran al alejarse el horizonte.", "`pasajeros_aereos.csv`", "Avanzado")
+EJER(8, "Predecir el futuro con una ventana deslizante", "Evaluar modelos de series temporales sin hacer trampas y comparar su error a uno, dos y tres meses vista.", "`pasajeros_aereos.csv`", "Avanzado")
 P("Cada fila es un mes. Los atributos son los pasajeros de ese mes (`t`) y de meses anteriores (`t-1`, `t-2`, `t-9`…). Los objetivos son los de uno, dos y tres meses después: `t+1`, `t+2` y `t+3`. Mezclar las filas al azar sería tramposo: el modelo aprendería de meses posteriores a los que debe predecir.")
-FIG("e8_flujo", "Flujo del ejercicio 8.", 9.5)
+FIG("e8_flujo", "Flujo del ejercicio 8.", 7.2)
 i = Pasos()
 i("Abre `pasajeros_aereos.csv` con **File Import Pro**. Pon el rol de `mes` en **Meta**.", "Selecciona las tres últimas columnas y, en **Cambiar las seleccionadas → Rol**, elige **Clase**.",
   "Conéctalo a **Test & Score Pro** junto con **Linear Regression**, **Random Forest** (con **Replicable training**) y **Constant**, que predice siempre la media y sirve de referencia mínima.",
-  "El widget avisa de que hay varios objetivos. Elige **Ventana deslizante (series temporales)**.", "En el recuadro nuevo, pon **Medir en** → **Tiempo** y **meses**, y **Test** a **12 meses**. Deja lo demás como está.", "En **Comparar**, elige la métrica **Root mean square error** (RMSE: el error típico, en miles de pasajeros).")
-FIG2("e8_opc", "e8_vent", "Izquierda: las opciones de la ventana. Derecha: en cada iteración se entrena con el pasado (azul) y se evalúa con el año siguiente (naranja).", 5.8, 10.6)
-i("Abre la pestaña **Horizontes** y compara cómo se degrada cada modelo.", "En **Comparar → Objetivo**, cambia de `t+1` a `t+3` y relee la conclusión.")
-FIG("e8_horiz", "Error de cada modelo a uno, dos y tres meses vista (menos es mejor).", 12.5)
-T(["RMSE (miles de pasajeros)", "t+1", "t+2", "t+3"], [["Linear Regression", "**19,3**", "**20,9**", "**20,3**"], ["Random Forest", "34,6", "36,3", "41,7"], ["Constant", "151,3", "152,9", "156,5"]], [7.4, 3.2, 3.2, 3.2])
+  "El widget avisa de que hay varios objetivos. Elige **Ventana deslizante (series temporales)**.", "En el recuadro nuevo, pon **Medir en** → **Tiempo** y **meses**, **Test** a **12 meses** y **Hueco** a **2 meses**. Deja lo demás como está.", "En **Comparar**, elige la métrica **Root mean square error** (RMSE: el error típico, en miles de pasajeros).")
+FIG2("e8_opc", "e8_vent", "Izquierda: las opciones de la ventana. Derecha: en cada iteración se entrena con el pasado (azul), se dejan 2 meses de hueco y se evalúa con el año siguiente (naranja).", 5.8, 10.6)
+caja("atencion", "Cada fila de entrenamiento lleva como objetivo lo que ocurrió hasta **tres meses después**. Sin hueco, las últimas usarían pasajeros de meses que ya son de prueba y que, al predecir de verdad, aún no conocerías. Para un plazo de 3 meses bastan **2 de hueco**: siempre uno menos que el plazo más largo.", titulo="¿Por qué un hueco de 2 meses?")
+i("Abre la pestaña **Horizontes** y compara los modelos a cada plazo.", "En **Comparar → Objetivo**, cambia de `t+1` a `t+3` y relee la conclusión.")
+FIG("e8_horiz", "Error de cada modelo a uno, dos y tres meses vista (menos es mejor).", 10)
+T(["RMSE (miles de pasajeros)", "t+1", "t+2", "t+3"], [["Linear Regression", "**19,8**", "**21,0**", "**20,2**"], ["Random Forest", "47,7", "52,8", "47,8"], ["Constant", "162,9", "166,3", "166,4"]], [7.4, 3.2, 3.2, 3.2])
 caja("comprueba", "- **5 iteraciones** y **45 entrenamientos** (5 iteraciones × 3 modelos × 3 objetivos).", "- La regresión lineal gana en los tres horizontes y supera **con evidencia** a los otros dos según el test de **Diebold-Mariano**, el adecuado para pronósticos.")
 P("¿Por qué pierde Random Forest? La serie crece año tras año, y un bosque de árboles no puede predecir valores mayores que los que ha visto al entrenar. La regresión lineal sí prolonga la tendencia.")
-T(["Opción", "Cuándo cambiarla"], [["**Avance**: creciente o deslizante", "**Creciente** aprovecha toda la historia. **Deslizante** olvida lo antiguo: útil si la serie cambia con el tiempo."], ["**Hueco**", "Si al predecir de verdad aún no tendrás los datos más recientes."], ["**Paso**", "Por defecto, igual al test. Menor da más iteraciones, con tests solapados."], ["**Inicio** y **Fin**", "Para estudiar solo un periodo."]], [5.6, 11.4])
+T(["Opción", "Cuándo cambiarla"], [["**Avance**: creciente o deslizante", "**Creciente** aprovecha toda la historia. **Deslizante** olvida lo antiguo: útil si la serie cambia con el tiempo."], ["**Hueco**", "Al predecir a varios plazos: uno menos que el más largo. También si los datos más recientes te llegan con retraso."], ["**Paso**", "Por defecto, igual al test. Menor da más iteraciones, con tests solapados."], ["**Inicio** y **Fin**", "Para estudiar solo un periodo."]], [5.6, 11.4])
 caja("reto", "Cambia **Avance** a deslizante. ¿Mejora o empeora la regresión lineal a un mes vista?")
 
 # ------------------------------------------------------------- 6
@@ -326,7 +327,7 @@ T(["Ejercicio", "Solución"], [
   ["5", "**167** filas, 66 de ellas sintéticas, con un desbalanceo de 2,0:1. Todas las clases quedan en 21 filas salvo los mamíferos, que siguen con 41."],
   ["6", "Recall **0,333** y CA **0,775**: un punto intermedio entre no usar SMOTE (0,167 y 0,783) e igualar las clases (0,417 y 0,725)."],
   ["7", "No se vuelve a entrenar: solo se recalculan los tests. Sigue ganando la regresión logística, con F1 = **0,844**, y sigue superando con evidencia solo al árbol."],
-  ["8", "Empeora ligeramente: el RMSE pasa de 19,3 a **19,8**. En esta serie conviene aprovechar toda la historia. El ganador no cambia."],
+  ["8", "Empeora ligeramente: el RMSE pasa de 19,8 a **20,5**. En esta serie conviene aprovechar toda la historia. El ganador no cambia."],
   ["9", "La probabilidad baja del 85,3 % al **52,1 %**."],
   ["10", "Predice **43,0**. La suma de puntos da 37,3 y aparece el aviso: hay que quedarse con la predicción del modelo real."],
   ["Caso final", "No hay una única respuesta. Si llamar es barato y perder un cliente es caro, compensa la versión **con SMOTE**: en el ejercicio 6 detecta más del doble de abandonos, a cambio de más llamadas innecesarias."]], [2.6, 14.4])

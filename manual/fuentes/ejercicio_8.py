@@ -14,7 +14,7 @@ fija(w, "mes", rol=fi.META)
 for k in (1, 2, 3): fija(w, f"pasajeros t+{k}", rol=fi.CLASS)
 f.espera(); print(mensajes(w)); f.foto("File Import Pro", "e8_import", 1100, 720, lambda w: w.columns_view.scrollToBottom())
 t = f.w("Test & Score Pro"); print("antes:", mensajes(t)); t.controls.resampling.buttons[6].click(); f.espera()
-t.window_unit = tw.UNIT_TIME; t.window_time_unit = 5; t.window_test = 12; t._sync_window_values(); t._sync_window_controls(); t._window_changed(); f.espera(); 
+t.window_unit = tw.UNIT_TIME; t.window_time_unit = 5; t.window_test = 12; t.window_gap = 2; t._sync_window_values(); t._sync_window_controls(); t._window_changed(); f.espera(); 
 print([t.metric_combo.itemText(i) for i in range(t.metric_combo.count())]); metrica(t, "Root mean square error"); f.espera(); franja(t); tabla(t); print(mensajes(t))
 for k in range(t.horizon_combo.count()):
     t.horizon_combo.setCurrentIndex(k); t._horizon_target_chosen(k); f.espera(); print(t.horizon_combo.itemText(k)); franja(t); tabla(t)
