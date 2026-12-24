@@ -257,6 +257,27 @@ Antes de tocar widgets, ayuda o empaquetado lee
 - La escena se redibuja entera al cambiar la vista y solo su parte dinámica al mover un valor; el
   arrastre lo gestiona la vista (no los items, que se recrean). El ancho reserva la barra vertical.
 
+### Decisiones del widget Gualbe Datasets (tomadas en su alta, 0.9.0, 2026-12-24)
+
+- Pedido por el usuario: explorar visualmente el repositorio https://github.com/gualbe/datasets
+  (carpetas, subcarpetas y categorías) y cargar sus datasets en cualquier formato, incluidos conjuntos
+  de imágenes y ZIP, con vista previa como en File Import Pro.
+- Motor sin Qt en `_gds_engine.py`, piezas visuales en `_gds_view.py`. Las tablas las lee el motor de
+  File Import Pro (`_fileimport.py`); un fallo de lectura se corrige allí.
+- Un clic solo enseña; Cargar o doble clic cambia la salida. La vista previa baja solo lo necesario
+  (peticiones parciales; de un ZIP, su índice y las imágenes de la muestra).
+- La lista de datasets va en el paquete (`gualbe_datasets.json.gz`, que genera
+  `assets/generar_catalogo.py`) y se actualiza sola, como mucho cada 6 horas. Un dataset es un nombre
+  de archivo sin extensión en una carpeta: sus formatos son una sola tarjeta.
+- Categorías, títulos y roles salen de `ciencia_de_datos/catalogo.csv` y de las fichas XLSX del
+  repositorio; donde no hay, la tarea se deduce del nombre de la carpeta.
+- Descargas en `gualbe_datasets`, dentro de los datos de Orange y fuera de la carpeta de la versión:
+  2 GB como mucho, sin contar las imágenes, que usan los datos cargados. El workflow guarda la ruta y
+  el sha: con copia local no hace falta conexión, y si el archivo cambia en GitHub se avisa.
+- Imágenes: las columnas de *Import Images* de Image Analytics (`category`, `image name`, `image` con
+  `type=image` y `origin`, `size`, `width`, `height`).
+- Tests sin red: `cache_folder` y `server` son atributos de clase que se sustituyen.
+
 ### Tareas en segundo plano (0.7.5)
 
 - Los widgets con tareas heredan de `ReleasingConcurrentMixin` (`_concurrent.py`), no de
@@ -264,10 +285,11 @@ Antes de tocar widgets, ayuda o empaquetado lee
 
 ### Workflows de ejemplo (0.8.0)
 
-- Cuatro, en `orangecontrib/orange_gualbe_toolbox/tutorials/`, con sus datos al lado. No se editan a
+- Cinco, en `orangecontrib/orange_gualbe_toolbox/tutorials/`, con sus datos al lado. No se editan a
   mano: se describen en `assets/generar_ejemplos.py`, que los monta con los widgets reales. Se
   generan con Orange.app (3.40): generados con la 3.41 no se abrirían bien en la 3.40.
-- Los datos son copias exactas de los de `manual/datos/` (lo comprueba un test).
+- Los datos son copias exactas de los de `manual/datos/` (lo comprueba un test). Los del ejemplo 5 se
+  bajan de GitHub: generarlo necesita conexión y deja en `tests/datos/` la copia con la que se prueba.
 - Las notas dan cifras: `comprueba_contenido`, en `tests/test_ejemplos.py`, las contrasta. Si cambia
   un widget, regenera los ejemplos y repite sus capturas (`--imagenes`; ver el manual).
 
@@ -279,7 +301,7 @@ paquete; `manual/` y `docs/` no. Cómo se rehace todo: `manual/fuentes/LEEME.md`
 
 - El texto está una sola vez, en `manual/fuentes/capitulos.py`, escrito con piezas (`P`, `T`, `FIG`…)
   que `wdoc.py` convierte en Word y `manual_web.py` en HTML. La web añade la ayuda completa
-  (`doc/widgets/*.rst`) y los cuatro ejemplos con su descarga.
+  (`doc/widgets/*.rst`) y los cinco ejemplos con su descarga.
 - `montar.sh` lo monta y lo comprueba en una carpeta temporal; con `--guardar`, sustituye lo del
   repo. `montar.sh --web --guardar` rehace solo la web. No edites a mano el Word ni `docs/`.
 - Las cifras y capturas salen de ejecutar los ejercicios en Orange 3.40 (`capturas.sh`). Si cambia el
@@ -292,6 +314,7 @@ paquete; `manual/` y `docs/` no. Cómo se rehace todo: `manual/fuentes/LEEME.md`
 | SMOTE | `owsmote.py` / `OWSmote` | Balancea las clases con instancias sintéticas (SMOTE, SMOTENC o SMOTEN); gráfico antes/después. |
 | File Import Pro | `owfileimport.py` / `OWFileImport` (motor en `_fileimport.py`) | Importa desde archivo o URL (CSV, TSV, TAB, XLS/XLSX y ARFF) con vista previa, edición de columnas e importación avanzada. |
 | Data Table Pro | `owdatatablepro.py` / `OWDataTablePro` (motor en `_dtp_engine.py`) | Muestra varias tablas en pestañas y las edita: ordenar, reordenar, editar, buscar y reemplazar, tipos y roles; sus salidas Data y Selected Data son las de la pestaña activa. |
+| Gualbe Datasets | `owgualbedatasets.py` / `OWGualbeDatasets` (motor en `_gds_engine.py`, vistas en `_gds_view.py`) | Explora por carpetas o categorías el repositorio gualbe/datasets de GitHub y carga sus tablas, conjuntos de imágenes y ZIP, con vista previa. |
 | Nomogram Pro | `ownomogrampro.py` / `OWNomogramPro` (motor en `_nomo_engine.py`) | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos (verificado) y aproximado, con su fidelidad, para el resto; predicción siempre del modelo real. |
 | Test & Score Pro | `owtestscorepro.py` / `OWTestScorePro` (`_tsp_*.py`) | Evalúa modelos como Test & Score, también con ventana deslizante para series temporales, y los compara con tests rigurosos, gráficos, tablas de resultados e informe HTML o PDF. |
 
