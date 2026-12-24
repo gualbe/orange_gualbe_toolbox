@@ -10,6 +10,7 @@ Uso (desde cualquier carpeta):
 """
 import os
 import sys
+import tempfile
 import time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +23,7 @@ from Orange.data import Table  # noqa: E402
 app = QApplication([])
 
 from orangecontrib.orange_gualbe_toolbox.widgets.owfileimport import OWFileImport  # noqa: E402
+from orangecontrib.orange_gualbe_toolbox.widgets.owgualbedatasets import OWGualbeDatasets  # noqa: E402
 from orangecontrib.orange_gualbe_toolbox.widgets.owsmote import OWSmote  # noqa: E402
 from orangecontrib.orange_gualbe_toolbox.widgets.owtestscorepro import OWTestScorePro  # noqa: E402
 from Orange.classification import (  # noqa: E402
@@ -62,6 +64,29 @@ importar.recent_paths.clear()
 importar.open_path(os.path.join(os.path.dirname(Orange.__file__), "datasets", "heart_disease.tab"))
 esperar(importar)
 capturar(importar, "captura_fileimport.png", 1040, 640)
+
+# Baja de GitHub el conjunto de imágenes: hace falta conexión.
+OWGualbeDatasets.cache_folder = tempfile.mkdtemp()
+datasets = OWGualbeDatasets()
+datasets.show()
+
+
+def esperar_datasets():
+    for _ in range(3):
+        esperar(datasets)
+        while any(t.task is not None for t in (datasets.preview_worker, datasets.catalog_worker)) \
+                or datasets._restore_timer.isActive() or datasets._preview_timer.isActive():
+            app.processEvents()
+            time.sleep(0.01)
+
+
+esperar_datasets()
+senales = datasets.catalog.datasets["ciencia_de_datos/11_imagenes/traffic_signs/traffic_signs_imagenes.zip"]
+datasets.go_to(["folder", "ciencia_de_datos/11_imagenes"])
+datasets.show_dataset(senales)
+datasets.load_shown()
+esperar_datasets()
+capturar(datasets, "captura_gualbedatasets.png", 1180, 760)
 
 pro = OWTestScorePro()
 pro.show()

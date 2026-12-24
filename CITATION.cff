@@ -7,12 +7,13 @@ abstract: >-
   balanceo de clases con SMOTE, importación robusta de archivos y URL, y
   evaluación y comparación estadística de modelos (Test & Score Pro), con
   validación por ventana deslizante para series temporales, y visualización y
-  edición de varias tablas (Data Table Pro).
+  edición de varias tablas (Data Table Pro), y exploración y carga de los datasets del
+  repositorio gualbe/datasets de GitHub (Gualbe Datasets).
 authors:
   - family-names: "Asencio Cortés"
     given-names: "Gualberto"
-version: "0.8.0"
-date-released: "2026-12-23"
+version: "0.9.0"
+date-released: "2026-12-24"
 license: GPL-3.0-or-later
 doi: "10.5281/zenodo.24144757"
 repository-code: "https://github.com/gualbe/orange_gualbe_toolbox"

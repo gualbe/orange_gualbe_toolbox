@@ -36,6 +36,7 @@ carpeta temporal; con `--guardar` (`./capturas.sh --guardar ejercicio_5.py`) sus
 |---|---|
 | `ejercicio_1_2.py` | `e1_*` y `e2_*` |
 | `ejercicio_3.py` a `ejercicio_10.py` | `e3_*` a `e10_*`; el 7 también hace `informe0` |
+| `ejercicio_11_12.py` | `gd_*`; necesita conexión a Internet |
 | `caso_final.py` | `e11_*` |
 | `iconos_dialogo.py` | `icono_*` y `dialogo_enlaces` |
 | `smote_idea.py` | `smote_idea` |
@@ -57,7 +58,7 @@ el tiempo de cálculo: la frase «tarda N veces menos» de Test & Score Pro (`e6
 - `web/`: el generador de la web, común a todos los add-ons `orange_gualbe_*`. No se cambia aquí:
   se copia entero de `orange_gualbe_fs` (vea `web/LEEME.md`).
 
-Las capturas `cap/ejemplo1.png` a `ejemplo4.png` son las de los cuatro ejemplos de Help → Example
+Las capturas `cap/ejemplo1.png` a `ejemplo5.png` son las de los cinco ejemplos de Help → Example
 Workflows, dibujadas con `assets/generar_ejemplos.py --imagenes <carpeta>`. El Word solo usa la 2.
 
 Al publicar una versión nueva del add-on, cambie también el número de versión en `manual.py` y,

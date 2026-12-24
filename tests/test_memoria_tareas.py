@@ -5,7 +5,7 @@
 """Las tareas en segundo plano no se quedan en memoria.
 
 Comprueba el mixin `_concurrent.ReleasingConcurrentMixin`, primero con un widget mínimo y
-después en SMOTE, File Import Pro, Nomogram Pro y Test & Score Pro: tras recalcular,
+después en SMOTE, File Import Pro, Gualbe Datasets, Nomogram Pro y Test & Score Pro: tras recalcular,
 cancelar, lanzar una tarea encima de otra o fallar, solo sigue vivo el último resultado
 (se mira con `weakref` sobre el propio resultado). Acaba con una prueba de estrés.
 
@@ -41,7 +41,7 @@ from Orange.widgets.utils.concurrent import ConcurrentWidgetMixin, TaskState
 from Orange.widgets.widget import OWWidget
 
 from orangecontrib.orange_gualbe_toolbox.widgets import (
-    owfileimport, ownomogrampro, owsmote, owtestscorepro,
+    owfileimport, owgualbedatasets, ownomogrampro, owsmote, owtestscorepro,
 )
 
 try:
@@ -298,7 +298,7 @@ gc.enable()
 del w, vigia
 
 
-# -------------------------------------------------------- los cuatro widgets ----
+# --------------------------------------------------- los widgets con tareas ----
 
 rng = np.random.RandomState(0)
 DOMINIO = Domain([ContinuousVariable(f"x{i}") for i in range(6)], DiscreteVariable("c", ("a", "b")))
@@ -365,6 +365,49 @@ class CasoFileImport:
 
     def cancelar(self):
         self.w.cancel_import()
+
+    def con_error(self):
+        return self.w.Error.unexpected.is_shown()
+
+
+class CasoDatasets:
+    """Con los datasets ya en la caché: GitHub no hace falta."""
+    nombre, modulo, funciones, conserva = "Gualbe Datasets", owgualbedatasets, ["task_load"], 1
+
+    def __init__(self):
+        motor = owgualbedatasets.engine
+        clase = owgualbedatasets.OWGualbeDatasets
+        clase.cache_folder = os.path.join(TEMPORAL, "datasets")
+        clase.server = motor.Server("http://127.0.0.1:9/", "http://127.0.0.1:9/", "http://127.0.0.1:9/")
+        self.w = crear(clase)
+        cache, blobs = self.w.cache, []
+        for n in range(4):
+            camino = os.path.join(cache.work_folder(), "d.csv")
+            with open(camino, "w", encoding="utf-8") as salida:
+                salida.write("a,b\n" + "".join(f"{i * (n + 1)},{i / 7:.4f}\n" for i in range(3000)))
+            blobs.append(motor.Blob(f"d{n}.csv", os.path.getsize(camino), motor.git_sha(camino)))
+            os.makedirs(os.path.dirname(cache.file_path(blobs[-1])), exist_ok=True)
+            os.replace(camino, cache.file_path(blobs[-1]))
+        esperar(lambda: not self.ocupado())
+        self.w._set_catalog(motor.build_catalog(blobs))
+        self.n = 0
+
+    @staticmethod
+    def partes(resultado):
+        return [getattr(resultado, "content", None), getattr(resultado, "table", None)]
+
+    def recalcular(self):
+        self.n += 1
+        self.w.show_dataset(self.w.catalog.datasets[f"d{self.n % 4}"])
+        self.w.load_shown()
+
+    def ocupado(self):
+        w = self.w
+        return any(t.task is not None for t in (w, w.preview_worker, w.catalog_worker)) or any(
+            t.isActive() for t in (w._preview_timer, w._convert_timer, w._restore_timer))
+
+    def cancelar(self):
+        self.w.cancel_load()
 
     def con_error(self):
         return self.w.Error.unexpected.is_shown()
@@ -462,7 +505,7 @@ def restaurar(modulo, originales):
         setattr(modulo, nombre, funcion)
 
 
-for Caso in (CasoSmote, CasoFileImport, CasoNomograma, CasoTestScore):
+for Caso in (CasoSmote, CasoFileImport, CasoDatasets, CasoNomograma, CasoTestScore):
     caso = Caso()
     vigia = Vigia(caso.w, caso.partes)
 

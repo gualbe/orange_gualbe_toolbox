@@ -22,7 +22,7 @@ pip install orange_gualbe_toolbox
 
 ## Manual de usuario
 
-Manual práctico y visual en español, con diez ejercicios paso a paso y un caso completo:
+Manual práctico y visual en español, con doce ejercicios paso a paso y un caso completo:
 
 - [Manual en la web](https://gualbe.github.io/orange_gualbe_toolbox/), con buscador, la ayuda
   completa de cada widget y los ejemplos para descargar
@@ -36,9 +36,10 @@ ficticios; los pasajeros son la serie clásica de Box y Jenkins (1949-1960).
 
 ## Workflows de ejemplo
 
-En Orange, menú **Help → Example Workflows**: cuatro flujos listos para abrir, con sus datos,
+En Orange, menú **Help → Example Workflows**: cinco flujos listos para abrir, con sus datos,
 cuyo título empieza por «Toolbox Gualbe»: importar y limpiar, explicar un modelo, usar SMOTE sin
-trampas y predecir una serie temporal.
+trampas, predecir una serie temporal y empezar con un dataset de GitHub (el único que necesita
+conexión a Internet).
 
 ## Widgets
 
@@ -49,6 +50,7 @@ español (F1 o icono **?**).
 |---|---|
 | **SMOTE** | Balancea las clases generando instancias sintéticas de las minoritarias. Muestra la distribución antes y después. |
 | **File Import Pro** | Importa datos desde un archivo o una URL (CSV, TSV, TAB, XLS/XLSX y ARFF) con vista previa y edición de columnas. |
+| **Gualbe Datasets** | Explora por carpetas o categorías los datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub y los carga: tablas, conjuntos de imágenes y ZIP, con vista previa. |
 | **Test & Score Pro** | Evalúa modelos como Test & Score y los compara con tests estadísticos rigurosos, gráficos e informe exportable. |
 | **Data Table Pro** | Muestra varias tablas en pestañas y las edita como una hoja de cálculo: ordenar, reordenar columnas, editar, buscar y reemplazar, tipos y roles; salen las tablas de la pestaña activa. |
 | **Nomogram Pro** | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos y aproximado, con su fidelidad, para el resto; los valores se cambian arrastrando y la predicción es la del modelo real. |
@@ -96,6 +98,24 @@ Reúne en un solo widget lo mejor de **File** y **CSV File Import** de Orange.
   con contraseña, URL con errores o que devuelven una página web, etc.
 
 Las opciones y las ediciones se guardan con el workflow.
+
+### Gualbe Datasets
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_gualbedatasets.png" alt="Widget Gualbe Datasets: carpetas del repositorio, tarjetas de los datasets y galería de un conjunto de imágenes" width="760">
+</p>
+
+Casi mil datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets), sin salir
+de Orange.
+
+- **Explorar** por carpetas o por categorías (contenido, tarea, características, formato y tamaño),
+  con buscador.
+- **Mirar sin cargar**: un clic enseña las primeras filas, las columnas con su significado, la
+  descripción y una galería de imágenes. Baja solo lo necesario y no cambia la salida.
+- **Formatos**: CSV, TSV, TAB, ARFF, Excel y JSON, también comprimidos; ZIP con varias tablas, y
+  conjuntos de imágenes, listos para los widgets de *Image Analytics*.
+- **Tipos y roles** tomados de la documentación de cada dataset, si la tiene, y editables.
+- **Lo descargado se guarda**: volver a cargarlo es inmediato y no necesita conexión.
 
 ### Test & Score Pro
 
@@ -259,7 +279,7 @@ académico, puedes tomar los metadatos de
 (GitHub ofrece «Cite this repository» con el formato APA o BibTeX), por ejemplo:
 
 > Asencio Cortés, G. (2026). *orange_gualbe_toolbox: utilidades visuales de ciencia
-> de datos para Orange Data Mining* (versión 0.8.0) [Software]. Zenodo.
+> de datos para Orange Data Mining* (versión 0.9.0) [Software]. Zenodo.
 > https://doi.org/10.5281/zenodo.24144757
 
 **Componentes de terceros.** El add-on depende de Orange Data Mining (GPL-3.0 o

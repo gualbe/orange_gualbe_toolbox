@@ -1018,6 +1018,8 @@ def format_int(number):
 # ------------------------------------------------------------------- ARFF ----
 
 _ARFF_ATTRIBUTE = re.compile(r"""^('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|\S+)\s+(.*)$""", re.S)
+# «{ low, high} % low < 100»: un comentario detrás de la lista de valores.
+_ARFF_TRAILING_COMMENT = re.compile(r"""^(\{(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|[^'"}])*\})\s*%.*$""")
 _ARFF_DATA = re.compile(rb"^[ \t]*@data\b[^\n]*\n?", re.I | re.M)
 _ARFF_SPARSE_ITEM = re.compile(
     r"""\s*(\d+)\s+('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|[^,}\s]+)\s*(?:,|$)""")
@@ -1114,6 +1116,7 @@ def _arff_attribute(line, number):
     name = _arff_unquote(match.group(1))
     spec = match.group(2).strip()
     if spec.startswith("{"):
+        spec = _ARFF_TRAILING_COMMENT.sub(r"\1", spec)
         if not spec.endswith("}"):
             raise ImportFailure(f"ARFF mal formado en la línea {number}: "
                                 "falta la llave de cierre de los valores nominales.")
@@ -1146,6 +1149,14 @@ def _arff_first_data_line(path, offset, encoding, max_output=None):
         if stripped and not stripped.startswith("%"):
             return stripped
     return ""
+
+
+def _arff_delimiter(line, n_attributes):
+    """ARFF separa los datos con comas, pero Weka admite también espacios o tabuladores."""
+    bare = re.sub(r"""'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*\"""", "x", line)
+    if n_attributes > 1 and "," not in bare and len(bare.split()) == n_attributes:
+        return "\t" if "\t" in bare else " "
+    return ","
 
 
 def _decoded_lines(source, encoding, progress):
@@ -1248,7 +1259,8 @@ def _read_arff(path, options, display_name, limit, progress, head_only, max_outp
         notes += more
     else:
         quote = '"' if '"' in first and "'" not in first else "'"
-        layout = Layout(encoding, ",", quote, ".", None, 0, len(attributes), names,
+        delimiter = _arff_delimiter(first, len(attributes))
+        layout = Layout(encoding, delimiter, quote, ".", None, 0, len(attributes), names,
                         declared, notes, body_offset=offset, comment="%",
                         escapechar="\\", skip_initial_space=True)
         arff_options = Options(na_values="?")

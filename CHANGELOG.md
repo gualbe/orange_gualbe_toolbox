@@ -3,6 +3,24 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.9.0 (2026-12-24)
+
+- Nuevo widget: **Gualbe Datasets**, para explorar y cargar los casi mil datasets del repositorio
+  [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub.
+  - Se explora por carpetas o por categorías (contenido, tarea, características, formato y tamaño),
+    con tarjetas y buscador.
+  - Un clic enseña una vista previa sin cambiar la salida: primeras filas, columnas con su
+    significado, descripción y una muestra de las imágenes. Baja solo lo necesario.
+  - Carga CSV, TSV, TAB, ARFF, Excel y JSON, también comprimidos; ZIP con una o varias tablas, y
+    conjuntos de imágenes, con las columnas que esperan los widgets de *Image Analytics*.
+  - Los tipos y los roles salen de la documentación del dataset, si la tiene, y se pueden cambiar.
+  - Lo descargado se guarda: al abrir un workflow se carga sin conexión.
+- Nuevo workflow de ejemplo, «empezar con un dataset de GitHub», y nuevo capítulo del manual, con dos
+  ejercicios.
+- **File Import Pro**: lee los ARFF con los datos separados por espacios o tabuladores y los que
+  llevan un comentario detrás de la lista de valores de un atributo, como hace Weka. Antes daba un
+  error.
+
 ## 0.8.0 (2026-12-23)
 
 - Nuevo: cuatro workflows de ejemplo en **Help → Example Workflows**, con sus datos incluidos y notas

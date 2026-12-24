@@ -8,6 +8,7 @@ La primera parte vale para cualquier add-on del grupo; ``comprueba_contenido`` c
 lo que dicen las notas de estos ejemplos con lo que calculan.
 """
 import filecmp
+import json
 import os
 import shutil
 import sys
@@ -17,10 +18,26 @@ from xml.etree import ElementTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"))
 
 import ejemplos_lienzo as lienzo  # noqa: E402  (antes que nada de Orange)
-from generar_ejemplos import EJEMPLOS  # noqa: E402
+from generar_ejemplos import EJEMPLOS, VINO  # noqa: E402
 
 from orangecanvas.preview.scanner import preview_parse, scheme_svg_thumbnail  # noqa: E402
 from orangecanvas.registry import set_global_registry  # noqa: E402
+
+def prepara_datasets():
+    """El ejemplo 5 sin Internet: el dataset, ya en la caché; GitHub, inaccesible."""
+    from orangecontrib.orange_gualbe_toolbox.widgets import owgualbedatasets as gds
+    motor = gds.engine
+    cache = motor.Cache(gds.OWGualbeDatasets.cache_folder)
+    gds.OWGualbeDatasets.server = motor.Server("http://127.0.0.1:9/", "http://127.0.0.1:9/",
+                                               motor.GITHUB.web)
+    csv, libro = (f.blob for f in motor.stored_catalog(cache).datasets[VINO].files)
+    datos = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos")
+    os.makedirs(os.path.dirname(cache.file_path(csv)))
+    shutil.copyfile(os.path.join(datos, "wine.csv"), cache.file_path(csv))
+    with open(os.path.join(datos, "wine.ficha.json"), encoding="utf-8") as ficha:
+        cache.write_json(f"index/{libro.sha}.ficha.json", json.load(ficha))
+    return motor.git_sha(cache.file_path(csv)) == csv.sha
+
 
 MAXIMO = 15         # segundos para abrir cada uno, con margen para un ordenador ocupado
 fallos = 0
@@ -45,6 +62,7 @@ def nodo(esquema, titulo):
     return esquema.widget_for_node(n)
 
 
+check(prepara_datasets(), "la copia del dataset es la del catálogo")
 # ------------------------------------------------------- común a los add-ons
 set_global_registry(lienzo.REGISTRO)
 ficheros = sorted(f for f in os.listdir(lienzo.CARPETA) if f.endswith(".ows"))
@@ -109,7 +127,8 @@ def comprueba_carpeta_movida():
             problemas = errores + lienzo.revisa(esquema, e.get("avisos", ()))
             rutas = [esquema.widget_for_node(n).last_path() for n in esquema.nodes
                      if n.description.qualified_name.endswith(".OWFileImport")]
-            check(not problemas and rutas and all(
+            importa = any(clase == "OWFileImport" for clase, *_ in e["nodos"].values())
+            check(not problemas and bool(rutas) == importa and all(
                 os.path.dirname(os.path.realpath(r)) == os.path.realpath(carpeta) for r in rutas),
                 f"{e['fichero']} lee los datos de su carpeta {problemas or ''}")
             lienzo.cierra(esquema)
@@ -127,7 +146,7 @@ def tabla_de(w):
 
 def comprueba_contenido():
     from orangecontrib.orange_gualbe_toolbox.widgets import _fileimport as fi
-    importar, nomograma, smote, serie = (abiertos[e["fichero"]] for e in EJEMPLOS)
+    importar, nomograma, smote, serie, vinos = (abiertos[e["fichero"]] for e in EJEMPLOS)
 
     print("Lo que dicen las notas: 1")
     clientes = nodo(importar, "Clientes")
@@ -229,6 +248,16 @@ def comprueba_contenido():
         texto = w.banner.text()
         check("Supera con evidencia (Diebold-Mariano" in texto and "Random Forest" in texto
               and "Constant" in texto and "No se puede" not in texto, f"{y[k]}: supera a los otros dos")
+
+    print("5")
+    tabla = enviado(vinos, "Gualbe Datasets", "Tres variedades")
+    check(len(tabla) == 178 and len(tabla.domain.class_var.values) == 3
+          and tabla.domain.class_var.name == "Wine", "178 vinos de tres variedades")
+    modelo = nodo(vinos, "Qué los distingue").ranksView.model()
+    check({modelo.index(i, 0).data() for i in (0, 1)} == {"Flavanoids", "Proline"},
+          "los dos atributos que más separan")
+    grafico = nodo(vinos, "Tres variedades")
+    check((grafico.attr_x.name, grafico.attr_y.name) == ("Flavanoids", "Proline"), "ejes")
 
 
 comprueba_carpeta_movida()

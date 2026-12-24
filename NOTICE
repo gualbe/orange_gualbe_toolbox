@@ -82,6 +82,12 @@ separately and are not included in this package:
   <https://github.com/janezd/baycomp>
 - Matplotlib, Copyright (C) the Matplotlib Development Team. Matplotlib
   License (based on the PSF License). <https://matplotlib.org/>
+- Pillow (installed with Matplotlib), Copyright (C) Jeffrey A. Clark and
+  contributors. MIT-CMU License. <https://python-pillow.org/>
+
+The file tests/datos/wine.csv, used only by the tests, is a copy of the Wine
+dataset from the UCI Machine Learning Repository (S. Aeberhard and M. Forina,
+1992), licensed under CC BY 4.0. <https://doi.org/10.24432/C5PC7J>
 
 Portions adapted from Orange Data Mining
 

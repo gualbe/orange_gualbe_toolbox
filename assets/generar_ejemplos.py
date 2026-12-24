@@ -10,12 +10,20 @@ Uso, con el Python de Orange.app (3.40; con la 3.41 no valdrían para la anterio
 ``--imagenes`` guarda además una captura del lienzo de cada uno (en macOS, con
 ``QT_QPA_PLATFORM=cocoa`` para que salga con la letra del sistema).
 
-Los datos de ``tutorials/`` son copias de los de ``manual/datos/``.
+Los datos de ``tutorials/`` son copias de los de ``manual/datos/``. El ejemplo 5 los baja de
+GitHub: hace falta conexión, y deja en ``tests/datos/`` una copia para probarlo sin ella.
 """
+import json
 import os
+import shutil
 import sys
 
-from ejemplos_lienzo import RecentPath, abre, dibuja, genera, termina
+from ejemplos_lienzo import REPO, RecentPath, abre, dibuja, genera, temporal, termina
+
+from orangecontrib.orange_gualbe_toolbox.widgets import owgualbedatasets  # noqa: E402
+
+# Las descargas, aparte de las del usuario.
+owgualbedatasets.OWGualbeDatasets.cache_folder = temporal()
 
 IMPORTAR, TABLA, COMPARAR = "OWFileImport", "OWDataTablePro", "OWTestScorePro"
 # Preprocess y no Impute, que también sustituiría la clase: ya no sería la de los datos de prueba
@@ -62,6 +70,20 @@ def limpia_ciudades(w):
 
 def elige_ciudad(w):
     w.var = w.data.domain["ciudad"]
+
+
+VINO = "ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine"
+
+
+def carga_vino(w):
+    w.go_to(["folder", VINO.rsplit("/", 2)[0]])
+    w.show_dataset(w.catalog.datasets[VINO])
+    w.load_shown()
+
+
+def separa_vinos(w):
+    dominio = w.data.domain
+    w.set_attr((dominio["Flavanoids"], dominio["Proline"]))
 
 
 def mide_abandonos(w):
@@ -210,7 +232,46 @@ EJEMPLOS = [
                (400, 430, 360, 90,
                 "El aviso amarillo recuerda qué test vale con series: Diebold-Mariano. Según él, "
                 "la regresión lineal supera a los otros dos modelos.")]),
+    dict(
+        fichero="5-datasets-de-github.ows",
+        titulo="Toolbox Gualbe 5: empezar con un dataset de GitHub",
+        descripcion="Gualbe Datasets carga un dataset del repositorio gualbe/datasets, con sus "
+                    "tipos y roles ya puestos. Necesita conexión a Internet la primera vez.",
+        nodos={
+            "vinos": ("OWGualbeDatasets", None, (110, 220), {}),
+            "orden": ("OWRank", "Qué los distingue", (330, 140), {}),
+            "puntos": ("OWScatterPlot", "Tres variedades", (330, 300), {}),
+        },
+        enlaces=[("vinos", "Data", "orden", "Data"),
+                 ("vinos", "Data", "puntos", "Data")],
+        prepara={"vinos": carga_vino, "puntos": separa_vinos},
+        notas=[(40, 20, 330, 90,
+                "178 vinos italianos de tres variedades de uva, bajados de GitHub. La clase y los "
+                "tipos salen de la ficha del dataset."),
+               (440, 90, 330, 90,
+                "Qué los distingue ordena los atributos: los que más separan las variedades son "
+                "Flavanoids y Proline."),
+               (440, 250, 330, 90,
+                "Tres variedades dibuja esos dos: cada variedad ocupa su zona, aunque se "
+                "mezclan un poco."),
+               (40, 390, 730, 90,
+                "Abre Gualbe Datasets y elige otro. Un clic lo enseña sin cambiar nada; doble clic o "
+                "Cargar lo envía a los otros dos widgets. Prueba también en Categorías → Conjuntos "
+                "de imágenes.")]),
 ]
+
+
+def guarda_muestra():
+    """El dataset del ejemplo 5 y su ficha, para que tests/test_ejemplos.py no necesite red."""
+    motor = owgualbedatasets.engine
+    cache = motor.Cache(owgualbedatasets.OWGualbeDatasets.cache_folder)
+    dataset = motor.stored_catalog(cache).datasets[VINO]
+    destino = os.path.join(REPO, "tests", "datos")
+    os.makedirs(destino, exist_ok=True)
+    shutil.copyfile(cache.file_path(dataset.files[0].blob), os.path.join(destino, "wine.csv"))
+    ficha = cache.read_json(f"index/{dataset.files[1].blob.sha}.ficha.json")
+    with open(os.path.join(destino, "wine.ficha.json"), "w", encoding="utf-8") as salida:
+        json.dump(ficha, salida, ensure_ascii=False, indent=1)
 
 
 def main():
@@ -222,6 +283,7 @@ def main():
             esquema, _, segundos = abre(ruta)
             dibuja(esquema, os.path.join(imagenes, ejemplo["fichero"][:-4] + ".png"))
             print(f"  abierto en {segundos:.1f} s")
+    guarda_muestra()
     termina()
 
 

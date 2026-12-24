@@ -12,6 +12,7 @@ de Orange: los ejemplos de este add-on empiezan por «Toolbox Gualbe».
 
    widgets/smote
    widgets/fileimport
+   widgets/gualbedatasets
    widgets/testscorepro
    widgets/datatablepro
    widgets/nomogrampro

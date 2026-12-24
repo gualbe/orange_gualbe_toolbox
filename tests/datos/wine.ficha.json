@@ -1,0 +1,130 @@
+{
+ "columns": {
+  "Wine": {
+   "type": "categorical",
+   "role": "class",
+   "values": "1, 2, 3",
+   "meaning": "Clase: variedad de uva (1, 2 o 3)."
+  },
+  "Alcohol": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Grado alcohólico (de 11 a 14,8)."
+  },
+  "Malic Acid": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Ácido málico."
+  },
+  "Ash": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Cenizas."
+  },
+  "Alcalinity of ash": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Alcalinidad de las cenizas."
+  },
+  "Magnesium": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Magnesio (de 70 a 162)."
+  },
+  "Total phenols": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Fenoles totales."
+  },
+  "Flavanoids": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Flavonoides (de 0,34 a 5,08). Muy bajos en la variedad 3."
+  },
+  "Nonflavanoid phenols": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Fenoles no flavonoides."
+  },
+  "Proanthocyanins": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Proantocianidinas."
+  },
+  "Color intensity": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Intensidad del color (de 1,3 a 13)."
+  },
+  "Hue": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Tono del color."
+  },
+  "OD280/OD315 of diluted wines": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Relación de absorbancias a 280 y 315 nm del vino diluido (indica el contenido de proteínas)."
+  },
+  "Proline": {
+   "type": "numeric",
+   "role": "attribute",
+   "values": "",
+   "meaning": "Prolina, un aminoácido (de 278 a 1.680). Muy alta en la variedad 1."
+  }
+ },
+ "card": [
+  [
+   "dataset",
+   "Wine (cultivares italianos)"
+  ],
+  [
+   "resumen",
+   "178 vinos de una misma región de Italia, de tres variedades de uva, con 13 medidas químicas: un dataset pequeño y casi perfectamente separable, ideal para ver por qué hay que normalizar antes de usar kNN."
+  ],
+  [
+   "fichero",
+   "wine"
+  ],
+  [
+   "capítulo",
+   "Clasificación: ciencias naturales y físicas"
+  ],
+  [
+   "origen del fichero",
+   "https://datasets.biolab.si/core/wine.tab"
+  ],
+  [
+   "título original",
+   "Wine"
+  ],
+  [
+   "descripción original (inglés)",
+   "This is the data on wines grown in the same region in Italy but derived from three different cultivars. Wines are profiled by chemical analysis that reports on the quantities of thirteen constituents, including alcohol, malic acid, and flavanoids."
+  ],
+  [
+   "fuente",
+   "UCI ML Repository"
+  ],
+  [
+   "url",
+   "https://datasets.biolab.si/wine.tab"
+  ],
+  [
+   "libro de fichas",
+   "https://github.com/gualbe/datasets/tree/main/ciencia_de_datos"
+  ]
+ ]
+}

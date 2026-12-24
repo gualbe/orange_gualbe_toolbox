@@ -13,13 +13,13 @@ def portada():
     p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(18); rico(p, "ORANGE DATA MINING · CATEGORÍA «TOOLBOX GUALBE»", "D9D3FA", 10, True)
     p = c.add_paragraph(style="Title"); p.add_run("Toolbox Gualbe")
     p = c.add_paragraph(); p.paragraph_format.space_after = Pt(16); rico(p, "Manual de usuario práctico, con ejercicios paso a paso", "FFFFFF", 17)
-    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0); rico(p, "Add-on orange_gualbe_toolbox, versión 0.8.0", "D9D3FA", 11)
+    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(0); rico(p, "Add-on orange_gualbe_toolbox, versión 0.9.0", "D9D3FA", 11)
     aire(26)
-    ic = ["owfileimport", "owdatatablepro", "owsmote", "owtestscorepro", "ownomogrampro"]; no = ["File Import Pro", "Data Table Pro", "SMOTE", "Test & Score Pro", "Nomogram Pro"]; ve = ["Importar", "Limpiar", "Balancear", "Evaluar", "Explicar"]
-    t = tabla_base(1, 5, [3.4] * 5); bordes(t); margenes(t, 60, 40)
+    ic = ["owgualbedatasets", "owfileimport", "owdatatablepro", "owsmote", "owtestscorepro", "ownomogrampro"]; no = ["Gualbe Datasets", "File Import Pro", "Data Table Pro", "SMOTE", "Test & Score Pro", "Nomogram Pro"]; ve = ["Encontrar", "Importar", "Limpiar", "Balancear", "Evaluar", "Explicar"]
+    t = tabla_base(1, 6, [ANCHO / 6] * 6); bordes(t); margenes(t, 60, 40)
     for c, i, n, v in zip(t.rows[0].cells, ic, no, ve):
-        p = c.paragraphs[0]; p.alignment = 1; p.paragraph_format.space_after = Pt(6); p.paragraph_format.line_spacing = 1.0; alt(p.add_run().add_picture(f"{CAP}/icono_{i}.png", width=Cm(2.4)), f"Icono de {n}")
-        p = c.add_paragraph(); p.alignment = 1; p.paragraph_format.space_after = Pt(0); rico(p, v, MORADO, 13, True); p = c.add_paragraph(); p.alignment = 1; rico(p, n, GRIS, 9.5)
+        p = c.paragraphs[0]; p.alignment = 1; p.paragraph_format.space_after = Pt(6); p.paragraph_format.line_spacing = 1.0; alt(p.add_run().add_picture(f"{CAP}/icono_{i}.png", width=Cm(2.1)), f"Icono de {n}")
+        p = c.add_paragraph(); p.alignment = 1; p.paragraph_format.space_after = Pt(0); rico(p, v, MORADO, 12, True); p = c.add_paragraph(); p.alignment = 1; rico(p, n, GRIS, 9)
     aire(26)
     FIG_SIN("e11_flujo", 14.5)
     p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(16); p.alignment = 1; rico(p, "Gualberto Asencio Cortés · Diciembre de 2026", GRIS, 10.5)
@@ -45,7 +45,7 @@ h = s.header.paragraphs[0]; h.paragraph_format.tab_stops.add_tab_stop(Cm(ANCHO),
 b = el("w:pBdr"); b.append(el("w:bottom", val="single", sz=4, space=4, color="C9CDD6")); h._p.get_or_add_pPr().append(b)
 f = s.footer.paragraphs[0]; f.alignment = 1; campo(f, "PAGE", "1")
 for r in f.runs: r.font.size = Pt(9); r.font.color.rgb = RGBColor.from_string(GRIS)
-c = doc.core_properties; c.title = "Toolbox Gualbe: manual de usuario práctico"; c.author = "Gualberto Asencio Cortés"; c.language = "es-ES"; c.subject = "Add-on orange_gualbe_toolbox 0.8.0 para Orange Data Mining"; c.keywords = "Orange, manual, ejercicios"; c.comments = ""
+c = doc.core_properties; c.title = "Toolbox Gualbe: manual de usuario práctico"; c.author = "Gualberto Asencio Cortés"; c.language = "es-ES"; c.subject = "Add-on orange_gualbe_toolbox 0.9.0 para Orange Data Mining"; c.keywords = "Orange, manual, ejercicios"; c.comments = ""
 json.dump([list(m) for m in marcas], open(TRABAJO + "/marcas.json", "w"))
 for x in (doc.element, doc.styles.element, s.header._element, s.footer._element): ordena(x)
 for k, x in enumerate(doc.element.iter("{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"), 1): x.set("id", str(k)); x.attrib.pop("title", None)

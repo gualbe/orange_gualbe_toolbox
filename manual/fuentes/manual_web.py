@@ -37,8 +37,8 @@ CONFIG = dict(
     acento="#7b68ee", acento_texto="#4b3bb3", icono=os.path.join(ICONOS, "category.svg"),
     portada=dict(
         titulo="Toolbox Gualbe para Orange",
-        lema="Importa, limpia, balancea, evalúa y explica. Manual práctico del add-on **orange_gualbe_toolbox**: cinco "
-             "widgets con su ayuda completa, diez ejercicios paso a paso, un caso final y cuatro ejemplos listos para abrir.",
+        lema="Encuentra, importa, limpia, balancea, evalúa y explica. Manual práctico del add-on **orange_gualbe_toolbox**: "
+             "seis widgets con su ayuda completa, doce ejercicios paso a paso, un caso final y cinco ejemplos listos para abrir.",
         imagen=(os.path.join(FIGS, "e11_flujo.png"), "Flujo de Orange del caso práctico final: importar, limpiar, "
                 "completar, comparar modelos y explicar el elegido"),
         datos=[f"Versión {VERSION}", "Diciembre de 2026", "Gualberto Asencio Cortés"],
@@ -55,9 +55,10 @@ CAPITULOS = {
     "4": "Crea filas de las clases con pocos casos para que el modelo no las ignore.",
     "5": "Compara modelos y averigua si la diferencia es real o casual, también con series temporales.",
     "6": "Mira cuánto pesa cada dato en una predicción y pregunta «¿y si…?».",
-    "7": "Un proyecto completo en seis pasos: qué clientes corren riesgo de marcharse y por qué.",
-    "8": "Los problemas habituales con su solución, y el glosario.",
-    "9": "Las respuestas a los retos y dónde seguir."}
+    "7": "Explora casi mil datasets de GitHub, míralos por dentro y cárgalos, también de imágenes.",
+    "8": "Un proyecto completo en seis pasos: qué clientes corren riesgo de marcharse y por qué.",
+    "9": "Los problemas habituales con su solución, y el glosario.",
+    "10": "Las respuestas a los retos y dónde seguir."}
 
 # Apartado con la ventana de cada widget: (widget, fichero del icono y de la ayuda, ejercicios que lo usan)
 WIDGETS = {
@@ -65,10 +66,11 @@ WIDGETS = {
     "La ventana de Data Table Pro": ("Data Table Pro", "datatablepro", "ejercicio 3 y ejercicio 4"),
     "La ventana de SMOTE": ("SMOTE", "smote", "ejercicio 5 y ejercicio 6"),
     "La ventana de Test & Score Pro": ("Test & Score Pro", "testscorepro", "ejercicio 6, ejercicio 7 y ejercicio 8"),
-    "Cómo se lee": ("Nomogram Pro", "nomogrampro", "ejercicio 9 y ejercicio 10")}
+    "Cómo se lee": ("Nomogram Pro", "nomogrampro", "ejercicio 9 y ejercicio 10"),
+    "La ventana de Gualbe Datasets": ("Gualbe Datasets", "gualbedatasets", "ejercicio 11 y ejercicio 12")}
 # Otros apartados con página propia
 PAGINAS = {
-    "Ejemplos listos para abrir": "Cuatro flujos completos, con sus datos, para abrir en Orange o descargar.",
+    "Ejemplos listos para abrir": "Cinco flujos completos, con sus datos, para abrir en Orange o descargar.",
     "Problemas frecuentes": "Qué hacer cuando un archivo no se lee como esperas."}
 TONOS = dict(consejo=("verde", "Consejo"), atencion=("rojo", "Atención"), comprueba=("azul", "Comprueba el resultado"),
              reto=("violeta", "Reto"), idea=("gris", "Qué has aprendido"))
@@ -142,8 +144,8 @@ def caja(tipo, *textos, titulo=None):
             trozos[-1].append(x[2:])
         else:
             trozos.append([x[2:]])
-    if tipo == "reto" and "capítulo 9" not in "".join(textos):
-        trozos.append("[Ver la solución](capítulo_9)")
+    if tipo == "reto" and "capítulo 10" not in "".join(textos):
+        trozos.append("[Ver la solución](capítulo_10)")
     s.caja(tono, titulo or rotulo, *trozos)
 
 
@@ -201,7 +203,7 @@ def datos():
 
 
 def ejemplos():
-    s.h(2, "Los cuatro, uno a uno")
+    s.h(2, "Los cinco, uno a uno")
     s.p("También puedes descargarlos y abrirlos en Orange con **File → Open**. Hace falta tener instalado el add-on.")
     for n, ruta in enumerate(EJEMPLOS, 1):
         raiz = ElementTree.parse(ruta).getroot()

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "orange_gualbe_toolbox"
-version = "0.8.0"
+version = "0.9.0"
 description = "Utilidades visuales de ciencia de datos para Orange Data Mining."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -53,6 +53,6 @@ include = ["orangecontrib*"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"orangecontrib.orange_gualbe_toolbox.widgets" = ["icons/*.svg"]
+"orangecontrib.orange_gualbe_toolbox.widgets" = ["icons/*.svg", "*.json.gz"]
 "orangecontrib.orange_gualbe_toolbox.tutorials" = ["*.ows", "*.csv", "*.xlsx"]
 "orangecontrib.orange_gualbe_toolbox" = ["_help/html/**/*"]

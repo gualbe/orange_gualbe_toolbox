@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Toolbox Gualbe 5: empezar con un dataset de GitHub" description="Gualbe Datasets carga un dataset del repositorio gualbe/datasets, con sus tipos y roles ya puestos. Necesita conexión a Internet la primera vez.">
+	<nodes>
+		<node id="0" name="Gualbe Datasets" qualified_name="orangecontrib.orange_gualbe_toolbox.widgets.owgualbedatasets.OWGualbeDatasets" project_name="orange_gualbe_toolbox" version="" title="Gualbe Datasets" position="(110, 220)" />
+		<node id="1" name="Rank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="Qué los distingue" position="(330, 140)" />
+		<node id="2" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="Tres variedades" position="(330, 300)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(40, 20, 330, 90)" font-family="Helvetica" font-size="14">178 vinos italianos de tres variedades de uva, bajados de GitHub. La clase y los tipos salen de la ficha del dataset.</text>
+		<text id="1" type="text/plain" rect="(440, 90, 330, 90)" font-family="Helvetica" font-size="14">Qué los distingue ordena los atributos: los que más separan las variedades son Flavanoids y Proline.</text>
+		<text id="2" type="text/plain" rect="(440, 250, 330, 90)" font-family="Helvetica" font-size="14">Tres variedades dibuja esos dos: cada variedad ocupa su zona, aunque se mezclan un poco.</text>
+		<text id="3" type="text/plain" rect="(40, 390, 730, 90)" font-family="Helvetica" font-size="14">Abre Gualbe Datasets y elige otro. Un clic lo enseña sin cambiar nada; doble clic o Cargar lo envía a los otros dos widgets. Prueba también en Categorías → Conjuntos de imágenes.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="literal">{'controlAreaVisible': True, 'loaded_source': {'key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'path': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine.csv', 'size': 11301, 'sha': '889df9ebfc5ff3dc14bd1324b2e2888789cb42dc', 'member': '', 'label': '', 'per_class': 0, 'options': {'format': 'auto', 'encoding': 'auto', 'delimiter': 'auto', 'quotechar': '"', 'decimal': 'auto', 'thousands': 'auto', 'skip_rows': 0, 'header': -1, 'na_values': '?, ., NA, N/A, NaN, nan, null, NULL, None, #N/A, ~', 'comment': '', 'max_rows': 0, 'sheet': '', 'date_order': 'auto', 'max_download_mb': 500}}, 'place': ['folder', 'ciencia_de_datos/04_clasificacion_ciencias_naturales'], 'savedWidgetGeometry': None, 'shown_key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'source_configs': {}, 'splitter_state': b'', 'tree_mode': 0, '__version__': 1}</properties>
+		<properties node_id="1" format="pickle">gASV2AAAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiME3NhdmVk
+V2lkZ2V0R2VvbWV0cnmUTowQc2VsZWN0ZWRfbWV0aG9kc5SPlCiMDUdpbmkgRGVjcmVhc2WUjBVV
+bml2YXJpYXRlIFJlZ3Jlc3Npb26UjBZJbmZvcm1hdGlvbiBHYWluIFJhdGlvlIwIUlJlbGllZkaU
+kIwHc29ydGluZ5RLAEsBhpSMC19fdmVyc2lvbl9flEsEjBBjb250ZXh0X3NldHRpbmdzlF2UdS4=
+</properties>
+		<properties node_id="2" format="pickle">gASVtQMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
+ZW9tZXRyeZROjAlzZWxlY3Rpb26UTowRdG9vbHRpcF9zaG93c19hbGyUiIwPdmlzdWFsX3NldHRp
+bmdzlH2UjAVncmFwaJR9lCiMC2FscGhhX3ZhbHVllEuAjA1jbGFzc19kZW5zaXR5lImMEWppdHRl
+cl9jb250aW51b3VzlImMC2ppdHRlcl9zaXpllEsAjBNsYWJlbF9vbmx5X3NlbGVjdGVklImMFm9y
+dGhvbm9ybWFsX3JlZ3Jlc3Npb26UiYwLcG9pbnRfd2lkdGiUSwqMDHNob3dfZWxsaXBzZZSJjAlz
+aG93X2dyaWSUiYwLc2hvd19sZWdlbmSUiIwNc2hvd19yZWdfbGluZZSJdYwLX192ZXJzaW9uX1+U
+SwWMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSU
+k5QpgZR9lCiMBnZhbHVlc5R9lCiMCmF0dHJfY29sb3KUjARXaW5llEtlhpSMCmF0dHJfbGFiZWyU
+Tkr+////hpSMCmF0dHJfc2hhcGWUTkr+////hpSMCWF0dHJfc2l6ZZROSv7///+GlIwGYXR0cl94
+lIwKRmxhdmFub2lkc5RLZoaUjAxhdHRyX3hfbG93ZXKUTkr+////hpSMDGF0dHJfeF91cHBlcpRO
+Sv7///+GlIwGYXR0cl95lIwHUHJvbGluZZRLZoaUjAxhdHRyX3lfbG93ZXKUTkr+////hpSMDGF0
+dHJfeV91cHBlcpROSv7///+GlGgLfZRoGEsFdYwKYXR0cmlidXRlc5R9lCiMB0FsY29ob2yUSwKM
+Ck1hbGljIEFjaWSUSwKMA0FzaJRLAowRQWxjYWxpbml0eSBvZiBhc2iUSwKMCU1hZ25lc2l1bZRL
+AowNVG90YWwgcGhlbm9sc5RLAmgsSwKMFE5vbmZsYXZhbm9pZCBwaGVub2xzlEsCjA9Qcm9hbnRo
+b2N5YW5pbnOUSwKMD0NvbG9yIGludGVuc2l0eZRLAowDSHVllEsCjBxPRDI4MC9PRDMxNSBvZiBk
+aWx1dGVkIHdpbmVzlEsCaDNLAmgjSwF1jAVtZXRhc5R9lIwEdGltZZRLAHViYXUu
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

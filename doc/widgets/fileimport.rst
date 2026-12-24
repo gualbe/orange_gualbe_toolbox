@@ -55,7 +55,8 @@ corregirlo en **Tipo**.
        celda combinada se copia a todas las que abarca, y los errores como
        ``#N/A`` son valores perdidos.
    * - **ARFF**
-     - Numéricos, nominales, fechas, textos, ``?`` y formato disperso. La última
+     - Numéricos, nominales, fechas, textos, ``?`` y formato disperso. Los datos pueden ir
+       separados por comas, espacios o tabuladores. La última
        columna nominal, o la llamada ``class``, se toma como clase.
 
 Los archivos de texto también pueden estar comprimidos (gzip, bzip2, xz o un ZIP

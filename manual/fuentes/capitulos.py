@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_toolbox. See the LICENSE and NOTICE files for details.
-"""Texto del manual, capítulos 1 a 9. No se ejecuta solo: lo leen manual.py (Word) y
+"""Texto del manual, capítulos 1 a 10. No se ejecuta solo: lo leen manual.py (Word) y
 manual_web.py (web), que le dan las piezas con las que escribir: H, P, B, T, FIG, caja…"""
 
 # ------------------------------------------------------------- 1
 H("1. Antes de empezar", 1)
-P("Toolbox Gualbe añade a Orange cinco widgets que cubren el camino completo de un análisis: traer los datos, dejarlos limpios, balancear las clases, comparar modelos con rigor y explicar el modelo elegido. Este manual enseña a usarlos **haciendo**: cada capítulo presenta un widget y después lo pone a trabajar en ejercicios guiados, con el resultado que debes obtener.")
-caja("consejo", "Los resultados de este manual se han obtenido ejecutando cada ejercicio con Orange 3.40 y Toolbox Gualbe 0.8.0. Con otra versión de Orange puede variar algún decimal. Los tiempos de cálculo dependen siempre de tu ordenador.", titulo="Sobre los resultados")
+P("Toolbox Gualbe añade a Orange seis widgets que cubren el camino completo de un análisis: encontrar y traer los datos, dejarlos limpios, balancear las clases, comparar modelos con rigor y explicar el modelo elegido. Este manual enseña a usarlos **haciendo**: cada capítulo presenta un widget y después lo pone a trabajar en ejercicios guiados, con el resultado que debes obtener.")
+caja("consejo", "Los resultados de este manual se han obtenido ejecutando cada ejercicio con Orange 3.40 y Toolbox Gualbe 0.9.0. Con otra versión de Orange puede variar algún decimal. Los tiempos de cálculo dependen siempre de tu ordenador.", titulo="Sobre los resultados")
 H("¿Qué widget necesito?", 2)
 T(["Quiero…", "Widget", "Capítulo"], [
   ["Abrir un CSV, un Excel, un ARFF o una dirección web, y corregir tipos y roles", "**File Import Pro**", "2"],
@@ -15,20 +15,21 @@ T(["Quiero…", "Widget", "Capítulo"], [
   ["Entrenar con clases muy desiguales", "**SMOTE**", "4"],
   ["Saber qué modelo es mejor y si la diferencia es real o casual", "**Test & Score Pro**", "5"],
   ["Entender por qué un modelo predice lo que predice", "**Nomogram Pro**", "6"],
-  ["Ver todo el proceso junto", "Los anteriores, encadenados", "7"]], [10.2, 4.6, 2.2])
+  ["Encontrar datos para practicar o enseñar, también de imágenes", "**Gualbe Datasets**", "7"],
+  ["Ver todo el proceso junto", "Los de los capítulos 2 a 6, encadenados", "8"]], [10.2, 4.6, 2.2])
 H("Instalación", 2)
-i = Pasos(); i("Abre Orange y ve al menú **Options → Add-ons…**", "Pulsa **Add more…**, escribe `orange_gualbe_toolbox` y acepta.", "Marca el add-on en la lista, pulsa **OK** y **reinicia Orange**.", "Comprueba que en el panel izquierdo aparece la categoría **Toolbox Gualbe**, de color morado, con sus cinco widgets.")
+i = Pasos(); i("Abre Orange y ve al menú **Options → Add-ons…**", "Pulsa **Add more…**, escribe `orange_gualbe_toolbox` y acepta.", "Marca el add-on en la lista, pulsa **OK** y **reinicia Orange**.", "Comprueba que en el panel izquierdo aparece la categoría **Toolbox Gualbe**, de color morado, con sus seis widgets.")
 P("Si usas Orange desde Python, instálalo en su mismo entorno con `pip install orange_gualbe_toolbox`.")
 H("Lo imprescindible de Orange", 2)
 B("**Añadir un widget**: haz clic en él en el panel izquierdo, o haz clic derecho en el lienzo y escribe su nombre.",
   "**Conectar**: arrastra desde el borde derecho de un widget hasta el borde izquierdo de otro.",
   "**Abrir**: doble clic sobre el widget. **Renombrar**: selecciónalo y pulsa **F2**.",
-  "**Ayuda**: con el widget abierto, pulsa **F1** o el icono **?** de su barra inferior. Los cinco tienen su ayuda en español.")
+  "**Ayuda**: con el widget abierto, pulsa **F1** o el icono **?** de su barra inferior. Los seis tienen su ayuda en español.")
 H("Elegir qué viaja por una conexión", 3)
 P("Muchos widgets tienen varias salidas o entradas, y Orange elige una pareja por su cuenta. Cuando no sea la que quieres, haz **doble clic sobre la línea** y arrastra de la casilla de salida a la de entrada correctas. Si la entrada admite un solo enlace, el anterior se quita solo.", sig=True)
 FIG("dialogo", "La ventana **Edit Links**: aquí la salida __Data__ de Data Table Pro va a la entrada __Data__ de Impute.", 9)
 caja("atencion", "Al conectar **Data Table Pro** con otro widget, Orange elige por defecto **Selected Data** (solo las filas seleccionadas). Si no hay nada seleccionado, al siguiente widget no le llega nada. Para enviar la tabla completa, cambia el enlace a **Data → Data**. Es el tropiezo más habitual y saldrá en varios ejercicios.")
-H("Lo que comparten los cinco widgets", 2)
+H("Lo que comparten los seis widgets", 2)
 T(["Elemento", "Para qué sirve"], [
   ["**Apply Automatically** o **Send Automatically**", "Con la casilla marcada, cada cambio se aplica al momento. Desmárcala para preparar varios cambios y aplicarlos de una vez con el botón."],
   ["Barra inferior", "Acceso a la ayuda y al informe, número de filas que entran y salen, y mensajes."],
@@ -36,19 +37,21 @@ T(["Elemento", "Para qué sirve"], [
   ["Iconos de tipo", "**N** numérica, **C** categórica, **S** texto, **T** fecha u hora."],
   ["Roles", "**Atributo**: sirve para predecir. **Clase** u **objetivo**: lo que se predice. **Meta**: acompaña a la fila (nombre, código…), pero los modelos no la usan."]], [5.2, 11.8])
 H("Los datos de los ejercicios", 2)
-P("Junto a este manual hay una carpeta llamada `datos` con tres archivos. Cópiala donde te resulte cómodo. Los demás ejercicios usan tablas que ya vienen con Orange: se abren con el widget **File**, en su lista desplegable.")
+P("Junto a este manual hay una carpeta llamada `datos` con tres archivos. Cópiala donde te resulte cómodo. Otros usan tablas que ya vienen con Orange: se abren con el widget **File**, en su lista desplegable. Los dos del capítulo 7 bajan los datos de Internet.")
 T(["Archivo", "Contenido", "Ejercicios"], [
   ["`clientes_telecom.csv`", "400 clientes **ficticios** de una compañía telefónica; hay que predecir si abandonan. Está sucio a propósito.", "1, 3, 4, 6 y caso final"],
   ["`ventas.xlsx`", "Ventas **ficticias** de seis tiendas, con dos hojas y celdas combinadas.", "2 y 4"],
   ["`pasajeros_aereos.csv`", "Pasajeros mensuales de líneas aéreas, 1949-1960 (serie clásica de Box y Jenkins), en miles, preparada para predecir los tres meses siguientes.", "8"],
-  ["`zoo`, `heart_disease`, `housing`", "Tablas de ejemplo incluidas en Orange.", "5, 7, 9 y 10"]], [5.0, 9.0, 3.0])
+  ["`zoo`, `heart_disease`, `housing`", "Tablas de ejemplo incluidas en Orange.", "5, 7, 9 y 10"],
+  ["`wine`, `traffic_signs_imagenes`", "Del repositorio gualbe/datasets de GitHub. Se cargan con **Gualbe Datasets**.", "11 y 12"]], [5.0, 9.0, 3.0])
 H("Ejemplos listos para abrir", 2)
-P("Desde la versión 0.8.0, el add-on trae cuatro flujos ya montados, con sus datos y con notas que los explican. Abre **Help → Example Workflows** y elige uno de los que empiezan por **Toolbox Gualbe**. Usan los **mismos archivos** que los ejercicios, así que sirven para ver el resultado antes de empezar o para comparar el tuyo.")
+P("El add-on trae cinco flujos ya montados, con sus datos y con notas que los explican. Abre **Help → Example Workflows** y elige uno de los que empiezan por **Toolbox Gualbe**. Usan los **mismos datos** que los ejercicios, así que sirven para ver el resultado antes de empezar o para comparar el tuyo.")
 T(["Ejemplo", "Qué muestra", "Relacionado con"], [
   ["**1**. Importar un CSV difícil y limpiarlo", "Las ciudades antes y después de corregirlas, y un Excel en otra pestaña", "Ejercicios 1 a 4"],
   ["**2**. Por qué se marcharía este cliente", "El nomograma del cliente de riesgo", "Caso práctico, pasos 4 y 5"],
   ["**3**. SMOTE solo en el entrenamiento", "El mismo modelo, con y sin SMOTE. Omite la ciudad y rellena los huecos tras separar los datos: por eso sus cifras no son las del ejercicio", "Ejercicio 6"],
-  ["**4**. Predecir el futuro sin hacer trampas", "La ventana deslizante con hueco, con las mismas cifras", "Ejercicio 8"]], [5.2, 7.2, 4.6], 9)
+  ["**4**. Predecir el futuro sin hacer trampas", "La ventana deslizante con hueco, con las mismas cifras", "Ejercicio 8"],
+  ["**5**. Empezar con un dataset de GitHub", "Un dataset del repositorio y las variables que distinguen sus clases. Necesita conexión la primera vez", "Ejercicio 11"]], [5.2, 7.2, 4.6], 9)
 FIG("ejemplo2", "El ejemplo 2 recién abierto: las notas dicen qué mirar en cada widget.", 15.5)
 
 # ------------------------------------------------------------- 2
@@ -72,7 +75,7 @@ FIG2("e1_av", "e1_col", "Izquierda: las dos opciones que hay que cambiar. Derech
 i("En la tabla de columnas, haz clic en el **Rol** de `alta` y elige **Meta**: la fecha de alta ya está resumida en `antigüedad_meses`.", "Baja hasta `abandono` y pon su rol en **Clase**: es lo que querremos predecir.", "Abre **Data Table** para ver la tabla que ha salido.")
 caja("comprueba", "- **400 filas**, **11 columnas** y **0,4 %** de valores perdidos.", "- 4 columnas numéricas, 4 categóricas, 2 de texto y 1 de fecha.", "- `consumo_gb` tiene un 4,8 % de perdidos (19 de 400), y no queda ningún aviso.")
 FIG("e1_flujo", "El flujo del ejercicio 1.", 7)
-caja("reto", "Mira la columna **Únicos** de `ciudad`. ¿Cuántos valores distintos hay? La empresa solo trabaja en cinco ciudades: ¿qué está pasando? (Solución en el capítulo 9; lo arreglaremos en el ejercicio 3).")
+caja("reto", "Mira la columna **Únicos** de `ciudad`. ¿Cuántos valores distintos hay? La empresa solo trabaja en cinco ciudades: ¿qué está pasando? (Solución en el capítulo 10; lo arreglaremos en el ejercicio 3).")
 caja("idea", "Empieza siempre por mirar la vista previa y los avisos. Casi todos los problemas de un CSV se resuelven con **Saltar filas**, **Valores perdidos** y los roles. Guarda el flujo: las opciones se guardan con él.")
 
 EJER(2, "Un Excel con hojas y celdas combinadas", "Elegir la hoja correcta y corregir un código numérico que en realidad es una categoría.", "`ventas.xlsx`", "Inicial")
@@ -258,7 +261,37 @@ caja("idea", "Un nomograma aproximado resume el comportamiento **general**. Si e
 caja("reto", "Vuelve a la fila 1 y pon `RM` en **8**. ¿Qué predice el modelo? ¿Puedes fiarte de la suma de puntos?")
 
 # ------------------------------------------------------------- 7
-H("7. Caso práctico: retener clientes", 1)
+H("7. Gualbe Datasets: datos para practicar", 1)
+FICHA("owgualbedatasets", "Explora los casi mil datasets del repositorio **gualbe/datasets** de GitHub, los enseña por dentro y los carga: tablas, conjuntos de imágenes y archivos ZIP.", "ninguna.", "__Data__, el dataset cargado.")
+P("Es el único widget del add-on que necesita **conexión a Internet**, y solo la primera vez que cargas cada dataset: después queda guardado en tu ordenador.")
+H("La ventana de Gualbe Datasets", 2)
+FIG("gd_vista", "Gualbe Datasets con un dataset en vista previa.")
+LEYENDA("**Repositorio**: cuántos datasets hay y de cuándo es la lista. **Actualizar** la pide de nuevo y **Descargas** gestiona lo que ya tienes guardado.", "**Explorar por**: carpetas del repositorio o categorías (contenido, tarea, características, formato y tamaño).", "**Buscar**, dentro de la carpeta o categoría elegida.", "**Tarjetas**: azul, una tabla; rosa, un conjunto de imágenes. Una flecha verde marca lo ya descargado.", "**Dataset elegido**: su ruta en GitHub, el formato y sus cifras.", "**Cargar**: lo envía por la salida.", "**Pestañas**: imágenes, vista previa, columnas, información y opciones de lectura. Solo aparecen las que hacen falta.")
+caja("consejo", "**Un clic enseña; doble clic carga.** Mirar un dataset no cambia la salida, así que puedes curiosear sin estropear el flujo.", titulo="La regla que hay que recordar")
+
+EJER(11, "Encontrar un dataset y ponerlo a trabajar", "Buscar por tarea, leer la ficha antes de cargar y comprobar qué variables distinguen las clases.", "`wine`, del repositorio de GitHub", "Inicial")
+FIG("gd_flujo", "Flujo del ejercicio 11.", 7)
+i = Pasos()
+i("Conecta **Gualbe Datasets** a **Rank** y a **Scatter Plot**.", "Abre Gualbe Datasets, pulsa **Categorías** y elige **Tarea → Clasificación multiclase**. Hay 73 datasets.", "Escribe `wine` en el buscador: quedan tres. Haz **un clic** en **Wine (cultivares italianos)**.",
+  "Abre la pestaña **Columnas**. No has tenido que decir cuál es la clase: `Wine` ya lo es, porque lo indica la ficha del dataset. Lee la columna **Significado**.")
+FIG("gd_columnas", "La pestaña **Columnas**, con el tipo, el rol y el significado de cada variable.", 15)
+i("Pulsa **Cargar**. El botón pasa a decir **✓ Cargado**.", "Abre **Rank**: ordena las variables según cuánto ayudan a distinguir las tres variedades de uva.", "En **Scatter Plot**, elige las dos primeras: `Flavanoids` en el eje X y `Proline` en el eje Y.")
+FIG2("gd_rank", "gd_puntos", "Izquierda: las variables, de más a menos informativas. Derecha: las dos mejores separan bastante bien las tres variedades.", 7.0, 9.4)
+caja("comprueba", "- **178 filas** y **14 columnas**: 13 numéricas y una categórica, sin valores perdidos.", "- En Rank, `Flavanoids` va primero (0,429 en **Gain ratio**) y `Proline`, segundo (0,391).")
+caja("reto", "Haz un solo clic en **wine_quality_red**, sin cargarlo. ¿Cuántas filas tiene y qué hay que predecir? ¿Qué enseña Scatter Plot en ese momento?")
+
+EJER(12, "Un conjunto de imágenes", "Mirar un ZIP de imágenes sin descargarlo, probar con unas pocas y entender la tabla que sale.", "`traffic_signs_imagenes`, del repositorio de GitHub", "Medio")
+i = Pasos()
+i("Conecta **Gualbe Datasets** a **Data Table**.", "En **Carpetas**, abre `ciencia_de_datos → 11_imagenes` y haz clic en la tarjeta rosa **Señales de tráfico**. En la pestaña **Imágenes** aparece una muestra de cada categoría.", "Haz clic en una categoría de la lista para ver solo las suyas.")
+FIG("gd_i_vista", "Un conjunto de imágenes, visto sin descargarlo.", 15)
+i("Pon **Imágenes por categoría** en **5** y pulsa **Cargar**. Es la forma de probar deprisa con un conjunto grande.", "Mira **Data Table**: cada fila es una imagen. `category` es la clase; `image` dice dónde está el archivo, y `width` y `height`, sus medidas.", "Vuelve a poner **Todas** y pulsa **Cargar** otra vez.")
+caja("comprueba", "- Con 5 por categoría salen **15 filas**. Con todas, **70**: 19 `regulatory`, 28 `warning` y 23 `yield`.", "- Son 6 columnas: la clase, el nombre, la ruta, el tamaño, el ancho y el alto.")
+caja("consejo", "Para seguir, instala el add-on **Image Analytics**: **Image Viewer** muestra las imágenes e **Image Embedding** las convierte en números con los que ya se puede entrenar un modelo y evaluarlo en Test & Score Pro.", titulo="Y después, ¿qué?")
+caja("reto", "En **Etiquetas**, elige **La tabla traffic_signs.csv**. ¿Qué columna nueva aparece y qué contiene?")
+caja("idea", "Antes de cargar un dataset, mira cuántas filas tiene, qué hay que predecir y qué significa cada columna. Todo eso está a un clic y evita muchos errores después.")
+
+# ------------------------------------------------------------- 8
+H("8. Caso práctico: retener clientes", 1)
 P("Reunimos todo en un proyecto completo. La compañía telefónica quiere saber **qué clientes corren riesgo de marcharse** y qué puede hacer. Datos: `clientes_telecom.csv`, los mismos (y ficticios) de los ejercicios 1 y 3.")
 FIG("e11_flujo", "Flujo completo: importar, limpiar, completar, comparar y explicar.", 15.5)
 H("Paso 1. Importar y limpiar", 2)
@@ -282,8 +315,8 @@ B("**Quién**: clientes recientes, con contrato mensual y varias llamadas a sopo
 caja("consejo", "Exporta el informe de Test & Score Pro y guarda el nomograma como imagen con el icono de guardar de su barra inferior: con esos dos documentos tienes la evidencia y la explicación.")
 caja("reto", "Repite la evaluación con SMOTE como en el ejercicio 6 y decide: si una llamada de retención es barata y perder un cliente es caro, ¿qué versión usarías?")
 
-# ------------------------------------------------------------- 8
-H("8. Consulta rápida", 1)
+# ------------------------------------------------------------- 9
+H("9. Consulta rápida", 1)
 H("Problemas habituales", 2)
 T(["Problema", "Causa probable", "Solución"], [
   ["No aparece la categoría Toolbox Gualbe", "Orange no se ha reiniciado", "Cierra Orange del todo y ábrelo de nuevo"],
@@ -293,7 +326,9 @@ T(["Problema", "Causa probable", "Solución"], [
   ["Test & Score Pro: varias variables objetivo", "Solo la ventana deslizante admite varias", "Elige ese muestreo o deja una con **Select Columns**"],
   ["Test & Score Pro no arranca y muestra **Evaluar**", "Hay más de 2.000 entrenamientos previstos", "Reduce iteraciones o pulsa **Evaluar**"],
   ["Nomogram Pro: fidelidad baja", "El modelo combina atributos", "Úsalo solo como orientación y fíjate en el rombo"],
-  ["Los cambios de Data Table Pro no se recuperan", "La tabla de entrada ha cambiado", "Es una protección: repítelos sobre los datos nuevos"]], [5.6, 5.5, 5.9], 9)
+  ["Los cambios de Data Table Pro no se recuperan", "La tabla de entrada ha cambiado", "Es una protección: repítelos sobre los datos nuevos"],
+  ["Gualbe Datasets: no carga un dataset", "No hay conexión y no estaba descargado", "Conéctate la primera vez; después ya no hace falta"],
+  ["Gualbe Datasets: el botón dice **Cargar** y no sale nada", "Un clic solo enseña el dataset", "Pulsa **Cargar** o haz doble clic en la tarjeta"]], [5.6, 5.5, 5.9], 9)
 H("Glosario", 2)
 T(["Término", "Significado"], [
   ["Accuracy (CA)", "Proporción de aciertos."], ["AUC", "Capacidad de ordenar los casos de menos a más probable. 0,5 es azar; 1, perfecto."], ["F1", "Equilibrio entre precisión y recall."],
@@ -301,8 +336,8 @@ T(["Término", "Significado"], [
   ["Precisión", "De los casos señalados por el modelo, cuántos lo eran de verdad."], ["Recall", "De los casos reales, cuántos ha detectado el modelo."], ["RMSE", "Error típico de una predicción numérica, en sus mismas unidades. Menos es mejor."],
   ["ROPE", "Diferencia tan pequeña que, en la práctica, da igual."], ["Validación cruzada", "Repartir los datos en partes y evaluar cada una con un modelo entrenado con las demás."], ["Valor p", "Lo sorprendente que sería una diferencia así si en realidad no hubiera ninguna. Por debajo de α, se considera evidencia."]], [4.2, 12.8])
 
-# ------------------------------------------------------------- 9
-H("9. Soluciones de los retos", 1)
+# ------------------------------------------------------------- 10
+H("10. Soluciones de los retos", 1)
 T(["Ejercicio", "Solución"], [
   ["1", "Hay **12** valores distintos: las cinco ciudades y siete variantes mal escritas (sevilla, SEVILLA, Sevlla, Malaga, Cadiz, Cordoba y granada). Para el ordenador, cada una es otra ciudad."],
   ["2", "A la tienda **302** (zona Sur) en el trimestre **T2**, la fila 20."],
@@ -314,6 +349,8 @@ T(["Ejercicio", "Solución"], [
   ["8", "Empeora ligeramente: el RMSE pasa de 19,8 a **20,5**. En esta serie conviene aprovechar toda la historia. El ganador no cambia."],
   ["9", "La probabilidad baja del 85,3 % al **52,1 %**."],
   ["10", "Predice **43,0**. La suma de puntos da 37,3 y aparece el aviso: hay que quedarse con la predicción del modelo real."],
+  ["11", "**1.599** filas y 12 columnas; hay que predecir `quality`, la calidad del vino. Scatter Plot sigue enseñando los 178 vinos de antes, porque mirar un dataset no cambia la salida."],
+  ["12", "Aparece `sign`, el nombre de la señal en inglés, como meta. Las categorías siguen siendo la clase."],
   ["Caso final", "No hay una única respuesta. Si llamar es barato y perder un cliente es caro, compensa la versión **con SMOTE**: en el ejercicio 6 detecta más del doble de abandonos, a cambio de más llamadas innecesarias."]], [2.6, 14.4])
 H("Para saber más", 2)
 B("Ayuda completa de cada widget: **F1** o el icono **?** de su ventana.", "Código, novedades y avisos de errores: https://github.com/gualbe/orange_gualbe_toolbox", "Página del paquete: https://pypi.org/project/orange-gualbe-toolbox/", "Para citar el add-on: https://doi.org/10.5281/zenodo.24144757")

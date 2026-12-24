@@ -397,6 +397,18 @@ t = banco.abrir(escribir("campos.arff", "@relation a\n@attribute x numeric\n@att
                          "@data\n1,2\n3\n4,5,6\n7,8\n"))
 correcto(t, "ARFF con filas irregulares", 4, 2)
 check("más de" in banco.avisos() and "menos de" in banco.avisos(), "ARFF irregular: informa")
+for separador, nombre in ((" ", "espacios"), ("\t", "tabuladores"), ("  ", "espacios dobles")):
+    t = banco.abrir(escribir(f"{nombre.replace(' ', '_')}.arff", "@relation a\n@attribute x numeric\n"
+                             "@attribute y {'a b', c} % un comentario\n@attribute z numeric\n@data\n"
+                             + "".join(separador.join(fila) + "\n" for fila in
+                                       (("1", "'a b'", "2.5"), ("?", "c", "-3e2"), ("4", "c", "7")))))
+    if correcto(t, f"ARFF separado por {nombre}", 3, 3):
+        check(t.domain["y"].values == ("a b", "c") and t.get_column("z")[1] == -300
+              and np.isnan(t.get_column("x")[1]), f"ARFF separado por {nombre}: valores")
+t = banco.abrir(escribir("porcentaje.arff", "@relation a\n@attribute x {'5 % }', no} % nota }\n"
+                         "@attribute y numeric\n@data\n'5 % }',1\nno,2\n"))
+if correcto(t, "ARFF con % en un valor", 2, 2):
+    check(t.domain["x"].values == ("5 % }", "no"), "ARFF: el % de un valor no es un comentario")
 t = banco.abrir(escribir("no_declarado.arff", "@relation a\n@attribute x {a,b}\n@attribute y numeric\n"
                          "@data\na,1\nc,2\nb,xx\n"))
 if correcto(t, "ARFF con valor no declarado", 3, 2):

@@ -47,7 +47,8 @@ class Flujo:
             w = self.s.widget_for_node(node)
             if w is None: return False
             if getattr(w, "task", None) is not None or getattr(w, "_task", None) is not None: return False
-            for t in ("_after_preview", "_after_task", "_debounce", "_window_timer", "_filter_timer"):
+            if any(getattr(getattr(w, t, None), "task", None) is not None for t in ("preview_worker", "catalog_worker")): return False
+            for t in ("_after_preview", "_after_task", "_debounce", "_window_timer", "_filter_timer", "_preview_timer", "_search_timer", "_convert_timer", "_restore_timer"):
                 q = getattr(w, t, None)
                 if q is not None and hasattr(q, "isActive") and q.isActive(): return False
         return True
