@@ -23,7 +23,9 @@ basta con `./montar.sh --web --guardar`: el Word y el PDF no se tocan.
 
 Los cambios hechos a mano en el Word o en `docs/` se pierden al guardar. `montar.sh` comprueba que la
 web tiene todo el texto y las figuras del Word, los enlaces, el buscador y las descargas, y no guarda
-nada si algo falla. Aun así, mire las páginas cambiadas, también con la ventana estrecha.
+nada si algo falla. También comprueba (`direcciones.py`) que siguen valiendo las direcciones de la web
+publicada: si cambia el número de un capítulo o el texto de un título, apunte la antigua en `RUTAS` o
+`ANCLAS`, en `manual_web.py`. Aun así, mire las páginas cambiadas, también con la ventana estrecha.
 
 ## Repetir capturas
 

@@ -72,6 +72,15 @@ WIDGETS = {
 PAGINAS = {
     "Ejemplos listos para abrir": "Cinco flujos completos, con sus datos, para abrir en Orange o descargar.",
     "Problemas frecuentes": "Qué hacer cuando un archivo no se lee como esperas."}
+# Direcciones ya publicadas: no cambian aunque cambie el número o el texto del título, para que los
+# enlaces directos sigan valiendo. direcciones.py comprueba que no se pierde ninguna.
+RUTAS = {
+    "Caso práctico: retener clientes": "7-caso-practico-retener-clientes",
+    "Consulta rápida": "8-consulta-rapida",
+    "Soluciones de los retos": "9-soluciones-de-los-retos"}
+ANCLAS = {
+    "Lo que comparten los seis widgets": "lo-que-comparten-los-cinco-widgets",
+    "Los cinco, uno a uno": "los-cuatro-uno-a-uno"}
 TONOS = dict(consejo=("verde", "Consejo"), atencion=("rojo", "Atención"), comprueba=("azul", "Comprueba el resultado"),
              reto=("violeta", "Reto"), idea=("gris", "Qué has aprendido"))
 
@@ -91,7 +100,9 @@ def H(t, n):
     if n == 1 or propia:
         cierra()
     if n == 1:
-        s.capitulo(t, CAPITULOS[t.split(".")[0]])
+        numero, titulo = t.split(". ", 1)
+        s.capitulo(t, CAPITULOS[numero])
+        s.pag.ruta = RUTAS.get(titulo, s.pag.ruta)
     elif t in WIDGETS:
         widget, fichero, _ = WIDGETS[t]
         s.pagina(t, f"Las partes de la ventana, una a una, y la ayuda completa de {widget}.", os.path.join(ICONOS, f"ow{fichero}.svg"))
@@ -101,9 +112,15 @@ def H(t, n):
         if t.startswith("Ejemplos"):
             al_cerrar.append(ejemplos)
     else:
+        ancla_antigua(t)
         s.h(n - bool(s.pag.padre), t)       # en una página propia, los apartados suben un nivel
         if t == "Los datos de los ejercicios":
             al_cerrar.append(datos)
+
+
+def ancla_antigua(t):
+    if t in ANCLAS:
+        s.html(f'<span id="{ANCLAS[t]}"></span>')
 
 
 def P(t, **_):
@@ -203,6 +220,7 @@ def datos():
 
 
 def ejemplos():
+    ancla_antigua("Los cinco, uno a uno")
     s.h(2, "Los cinco, uno a uno")
     s.p("También puedes descargarlos y abrirlos en Orange con **File → Open**. Hace falta tener instalado el add-on.")
     for n, ruta in enumerate(EJEMPLOS, 1):

@@ -33,7 +33,7 @@ else
   for x in docx pdf; do cp "$TRABAJO/manual.$x" "$TRABAJO/manual/Manual_Toolbox_Gualbe.$x"; done
 fi
 
-web() { "$PY" "$AQUI/manual_web.py" "$1" "$TRABAJO/manual"; "$PY" "$AQUI/web/comprobar.py" "$1" "$TRABAJO/manual/Manual_Toolbox_Gualbe.docx"; }
+web() { "$PY" "$AQUI/manual_web.py" "$1" "$TRABAJO/manual"; "$PY" "$AQUI/web/comprobar.py" "$1" "$TRABAJO/manual/Manual_Toolbox_Gualbe.docx"; "$PY" "$AQUI/direcciones.py" "$1"; }
 web "$TRABAJO/docs"; echo "Resultado en $TRABAJO"
 if [[ $GUARDAR == 1 ]]; then      # solo si lo anterior está bien
   [[ $SOLO_WEB == 1 ]] || cp "$TRABAJO"/manual/Manual_Toolbox_Gualbe.{docx,pdf} "$REPO/manual/"
