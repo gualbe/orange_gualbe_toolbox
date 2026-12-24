@@ -49,6 +49,8 @@ anteriores.
 - **Buscar** filtra la carpeta o categoría en la que estás, también sus subcarpetas, por
   nombre, título, tarea, característica o formato. No distingue mayúsculas ni tildes.
 - Una **flecha verde** marca lo que ya está descargado.
+- Arrastra la **línea que separa los dos paneles** para dar más sitio a las tarjetas o al dataset. Con
+  un doble clic vuelve al reparto inicial.
 - **Documentos** abre en GitHub los textos que acompañan a una carpeta.
 
 El mismo dataset en varios formatos (por ejemplo, CSV y XLSX) es una sola tarjeta. Las tareas y

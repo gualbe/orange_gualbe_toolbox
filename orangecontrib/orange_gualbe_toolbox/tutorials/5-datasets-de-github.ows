@@ -17,10 +17,10 @@
 	</annotations>
 	<thumbnail />
 	<node_properties>
-		<properties node_id="0" format="literal">{'controlAreaVisible': True, 'loaded_source': {'key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'path': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine.csv', 'size': 11301, 'sha': '889df9ebfc5ff3dc14bd1324b2e2888789cb42dc', 'member': '', 'label': '', 'per_class': 0, 'options': {'format': 'auto', 'encoding': 'auto', 'delimiter': 'auto', 'quotechar': '"', 'decimal': 'auto', 'thousands': 'auto', 'skip_rows': 0, 'header': -1, 'na_values': '?, ., NA, N/A, NaN, nan, null, NULL, None, #N/A, ~', 'comment': '', 'max_rows': 0, 'sheet': '', 'date_order': 'auto', 'max_download_mb': 500}}, 'place': ['folder', 'ciencia_de_datos/04_clasificacion_ciencias_naturales'], 'savedWidgetGeometry': None, 'shown_key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'source_configs': {}, 'splitter_state': b'', 'tree_mode': 0, '__version__': 1}</properties>
+		<properties node_id="0" format="literal">{'cards_share': 0.45, 'controlAreaVisible': True, 'loaded_source': {'key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'path': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine.csv', 'size': 11301, 'sha': '889df9ebfc5ff3dc14bd1324b2e2888789cb42dc', 'member': '', 'label': '', 'per_class': 0, 'options': {'format': 'auto', 'encoding': 'auto', 'delimiter': 'auto', 'quotechar': '"', 'decimal': 'auto', 'thousands': 'auto', 'skip_rows': 0, 'header': -1, 'na_values': '?, ., NA, N/A, NaN, nan, null, NULL, None, #N/A, ~', 'comment': '', 'max_rows': 0, 'sheet': '', 'date_order': 'auto', 'max_download_mb': 500}}, 'place': ['folder', 'ciencia_de_datos/04_clasificacion_ciencias_naturales'], 'savedWidgetGeometry': None, 'shown_key': 'ciencia_de_datos/04_clasificacion_ciencias_naturales/wine/wine', 'source_configs': {}, 'tree_mode': 0, '__version__': 1}</properties>
 		<properties node_id="1" format="pickle">gASV2AAAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiME3NhdmVk
-V2lkZ2V0R2VvbWV0cnmUTowQc2VsZWN0ZWRfbWV0aG9kc5SPlCiMDUdpbmkgRGVjcmVhc2WUjBVV
-bml2YXJpYXRlIFJlZ3Jlc3Npb26UjBZJbmZvcm1hdGlvbiBHYWluIFJhdGlvlIwIUlJlbGllZkaU
+V2lkZ2V0R2VvbWV0cnmUTowQc2VsZWN0ZWRfbWV0aG9kc5SPlCiMDUdpbmkgRGVjcmVhc2WUjAhS
+UmVsaWVmRpSMFVVuaXZhcmlhdGUgUmVncmVzc2lvbpSMFkluZm9ybWF0aW9uIEdhaW4gUmF0aW+U
 kIwHc29ydGluZ5RLAEsBhpSMC19fdmVyc2lvbl9flEsEjBBjb250ZXh0X3NldHRpbmdzlF2UdS4=
 </properties>
 		<properties node_id="2" format="pickle">gASVtQMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv

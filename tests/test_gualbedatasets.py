@@ -32,6 +32,7 @@ TEMPORAL = tempfile.mkdtemp(prefix="toolbox_gds_")
 set_widget_settings_dir_components(TEMPORAL, "aislado")
 
 from AnyQt.QtCore import QCoreApplication, QEvent, Qt
+from AnyQt.QtTest import QTest
 from AnyQt.QtWidgets import QApplication, QMessageBox
 from Orange.data import DiscreteVariable, StringVariable
 
@@ -779,6 +780,62 @@ def prueba_errores_de_red():
         time.sleep(0.005)
 
 
+def prueba_separador():
+    """Las tarjetas tienen sitio de entrada y el separador se mueve en cualquier ventana."""
+    w = crear(cache_nueva(), {"splitter_state": b"antiguo"})  # el ajuste de la 0.9.0
+    w.show()
+    esperar(w)
+    s, casos = w.splitter, [None] + list(w.catalog.datasets)[:4]
+    casos += [k for k, d in w.catalog.datasets.items() if d.kind == motor.IMAGES][:1]
+
+    def tamano(alto, ancho=1100):
+        w.resize(ancho, alto)
+        for _ in range(4):
+            app.processEvents()
+        return w.height() == alto
+
+    for clave in casos:
+        if clave is not None:
+            ver(w, clave)
+        for alto in (520, 600, 700, 780, 1000):
+            s.reset()
+            cabe = tamano(alto)
+            arriba, abajo = s.sizes()
+            filas = w.cards.viewport().height() / vista.CARD_HEIGHT
+            check(cabe and filas >= (2 if alto < 700 else 3) and abajo >= arriba,
+                  f"{clave}, {alto} px: reparto inicial {s.sizes()}, {filas:.1f} filas")
+            s.moveSplitter(s.height(), 1)
+            mayor = s.sizes()[0]
+            s.moveSplitter(0, 1)
+            menor = s.sizes()[0]
+            check(mayor - menor > (100 if alto < 600 else 170) and mayor > 1.15 * arriba
+                  and w.cards.viewport().height() >= vista.CARD_HEIGHT,
+                  f"{clave}, {alto} px: recorrido de {menor} a {mayor}, inicial {arriba}")
+
+    tamano(900)
+    s.moveSplitter(round(s.height() * 0.6), 1)
+    elegido = s.share
+    tamano(520)
+    ver(w, casos[1])
+    tamano(900)
+    check(abs(s.sizes()[0] / sum(s.sizes()) - elegido) < 0.01 and abs(elegido - 0.6) < 0.02,
+          "pasar por una ventana pequeña no cambia el reparto elegido")
+    ajustes = w.settingsHandler.pack_data(w)
+    cerrar(w)
+    w = crear(cache_nueva(), ajustes)
+    w.show()
+    esperar(w)
+    tamano(900)
+    check(abs(w.splitter.share - elegido) < 1e-9, "el reparto se guarda con el workflow")
+    QTest.mouseDClick(w.splitter.handle(1), Qt.LeftButton)
+    check(w.splitter.share == modulo.CARDS_SHARE, "doble clic en el separador: el reparto inicial")
+    cerrar(w)
+    for malo in ("x", 0.0, 7.5, None, float("nan")):
+        w = crear(cache_nueva(), {"cards_share": malo})
+        check(w.splitter.share == modulo.CARDS_SHARE, f"reparto guardado no válido: {malo!r}")
+        cerrar(w)
+
+
 def prueba_ancha():
     """Miles de columnas: la vista previa no las prepara todas."""
     nombres = [f"g{i}" for i in range(20000)]
@@ -799,7 +856,8 @@ def prueba_ancha():
 
 
 PRUEBAS = (prueba_catalogo, prueba_tablas, prueba_zip, prueba_imagenes, prueba_cache,
-           prueba_explorar, prueba_cargar, prueba_workflow, prueba_errores_de_red, prueba_ancha)
+           prueba_explorar, prueba_cargar, prueba_workflow, prueba_errores_de_red, prueba_separador,
+           prueba_ancha)
 
 if __name__ == "__main__":
     for prueba in PRUEBAS:

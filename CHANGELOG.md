@@ -3,6 +3,13 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.9.1 (2026-12-24)
+
+- **Gualbe Datasets**: más sitio para las tarjetas de los datasets, que ahora ocupan casi la mitad de la
+  ventana. El separador entre los dos paneles se ve mejor, y con un doble clic vuelve al reparto inicial.
+- Corregido: en **Gualbe Datasets**, con la ventana pequeña no se podía mover el separador para ampliar
+  las tarjetas, y el reparto elegido se perdía al cambiar de tamaño o al guardar el workflow.
+
 ## 0.9.0 (2026-12-24)
 
 - Nuevo widget: **Gualbe Datasets**, para explorar y cargar los casi mil datasets del repositorio

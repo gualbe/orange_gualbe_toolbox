@@ -6,8 +6,8 @@
 from collections import Counter
 
 from AnyQt.QtCore import (
-    QAbstractListModel, QByteArray, QBuffer, QElapsedTimer, QIODevice, QModelIndex, QPointF, QRect, QRectF,
-    QSize, Qt, pyqtSignal,
+    QAbstractListModel, QByteArray, QBuffer, QElapsedTimer, QEvent, QIODevice, QModelIndex,
+    QPointF, QRect, QRectF, QSize, Qt, pyqtSignal,
 )
 from AnyQt.QtGui import (
     QBrush, QColor, QFont, QFontMetrics, QIcon, QImage, QImageReader, QPainter, QPainterPath,
@@ -15,7 +15,8 @@ from AnyQt.QtGui import (
 )
 from AnyQt.QtWidgets import (
     QAbstractItemView, QApplication, QComboBox, QFormLayout, QFrame, QLabel, QLineEdit, QListView,
-    QListWidget, QListWidgetItem, QSpinBox, QStyle, QStyledItemDelegate, QToolButton, QWidget,
+    QListWidget, QListWidgetItem, QSpinBox, QSplitter, QSplitterHandle, QStyle, QStyledItemDelegate,
+    QToolButton, QWidget,
 )
 
 from orangecontrib.orange_gualbe_toolbox.widgets import _gds_engine as engine
@@ -259,6 +260,7 @@ class CardsView(QListView):
         self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setMouseTracking(True)
+        self.setMinimumHeight(CARD_HEIGHT + 2 * self.frameWidth() + 6)  # siempre cabe una fila
         self.setItemDelegate(CardDelegate(self))
         self.setModel(CardsModel(self))
         self._entered = QElapsedTimer()
@@ -310,6 +312,84 @@ class CardsView(QListView):
         self.setCurrentIndex(index)
         self.scrollTo(index)
         return True
+
+
+# --------------------------------------------------------------- separador ----
+
+class _Handle(QSplitterHandle):
+    """Una línea con un asa en el centro, que se marca al pasar el ratón."""
+
+    def __init__(self, orientation, parent):
+        super().__init__(orientation, parent)
+        self.setAttribute(Qt.WA_Hover)
+        self.setToolTip("Arrastra para repartir el espacio. Doble clic: el reparto inicial.")
+
+    def paintEvent(self, _event):
+        palette = self.palette()
+        window, text = palette.color(QPalette.Window), palette.color(QPalette.WindowText)
+        active = self.underMouse()
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        middle = QRectF(self.rect()).center()
+        painter.setPen(QPen(_blend(window, text, 0.18), 1))
+        painter.drawLine(QPointF(0, middle.y()), QPointF(self.width(), middle.y()))
+        grip = QRectF(0, 0, 56, 5)
+        grip.moveCenter(middle)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(palette.color(QPalette.Highlight) if active else _blend(window, text, 0.4))
+        painter.drawRoundedRect(grip, 2.5, 2.5)
+
+    def mouseDoubleClickEvent(self, _event):
+        self.splitter().reset()
+
+
+class SharedSplitter(QSplitter):
+    """Dos paneles, uno sobre otro, que conservan su proporción.
+
+    La proporción solo la cambia el usuario. Al variar el tamaño de la ventana o lo que
+    necesita un panel se vuelve a aplicar, así que un momento de estrechez no deja huella.
+    """
+    share_changed = pyqtSignal(float)
+
+    def __init__(self, default, parent=None):
+        super().__init__(Qt.Vertical, parent)
+        self.default = self.share = default
+        self.setHandleWidth(13)
+        self.setChildrenCollapsible(False)
+        self.splitterMoved.connect(self._on_moved)
+
+    def createHandle(self):
+        return _Handle(self.orientation(), self)
+
+    def set_share(self, share):
+        self.share = share
+        self._apply()
+
+    def reset(self):
+        self.set_share(self.default)
+        self.share_changed.emit(self.share)
+
+    def _on_moved(self, *_):
+        top, bottom = self.sizes()
+        if top + bottom:
+            self.share = top / (top + bottom)
+            self.share_changed.emit(self.share)
+
+    def _apply(self):
+        room = self.height() - self.handleWidth()
+        if self.count() == 2 and room > 0:
+            top = round(room * self.share)
+            self.setSizes([top, room - top])
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._apply()
+
+    def event(self, event):
+        done = super().event(event)
+        if event.type() == QEvent.LayoutRequest:
+            self._apply()
+        return done
 
 
 # ---------------------------------------------------------------- imágenes ----

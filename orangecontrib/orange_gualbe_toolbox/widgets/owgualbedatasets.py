@@ -22,8 +22,8 @@ from typing import List
 from AnyQt.QtCore import QObject, QSize, Qt, QTimer, QUrl, pyqtSignal
 from AnyQt.QtGui import QColor, QDesktopServices, QTextDocument
 from AnyQt.QtWidgets import (
-    QAbstractItemView, QButtonGroup, QComboBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
-    QMenu, QMessageBox, QPushButton, QSizePolicy, QSpinBox, QSplitter, QStackedWidget,
+    QAbstractItemView, QButtonGroup, QComboBox, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
+    QMenu, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QSplitter, QStackedWidget,
     QTableView, QTabWidget, QTextBrowser, QToolButton, QTreeWidget, QTreeWidgetItem,
     QVBoxLayout, QWidget,
 )
@@ -57,6 +57,7 @@ BIG_TABLE = 300 * 1024 * 1024
 SIZE_RANGES = (("Hasta 1 MB", 0, 1), ("De 1 a 10 MB", 1, 10), ("De 10 a 50 MB", 10, 50),
                ("Más de 50 MB", 50, float("inf")))
 FOLDERS, CATEGORIES = range(2)
+CARDS_SHARE = 0.45
 PICTURE_COLUMNS = (engine.IMAGE_NAME, engine.IMAGE, engine.SIZE, engine.WIDTH, engine.HEIGHT)
 
 
@@ -244,7 +245,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
     shown_key = Setting("", schema_only=True)
     place = Setting(["folder", ""])
     tree_mode = Setting(FOLDERS)
-    splitter_state = Setting(b"")
+    cards_share = Setting(CARDS_SHARE)  # parte del alto para las tarjetas
 
     want_main_area = True
     server = engine.GITHUB
@@ -342,7 +343,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         box.layout().addWidget(self.tree)
 
     def _build_main_area(self):
-        self.splitter = QSplitter(Qt.Vertical, self)
+        self.splitter = view.SharedSplitter(CARDS_SHARE, self)
         self.mainArea.layout().addWidget(self.splitter)
 
         explorer = QWidget(self)
@@ -377,12 +378,12 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
                                        "no lo cargues, la salida no cambia.", self))
         self.pages.addWidget(self._build_details())
         self.splitter.addWidget(self.pages)
-        self.splitter.setStretchFactor(0, 2)
-        self.splitter.setStretchFactor(1, 3)
-        self.splitter.setChildrenCollapsible(False)
-        self.splitter.setSizes([300, 440])
-        if self.splitter_state:
-            self.splitter.restoreState(self.splitter_state)
+        if isinstance(self.cards_share, float) and 0 < self.cards_share < 1:
+            self.splitter.set_share(self.cards_share)
+        self.splitter.share_changed.connect(self._on_share)
+
+    def _on_share(self, share):
+        self.cards_share = share
 
     def _build_details(self):
         page = QWidget(self)
@@ -463,6 +464,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         layout.addWidget(self.type_bar)
 
         self.tabs = QTabWidget(self)
+        self.tabs.setMinimumHeight(90)  # menos de lo que piden: deja sitio a las tarjetas
         layout.addWidget(self.tabs, 1)
         self.gallery_page = QSplitter(Qt.Horizontal, self)
         self.categories = view.CategoryList(self)
@@ -488,7 +490,11 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self.info_browser = QTextBrowser(self)
         self.info_browser.setOpenExternalLinks(True)
         self.tabs.addTab(self.info_browser, "Información")
-        self.tabs.addTab(self.options_panel, "Opciones de lectura")
+        # Con barra de desplazamiento: si no, su alto sería el mínimo de todo el panel.
+        self.options_page = QScrollArea(self, widgetResizable=True)
+        self.options_page.setFrameShape(QFrame.NoFrame)
+        self.options_page.setWidget(self.options_panel)
+        self.tabs.addTab(self.options_page, "Opciones de lectura")
         self.tabs.setTabVisible(0, False)
         return page
 
@@ -931,7 +937,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         request.member = request.member or content.member
         pictures = bool(content.pictures)
         self.tabs.setTabVisible(0, pictures)
-        self.tabs.setTabVisible(self.tabs.indexOf(self.options_panel), not pictures)
+        self.tabs.setTabVisible(self.tabs.indexOf(self.options_page), not pictures)
         if first and (pictures or self.tabs.currentWidget() in (self.gallery_page, self.info_browser)):
             self.tabs.setCurrentIndex(0 if pictures else 1)
         self.categories.set_pictures(content.pictures)
@@ -1431,10 +1437,6 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             ("Archivo", path), ("Filas", format_int(len(table))),
             ("Versión (sha)", request.file.blob.sha if request.file is not None else "")])
         self.report_data("Datos", table)
-
-    def closeEvent(self, event):
-        self.splitter_state = bytes(self.splitter.saveState())
-        super().closeEvent(event)
 
     def onDeleteWidget(self):
         for timer in (self._preview_timer, self._search_timer, self._convert_timer,
