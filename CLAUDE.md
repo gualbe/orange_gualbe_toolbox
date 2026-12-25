@@ -278,6 +278,32 @@ Antes de tocar widgets, ayuda o empaquetado lee
   `type=image` y `origin`, `size`, `width`, `height`).
 - Tests sin red: `cache_folder` y `server` son atributos de clase que se sustituyen.
 
+### Decisiones del panel de tutoriales de Gualbe Datasets (0.10.0, 2026-12-25)
+
+- Pedido por el usuario: a la derecha, la página del dataset elegido en su libro
+  (https://gualbe.github.io/libro-datasets-orange/), con elementos que sirvan para trabajar en el
+  workflow, y un filtro que deje solo los datasets con tutorial.
+- Partes: `_gds_book.py` (sin Qt: descarga, lectura y composición de la ficha), `_gds_panel.py` (panel) y
+  `_gds_canvas.py` (lienzo).
+- El libro tiene todos los derechos reservados: en el paquete y en los tests va solo la lista de fichas
+  (`"book"` en `gualbe_datasets.json.gz`), nunca su contenido. Las páginas se piden al verlas, con la
+  ventana abierta, y se guardan. Los tests usan una ficha inventada con el mismo formato.
+- La página se compone de nuevo, sin sus scripts. Sus controles son enlaces `gualbe:<orden>/<dato>`, que
+  recibe `_on_book`; los demás se abren en el navegador del usuario. Si el libro cambia de formato, se
+  pierden botones, no el texto.
+- Se ve con el navegador de Qt, que hay que importar antes de crear la `QApplication`, y esta necesita un
+  nombre (`QApplication(["x"])`; con `[]`, Qt aborta). Sin él, o sin pantalla (el de Qt 6.8 se cierra en
+  `offscreen`), un `QTextBrowser` sin gráficos. Para probar el navegador en Orange-Gualbe:
+  `QT_QPA_PLATFORM=cocoa … tests/test_gualbedatasets.py prueba_tutorial`.
+- Montar un flujo es un solo «Deshacer» y no pisa lo que haya en el lienzo. Los widgets del libro que
+  abren datos (*Datasets*, *File*, *Import Images*) son este mismo; si hacen falta más archivos, se
+  añaden otros Gualbe Datasets, vacíos si el archivo no es de la ficha. Los widgets llegan con sus
+  opciones de fábrica y los pasos van en una nota.
+- Canales: el rotulado en la flecha; si no, el que el libro rotula en otra flecha del mismo widget; si
+  no, el que propone Orange, con los datos preparados de Preprocess antes que su receta. Entre datos y
+  *Hierarchical Clustering* se intercala Distances. Lo que no se puede conectar se dice.
+- Si faltan widgets de otro add-on o hay que bajar más de 20 MB, se pregunta antes.
+
 ### Tareas en segundo plano (0.7.5)
 
 - Los widgets con tareas heredan de `ReleasingConcurrentMixin` (`_concurrent.py`), no de
@@ -314,7 +340,7 @@ paquete; `manual/` y `docs/` no. Cómo se rehace todo: `manual/fuentes/LEEME.md`
 | SMOTE | `owsmote.py` / `OWSmote` | Balancea las clases con instancias sintéticas (SMOTE, SMOTENC o SMOTEN); gráfico antes/después. |
 | File Import Pro | `owfileimport.py` / `OWFileImport` (motor en `_fileimport.py`) | Importa desde archivo o URL (CSV, TSV, TAB, XLS/XLSX y ARFF) con vista previa, edición de columnas e importación avanzada. |
 | Data Table Pro | `owdatatablepro.py` / `OWDataTablePro` (motor en `_dtp_engine.py`) | Muestra varias tablas en pestañas y las edita: ordenar, reordenar, editar, buscar y reemplazar, tipos y roles; sus salidas Data y Selected Data son las de la pestaña activa. |
-| Gualbe Datasets | `owgualbedatasets.py` / `OWGualbeDatasets` (motor en `_gds_engine.py`, vistas en `_gds_view.py`) | Explora por carpetas o categorías el repositorio gualbe/datasets de GitHub y carga sus tablas, conjuntos de imágenes y ZIP, con vista previa. |
+| Gualbe Datasets | `owgualbedatasets.py` / `OWGualbeDatasets` (motor en `_gds_engine.py`, vistas en `_gds_view.py`, tutorial en `_gds_book.py`, `_gds_panel.py` y `_gds_canvas.py`) | Explora por carpetas o categorías el repositorio gualbe/datasets de GitHub y carga sus tablas, conjuntos de imágenes y ZIP, con vista previa y el tutorial del libro, que monta su flujo en el lienzo. |
 | Nomogram Pro | `ownomogrampro.py` / `OWNomogramPro` (motor en `_nomo_engine.py`) | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos (verificado) y aproximado, con su fidelidad, para el resto; predicción siempre del modelo real. |
 | Test & Score Pro | `owtestscorepro.py` / `OWTestScorePro` (`_tsp_*.py`) | Evalúa modelos como Test & Score, también con ventana deslizante para series temporales, y los compara con tests rigurosos, gráficos, tablas de resultados e informe HTML o PDF. |
 
