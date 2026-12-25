@@ -50,5 +50,6 @@ fig("e8_import", "e8_import", crop=(.31, 0, 1, .55)); fig("e8_opc", "e8_vent", c
 fig("e9_vent", "e9_tipico", marcas=[(.215, .022), (.215, .165), (.215, .275), (.215, .4), (.215, .545), (.985, .022), (.985, .1), (.985, .565), (.985, .635)], crop=(0, 0, 1, .8))
 fig("e9_mov", "e9_mov", crop=(.25, 0, 1, .72)); fig("e10_a", "e10_a", crop=(0, 0, 1, .78)); fig("e10_c", "e10_c", crop=(.25, 0, 1, .73))
 fig("e11_ts", "e11_ts", crop=(.31, 0, 1, .48)); fig("e11_riesgo", "e11_riesgo", crop=(.23, 0, 1, .75))
-fig("gd_vista", "gd_vista", marcas=[(.243, .022), (.243, .155), (.87, .022), (.985, .20), (.62, .478), (.872, .477), (.665, .637)])
+fig("gd_vista", "gd_vista", marcas=[(.195, .022), (.195, .15), (.022, .218), (.482, .022), (.683, .11), (.40, .462), (.602, .473), (.51, .632), (.86, .022)])
+fig("gd_tut_flujo", "gd_tut_flujo"); fig("gd_tut_columnas", "gd_tut_columnas"); recorta_blanco("gd_montado")
 fig("gd_columnas", "gd_columnas", crop=(.27, .445, 1, .965)); fig("gd_rank", "gd_rank", crop=(.32, 0, .98, .945)); fig("gd_puntos", "gd_puntos", crop=(.36, 0, 1, .94)); fig("gd_i_vista", "gd_i_vista", crop=(.27, 0, 1, .965))

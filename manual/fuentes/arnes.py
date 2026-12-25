@@ -13,7 +13,8 @@ _s.set_widget_settings_dir_components(tempfile.mkdtemp(), "manual")   # nunca to
 from AnyQt.QtWidgets import QApplication
 from AnyQt.QtGui import QPainter, QImage, QColor, QFont
 from AnyQt.QtCore import QRectF, Qt, QPoint
-app = QApplication.instance() or QApplication([])
+import orangewidget.utils.webview   # el navegador de Qt, antes que la aplicación, como hace Orange
+app = QApplication.instance() or QApplication(["manual"])
 from Orange.canvas.config import Config
 from orangewidget.workflow.discovery import WidgetDiscovery
 from orangewidget.workflow.widgetsscheme import WidgetsScheme
@@ -25,7 +26,7 @@ CAP = os.environ.get("SALIDA") or AQUI + "/cap"; DATOS = MANUAL + "/datos"; os.m
 _reg = WidgetRegistry()
 _d = WidgetDiscovery(_reg)
 for paquete, nombre in (("Orange.widgets.data", "Data"), ("Orange.widgets.visualize", "V"), ("Orange.widgets.model", "Model"),
-                        ("Orange.widgets.evaluate", "Evaluate"), ("orangecontrib.orange_gualbe_toolbox.widgets", "Toolbox Gualbe")):
+                        ("Orange.widgets.evaluate", "Evaluate"), ("Orange.widgets.unsupervised", "Unsupervised"), ("orangecontrib.orange_gualbe_toolbox.widgets", "Toolbox Gualbe")):
     _d.process_category_package(paquete)
 REG = QtWidgetRegistry(_reg)
 POR_NOMBRE = {w.name: w for w in _reg.widgets()}
@@ -47,7 +48,7 @@ class Flujo:
             w = self.s.widget_for_node(node)
             if w is None: return False
             if getattr(w, "task", None) is not None or getattr(w, "_task", None) is not None: return False
-            if any(getattr(getattr(w, t, None), "task", None) is not None for t in ("preview_worker", "catalog_worker")): return False
+            if any(getattr(getattr(w, t, None), "task", None) is not None for t in ("preview_worker", "catalog_worker", "book_worker")): return False
             for t in ("_after_preview", "_after_task", "_debounce", "_window_timer", "_filter_timer", "_preview_timer", "_search_timer", "_convert_timer", "_restore_timer"):
                 q = getattr(w, t, None)
                 if q is not None and hasattr(q, "isActive") and q.isActive(): return False

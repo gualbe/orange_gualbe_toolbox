@@ -9,8 +9,13 @@ baja solo lo necesario; la salida no cambia hasta que se pulsa «Cargar» (o se 
 clic). Por eso hay dos hilos: el del propio widget carga, y `Worker` se ocupa de las
 vistas previas, así que se puede seguir explorando durante una descarga larga.
 
+A la derecha, el tutorial del dataset en el libro de datasets. Sus enlaces son órdenes para
+el widget (`_on_book`): ver o cargar un archivo, localizar una columna, cambiar su rol o llevar
+al lienzo el flujo de trabajo.
+
 El catálogo, las descargas y la lectura están en _gds_engine.py (sin Qt) y las piezas
-visuales, en _gds_view.py.
+visuales, en _gds_view.py. Del libro se ocupan _gds_book.py (sin Qt), _gds_panel.py (el
+panel) y _gds_canvas.py (el lienzo).
 """
 import html
 import os
@@ -20,7 +25,7 @@ from dataclasses import dataclass
 from typing import List
 
 from AnyQt.QtCore import QObject, QSize, Qt, QTimer, QUrl, pyqtSignal
-from AnyQt.QtGui import QColor, QDesktopServices, QTextDocument
+from AnyQt.QtGui import QColor, QCursor, QDesktopServices, QTextDocument
 from AnyQt.QtWidgets import (
     QAbstractItemView, QButtonGroup, QComboBox, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
     QMenu, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QSplitter, QStackedWidget,
@@ -37,9 +42,12 @@ from Orange.widgets.utils.widgetpreview import WidgetPreview
 from Orange.widgets.widget import Msg, Output, OWWidget
 
 from orangecontrib.orange_gualbe_toolbox.widgets import _fileimport as reader
+from orangecontrib.orange_gualbe_toolbox.widgets import _gds_book as book
 from orangecontrib.orange_gualbe_toolbox.widgets import _gds_engine as engine
 from orangecontrib.orange_gualbe_toolbox.widgets import _gds_view as view
 from orangecontrib.orange_gualbe_toolbox.widgets._concurrent import ReleasingConcurrentMixin
+from orangecontrib.orange_gualbe_toolbox.widgets._gds_canvas import Canvas
+from orangecontrib.orange_gualbe_toolbox.widgets._gds_panel import BookPanel
 from orangecontrib.orange_gualbe_toolbox.widgets._fileimport import (
     SKIP, ColumnChoice, ImportCancelled, ImportFailure, Options, Progress, format_int,
 )
@@ -58,6 +66,8 @@ SIZE_RANGES = (("Hasta 1 MB", 0, 1), ("De 1 a 10 MB", 1, 10), ("De 10 a 50 MB", 
                ("Más de 50 MB", 50, float("inf")))
 FOLDERS, CATEGORIES = range(2)
 CARDS_SHARE = 0.45
+MAIN_SHARE = 0.62
+BIG_DOWNLOAD = 20 * engine.MB
 PICTURE_COLUMNS = (engine.IMAGE_NAME, engine.IMAGE, engine.SIZE, engine.WIDTH, engine.HEIGHT)
 
 
@@ -133,6 +143,11 @@ def task_convert(content, choices, overrides, state):
     progress.say("Creando la tabla…")
     table, notes = engine.to_table(content, choices, progress)
     return Loaded(content, table, notes, overrides)
+
+
+def task_tutorial(slug, server, cache, state):
+    for page in book.fetch_tutorial(slug, server, cache, _progress(state)):
+        state.set_partial_result((slug, *page))
 
 
 class Worker(ReleasingConcurrentMixin, QObject):
@@ -246,6 +261,10 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
     place = Setting(["folder", ""])
     tree_mode = Setting(FOLDERS)
     cards_share = Setting(CARDS_SHARE)  # parte del alto para las tarjetas
+    main_share = Setting(MAIN_SHARE)    # parte del ancho que no es del tutorial
+    show_book = Setting(True)
+    only_book = Setting(False)
+    steps_done = Setting({}, schema_only=True)
 
     want_main_area = True
     server = engine.GITHUB
@@ -256,6 +275,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         ReleasingConcurrentMixin.__init__(self)
         self.cache = engine.Cache(self.cache_folder or default_cache_folder())
         self.catalog = engine.build_catalog([])
+        self.explored = self.catalog  # el catálogo entero o solo lo que tiene tutorial
         self.request = None           # lo que se está viendo
         self.content = None
         self._documents = []
@@ -272,6 +292,9 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self.catalog_worker = Worker(self)
         self.catalog_worker.done.connect(self._on_catalog_done)
         self.catalog_worker.failed.connect(self._on_catalog_failed)
+        self.book_worker = Worker(self)
+        self.book_worker.partial.connect(self._on_tutorial)
+        self.book_worker.failed.connect(self._on_tutorial_failed)
         self._preview_timer = QTimer(self, singleShot=True, interval=DEBOUNCE_MS)
         self._preview_timer.timeout.connect(self._start_preview)
         self._search_timer = QTimer(self, singleShot=True, interval=SEARCH_MS)
@@ -292,7 +315,8 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
     # ------------------------------------------------------ construcción ----
 
     def sizeHint(self):
-        return QSize(1240, 780)
+        room = self.screen().availableSize() if self.screen() is not None else QSize(1500, 800)
+        return QSize(1500 if self.show_book else 1240, 800).boundedTo(room * 0.95)
 
     def _build_control_area(self):
         box = gui.vBox(self.controlArea, "Repositorio")
@@ -328,6 +352,12 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self.mode_group.button(self.tree_mode if self.tree_mode in (0, 1) else 0).setChecked(True)
         self.mode_group.idClicked.connect(self._on_tree_mode)
         box.layout().addLayout(row)
+        self.only_button = QPushButton("Solo con tutorial", self, checkable=True,
+                                       autoDefault=False)
+        self.only_button.setIcon(view.book_icon())
+        self.only_button.setChecked(bool(self.only_book))
+        self.only_button.toggled.connect(self._on_only_book)
+        box.layout().addWidget(self.only_button)
         self.tree = QTreeWidget(self)
         self.tree.setHeaderHidden(True)
         self.tree.setMinimumWidth(290)
@@ -344,7 +374,17 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
 
     def _build_main_area(self):
         self.splitter = view.SharedSplitter(CARDS_SHARE, self)
-        self.mainArea.layout().addWidget(self.splitter)
+        self.book_splitter = view.SharedSplitter(MAIN_SHARE, self, Qt.Horizontal)
+        self.mainArea.layout().addWidget(self.book_splitter)
+        self.book_splitter.addWidget(self.splitter)
+        self.book_panel = BookPanel(self)
+        self.book_panel.ordered.connect(self._on_book)
+        self.book_panel.closed.connect(lambda: self.book_button.setChecked(False))
+        self.book_panel.hint_clicked.connect(self._on_book_hint)
+        self.book_splitter.addWidget(self.book_panel)
+        if isinstance(self.main_share, float) and 0 < self.main_share < 1:
+            self.book_splitter.set_share(self.main_share)
+        self.book_splitter.share_changed.connect(self._on_main_share)
 
         explorer = QWidget(self)
         layout = QVBoxLayout(explorer)
@@ -365,7 +405,12 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         row.addWidget(self.path_label, 3)
         row.addWidget(self.count_label)
         row.addWidget(self.documents_button)
+        self.book_button = QPushButton("Tutorial", self, checkable=True, autoDefault=False)
+        self.book_button.setToolTip("Muestra u oculta el tutorial del dataset, a la derecha.")
+        self.book_button.setChecked(bool(self.show_book))
+        self.book_button.toggled.connect(self._on_show_book)
         row.addWidget(self.search_edit, 2)
+        row.addWidget(self.book_button)
         layout.addLayout(row)
         self.cards = view.CardsView(self)
         self.cards.opened.connect(self._on_card)
@@ -381,9 +426,14 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         if isinstance(self.cards_share, float) and 0 < self.cards_share < 1:
             self.splitter.set_share(self.cards_share)
         self.splitter.share_changed.connect(self._on_share)
+        self.book_panel.setVisible(bool(self.show_book))
+        self._show_tutorial()
 
     def _on_share(self, share):
         self.cards_share = share
+
+    def _on_main_share(self, share):
+        self.main_share = share
 
     def _build_details(self):
         page = QWidget(self)
@@ -442,8 +492,9 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             pair_layout.addWidget(QLabel(text))
             pair_layout.addWidget(widget)
             choices.addWidget(pair)
+            pair.hide()  # si no, cuenta para el ancho mínimo antes de elegir nada
             self.choice_rows[key] = pair
-        self.status_label = QLabel()
+        self.status_label = view.ShortLabel()
         self.status_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.status_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         choices.addWidget(self.status_label, 1)
@@ -464,7 +515,8 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         layout.addWidget(self.type_bar)
 
         self.tabs = QTabWidget(self)
-        self.tabs.setMinimumHeight(90)  # menos de lo que piden: deja sitio a las tarjetas
+        # Menos de lo que piden: deja sitio a las tarjetas y al tutorial.
+        self.tabs.setMinimumSize(380, 90)
         layout.addWidget(self.tabs, 1)
         self.gallery_page = QSplitter(Qt.Horizontal, self)
         self.categories = view.CategoryList(self)
@@ -503,7 +555,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 4, 0, 0)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Cambiar las seleccionadas:"))
+        row.addWidget(QLabel("Seleccionadas:"))
         self.bulk_type = QComboBox(self)
         self.bulk_type.addItem("Tipo…", None)
         for kind, label in TYPE_LABELS.items():
@@ -554,10 +606,38 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             f'<a href="{self.server.page_url()}">{engine.REPOSITORY}</a> · '
             f'{view.plural(count, "dataset", "datasets")} · {size}<br>'
             f'<span style="color:#808080">{origin}{date}</span>')
-        self._fill_tree()
-        if self.place[0] == "folder" and self.place[1] not in catalog.folders:
+        count = len(catalog.tutorials)
+        self.only_button.setEnabled(count > 0 or self.only_button.isChecked())
+        self.only_button.setToolTip("Muestra solo los datasets que tienen tutorial en el libro: "
+                                    f"{format_int(count)}.")
+        self._filter_catalog()
+        if self.request is not None:
+            self._show_tutorial()
+
+    def _filter_catalog(self):
+        """Lo que se explora: todo el repositorio o solo lo que tiene tutorial."""
+        self.explored = self.catalog.only(self.catalog.tutorials) if self.only_book \
+            else self.catalog
+        self.only_button.setText(("✓ " if self.only_book else "") + "Solo con tutorial "
+                                 f"({format_int(len(self.catalog.tutorials))})")
+        kind, value = self.place
+        if kind == "folder" and value not in self.explored.folders:
             self.place = ["folder", ""]
+        elif self.only_book and kind != "folder" and not self._filtered(kind, value):
+            self.place = ["folder", ""]
+        if self.only_book and self.place == ["folder", ""]:
+            # Casi todo cuelga de una carpeta: se entra ya en ella.
+            folder = self.explored.root
+            while len(folder.children) == 1 and not folder.datasets:
+                folder = folder.children[0]
+            if not folder.inline:
+                self.place = ["folder", folder.path]
+        self._fill_tree()
         self._show_place()
+
+    def _on_only_book(self, checked):
+        self.only_book = checked
+        self._filter_catalog()
 
     def refresh_catalog(self):
         self.refresh_button.setEnabled(False)
@@ -621,13 +701,13 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             for child in folder.shown_folders():
                 add(self._tree_item(parent, child.name, len(child.all_datasets()),
                                     ["folder", child.path], view.FOLDER), child)
-        top = self._tree_item(self.tree, "Todo el repositorio", len(self.catalog.datasets),
+        top = self._tree_item(self.tree, "Todo el repositorio", len(self.explored.datasets),
                               ["folder", ""], view.FOLDER)
-        add(top, self.catalog.root)
+        add(top, self.explored.root)
         top.setExpanded(True)
 
     def _fill_categories(self):
-        datasets = list(self.catalog.datasets.values())
+        datasets = list(self.explored.datasets.values())
         groups = [
             ("Contenido", "kind", [(view.KIND_LABELS[kind], kind) for kind in engine.KINDS]),
             ("Tarea", "task", None), ("Características", "tag", None),
@@ -665,7 +745,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         return [name for name, low, high in SIZE_RANGES if low <= megabytes < high]
 
     def _filtered(self, kind, value):
-        return [dataset for dataset in self.catalog.datasets.values()
+        return [dataset for dataset in self.explored.datasets.values()
                 if value in self._category_values(kind, dataset)]
 
     def _mark_tree(self):
@@ -705,7 +785,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self._search_timer.stop()
         kind, value = self.place
         words = engine._plain(self.search_edit.text()).split()  # pylint: disable=protected-access
-        folder = self.catalog.folders.get(value, self.catalog.root) if kind == "folder" else None
+        folder = self.explored.folders.get(value, self.explored.root) if kind == "folder" else None
         if folder is None:
             items = sorted(self._filtered(kind, value), key=lambda item: item.title.lower())
         elif words:
@@ -714,7 +794,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             items = folder.shown_folders() + folder.shown_datasets()
         if words:
             items = [item for item in items if item.matches(words)]
-        self.cards.model().set_items(items)
+        self.cards.model().set_items(items, self.explored.tutorials)
         self.cards.scrollToTop()
         datasets = sum(isinstance(item, engine.Dataset) for item in items)
         folders = len(items) - datasets
@@ -835,6 +915,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self.options_panel.set_options(self.request.options)
         self._documents = []
         self._start_preview()
+        self._show_tutorial()
 
     def _fill_formats(self):
         request = self.request
@@ -959,6 +1040,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self._show_information()
         self._show_loaded_state()
         self._describe()
+        self._sync_tutorial()
 
     def _fit_columns(self):
         """Anchos según el contenido, sin que una columna de textos largos se lo coma todo."""
@@ -1042,7 +1124,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         elif content.pictures and content.loaded.complete:
             self._show_status("Cargadas todas las imágenes elegidas.")
         elif content.pictures:
-            self._show_status("Muestra de las imágenes, sin descargar el conjunto.")
+            self._show_status("Es solo una muestra.")
         elif self._exact(content):
             self._show_status(f"Se ven las primeras {reader.PREVIEW_ROWS} filas."
                               if content.loaded.n_rows > reader.PREVIEW_ROWS else "")
@@ -1186,6 +1268,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
                 self.columns_model.choices[row]))
         self._refresh_summary()
         self._columns_changed()
+        self._sync_tutorial()
 
     def reset_columns(self):
         if self.content is None:
@@ -1197,6 +1280,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
         self.preview_model.set_cells(LazyCells(loaded, choices), list(choices))
         self._refresh_summary()
         self._columns_changed()
+        self._sync_tutorial()
 
     def _columns_changed(self):
         """Lo que ya ha salido del widget se rehace; lo que solo se mira, no."""
@@ -1234,9 +1318,12 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
 
     def _remember_source(self):
         """Lo que hace falta para volver a cargar lo mismo al abrir el workflow."""
-        request = self._output_request
+        self.loaded_source = self._source_of(self._output_request)
+
+    @staticmethod
+    def _source_of(request):
         blob = request.file.blob if request.file is not None else None
-        self.loaded_source = {
+        return {
             "key": request.dataset.key, "path": blob.path if blob else "",
             "size": blob.size if blob else 0, "sha": blob.sha if blob else "",
             "member": request.member, "label": request.label, "per_class": request.per_class,
@@ -1336,6 +1423,336 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             button.setText("Cargar")
             button.setToolTip("Descarga este dataset si hace falta y lo envía a la salida.")
         self._mark_cards()
+        self._sync_tutorial()
+
+    # -------------------------------------------------------------- tutorial ----
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._show_tutorial()
+
+    def _on_show_book(self, checked):
+        self.show_book = checked
+        self.book_panel.setVisible(checked)
+        if checked:
+            self._show_tutorial()
+
+    def _show_tutorial(self):
+        """Enseña la ficha del dataset que se ve, si el panel está abierto.
+
+        Con la ventana cerrada no hace nada: abrir un workflow no debe pedir páginas ni
+        poner en marcha un navegador por cada widget.
+        """
+        if not self.show_book or not self.isVisible():
+            return
+        panel = self.book_panel
+        if self.request is None:
+            self.book_worker.cancel()
+            panel.show_hint("Elige un dataset. Si tiene tutorial en el libro de datasets, "
+                            "aparecerá aquí.\n\nLas tarjetas con un libro lo tienen.")
+            return
+        slug = self.catalog.tutorials.get(self.request.dataset.key)
+        if slug is None:
+            self.book_worker.cancel()
+            panel.show_hint("Este dataset no tiene tutorial en el libro.",
+                            "" if self.only_book or not self.catalog.tutorials
+                            else "Ver los que sí lo tienen")
+            return
+        if panel.tutorial is not None and panel.tutorial.slug == slug:
+            self._sync_tutorial()
+            return
+        panel.show_hint("Abriendo el tutorial…")
+        self.book_worker.start(task_tutorial, slug, self.server, self.cache)
+
+    def _on_tutorial(self, part):
+        slug, tutorial, style = part
+        if self.request is None or self.catalog.tutorials.get(self.request.dataset.key) != slug:
+            return
+        canvas = Canvas.find(self)
+        installed = frozenset(canvas.descriptions()) if canvas is not None else frozenset()
+        self.book_panel.show_tutorial(tutorial, style, installed, self._tutorial_state(tutorial))
+
+    def _on_tutorial_failed(self, error):
+        if isinstance(error, ImportCancelled) or self.book_panel.tutorial is not None:
+            return
+        text = str(error) if isinstance(error, ImportFailure) else \
+            f"Error inesperado: {type(error).__name__}: {error}"
+        self.book_panel.show_hint(f"No se puede abrir el tutorial. {text}", "Reintentar")
+
+    def _on_book_hint(self):
+        """El botón que acompaña a la explicación cuando no hay ficha."""
+        if self.request is not None and self.request.dataset.key in self.catalog.tutorials:
+            self._show_tutorial()
+        else:
+            self.only_button.setChecked(True)
+
+    def _tutorial_dataset(self, tutorial, number):
+        """El dataset del archivo número `number` de la ficha y su ruta."""
+        if not 0 <= number < len(tutorial.files):
+            return None, None
+        for path in tutorial.files[number].paths:
+            dataset = self.catalog.dataset_of(path)
+            if dataset is not None:
+                return dataset, path
+        return None, None
+
+    def _tutorial_rows(self, tutorial):
+        """Qué columna del widget es cada una del diccionario: {(tabla, fila): columna}."""
+        if self.content is None or self.request is None:
+            return {}
+        columns = {}
+        for row, meta in enumerate(self.columns_model.columns):
+            columns.setdefault(meta.source.strip(), row)
+        found = {}
+        names = {name for name, _ in tutorial.tables}
+        for number, (table, items) in enumerate(tutorial.tables):
+            # Con varias tablas, cada diccionario es solo de la suya.
+            if self.request.dataset.name in names and table != self.request.dataset.name:
+                continue
+            for row, item in enumerate(items):
+                if item.name in columns:
+                    found[number, row] = columns[item.name]
+        return found
+
+    def _tutorial_state(self, tutorial):
+        """Texto y aspecto de los controles de la ficha, según lo que se ve y lo que se carga."""
+        state = {}
+        output = self._output_request.dataset.key if self._output is not None else None
+        for number in range(len(tutorial.files)):
+            dataset, _ = self._tutorial_dataset(tutorial, number)
+            if dataset is None:
+                state[f"ver-{number}"] = state[f"cargar-{number}"] = ("", "gb off")
+                continue
+            shown = self.request is not None and dataset.key == self.request.dataset.key
+            state[f"ver-{number}"] = ("A la vista", "gb done") if shown else ("Ver", "gb")
+            state[f"cargar-{number}"] = ("✓ Cargado", "gb done") if dataset.key == output else \
+                ("Cargar", "gb")
+        rows = self._tutorial_rows(tutorial)
+        classes = {reader.CLASS: "rol clase", reader.META: "rol meta", SKIP: "rol omitir"}
+        for number, (_, items) in enumerate(tutorial.tables):
+            for row in range(len(items)):
+                column = rows.get((number, row))
+                if column is None:
+                    state[f"rol-{number}-{row}"] = ("", "rol off")
+                else:
+                    role = self.columns_model.choices[column].role
+                    state[f"rol-{number}-{row}"] = (f"{ROLE_LABELS[role]} ▾",
+                                                    classes.get(role, "rol"))
+        done = self._steps_done(tutorial.slug)
+        for number in range(len(tutorial.steps)):
+            state[f"paso-{number}"] = ("✓", "paso hecho") if number in done else ("", "paso")
+        return state
+
+    def _sync_tutorial(self):
+        tutorial = self.book_panel.tutorial
+        if tutorial is not None:
+            self.book_panel.set_state(self._tutorial_state(tutorial))
+
+    def _steps_done(self, slug):
+        done = self.steps_done.get(slug) if isinstance(self.steps_done, dict) else None
+        return done if isinstance(done, list) else []
+
+    def _on_book(self, kind, argument):
+        """Una orden de la ficha."""
+        tutorial = self.book_panel.tutorial
+        if tutorial is None:
+            return
+        self.book_panel.say("")
+        try:
+            numbers = [int(part) for part in argument.split("-")]
+        except ValueError:
+            numbers = []
+        if kind == "ir":
+            self.book_panel.go_to(argument)
+        elif kind == "ficha":
+            self._open_tutorial(argument)
+        elif kind == "flujo":
+            self._build_flow(tutorial)
+        elif kind == "widget":
+            self._ask_widget(argument)
+        elif kind in ("ver", "cargar") and len(numbers) == 1:
+            dataset, path = self._tutorial_dataset(tutorial, numbers[0])
+            if dataset is not None:
+                self._show_from_book(dataset, path)
+                if kind == "cargar" and not self._is_output(self.request):
+                    self.load_shown()
+        elif kind == "paso" and len(numbers) == 1:
+            done = set(self._steps_done(tutorial.slug)) ^ set(numbers)
+            others = self.steps_done if isinstance(self.steps_done, dict) else {}
+            self.steps_done = {**others, tutorial.slug: sorted(done)}
+            self._sync_tutorial()
+        elif kind in ("columna", "rol") and len(numbers) == 2:
+            self._on_book_column(tutorial, kind, tuple(numbers))
+
+    def _show_from_book(self, dataset, path=None):
+        if self.request is None or dataset.key != self.request.dataset.key:
+            known = self._config(dataset.key).get("path")
+            self.show_dataset(dataset, None if known else path)
+
+    def _open_tutorial(self, slug):
+        """Un enlace a otra ficha lleva a su dataset."""
+        for key, other in self.catalog.tutorials.items():
+            if other == slug:
+                self.show_dataset(self.catalog.datasets[key])
+                return
+        QDesktopServices.openUrl(QUrl(book.page_url(self.server, slug)))
+
+    def _on_book_column(self, tutorial, kind, place):
+        column = self._tutorial_rows(tutorial).get(place)
+        if column is None:
+            table = tutorial.tables[place[0]][0] if place[0] < len(tutorial.tables) else ""
+            self.book_panel.say(
+                "Espera a que se lean los datos." if self.content is None else
+                f"Esa columna es de «{table}», que no es lo que estás viendo."
+                if table != self.request.dataset.name else
+                "Esa columna no está en los datos que estás viendo.")
+            return
+        if kind == "columna":
+            self._show_column(column)
+            return
+        menu = QMenu(self)
+        choice = self.columns_model.choices[column]
+        for role, label in ROLE_LABELS.items():
+            action = menu.addAction(label)
+            action.setCheckable(True)
+            action.setChecked(role == choice.role)
+            action.setEnabled(choice.type != reader.TEXT or role in (reader.META, SKIP))
+            action.triggered.connect(
+                lambda _=False, value=role: self._set_role(column, value))
+        menu.setAttribute(Qt.WA_DeleteOnClose)
+        menu.popup(QCursor.pos())
+
+    def _set_role(self, column, role):
+        if self.content is not None and column < self.columns_model.rowCount():
+            self.columns_model.apply_to([column], "role", role)
+
+    def _show_column(self, column):
+        """La señala en la tabla de datos y en la de columnas."""
+        self.columns_view.selectRow(column)
+        self.columns_view.scrollTo(self.columns_model.index(column, ColumnsModel.NAME))
+        if self.tabs.currentWidget() is not self.columns_view.parentWidget():
+            self.tabs.setCurrentWidget(self.preview_view)
+        self.preview_view.selectColumn(column)
+        self.preview_view.scrollTo(self.preview_model.index(0, column),
+                                   QAbstractItemView.PositionAtCenter)
+
+    # ---------------------------------------------------------------- lienzo ----
+
+    def _find_canvas(self):
+        canvas = Canvas.find(self)
+        if canvas is None:
+            self.book_panel.say("Solo se puede montar dentro de un workflow de Orange.")
+        return canvas
+
+    def _ask_widget(self, name):
+        """Al pulsar un widget de la ficha: un menú, para no añadir nada sin querer."""
+        canvas = self._find_canvas()
+        if canvas is None:
+            return
+        menu = QMenu(self)
+        if book.plain_name(name) in book.LOADERS:
+            menu.addAction(f"«{name}» no hace falta: los datos salen de este widget") \
+                .setEnabled(False)
+        elif canvas.description(name) is None:
+            menu.addAction(self._missing_text([name])).setEnabled(False)
+        else:
+            title = canvas.description(name).name
+            menu.addAction(f"Añadir «{title}» al lienzo, conectado a estos datos",
+                           lambda: self._add_widget(name))
+        menu.setAttribute(Qt.WA_DeleteOnClose)
+        menu.popup(QCursor.pos())
+
+    def _missing_text(self, names):
+        tutorial = self.book_panel.tutorial
+        addon = tutorial.addon if tutorial is not None else ""
+        some = " y ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+        text = f"No está instalado {some}" if len(names) == 1 else f"No están instalados {some}"
+        if addon and addon.lower() != "ninguno":
+            text += f". Esta ficha usa el add-on {addon} (menú Options → Add-ons)"
+        return text
+
+    def _add_widget(self, name):
+        canvas = self._find_canvas()
+        if canvas is None:
+            return
+        added = canvas.add_widget(name)
+        self._load_for_canvas(self.request.dataset)
+        self._tell_added(added, [])
+        canvas.show(added.nodes)
+
+    def _load_for_canvas(self, dataset):
+        """Lo que se monta en el lienzo necesita datos: los carga si no han salido ya."""
+        self._show_from_book(dataset)
+        loading = self.task is not None and self._output_request is not None and \
+            self._output_request.dataset.key == dataset.key
+        if not loading and (self._output is None or
+                            self._output_request.dataset.key != dataset.key):
+            self.load_shown()
+
+    def _flow_datasets(self, tutorial):
+        """Qué dataset abre cada widget de datos del flujo; None si no es de esta ficha."""
+        shown = self.request.dataset
+        available = [item for item in book.files_of(tutorial, self.catalog)
+                     if item.key != shown.key]
+        available.insert(0, shown)  # lo que se está viendo, lo primero
+        chosen = []
+        for number in tutorial.flow.sources():
+            images = book.plain_name(tutorial.flow.nodes[number][0]) in book.IMAGE_LOADERS
+            fitting = [item for item in available if (item.kind == engine.IMAGES) == images
+                       or item is shown and not images]
+            chosen.append(next((item for item in fitting if item not in chosen), None))
+        return chosen if any(item is not None for item in chosen) else [shown] + chosen[1:]
+
+    def _build_flow(self, tutorial):
+        """Monta en el lienzo el flujo de la ficha, conectado a este widget."""
+        canvas = self._find_canvas()
+        if canvas is None:
+            return
+        chosen = self._flow_datasets(tutorial)
+        # Este widget se queda con lo que ya enseña, si el flujo lo usa.
+        own = chosen.index(self.request.dataset if self.request.dataset in chosen else
+                           next(item for item in chosen if item is not None))
+        # Un archivo que no es de esta ficha lo tiene que elegir el usuario.
+        extra = [None if number == own else {} if dataset is None else self._settings_for(dataset)
+                 for number, dataset in enumerate(chosen)]
+        sources = tutorial.flow.sources()
+        missing = list(dict.fromkeys(
+            name for number, (name, _, _) in enumerate(tutorial.flow.nodes)
+            if number not in sources and canvas.description(name) is None))
+        asks = []
+        if missing:
+            if len(missing) + len(sources) >= len(tutorial.flow.nodes):
+                self.book_panel.say(self._missing_text(missing) + ".")
+                return
+            asks.append(self._missing_text(missing) + ". Se montará el resto del flujo.")
+        local = self.cache.available()
+        size = sum(item.size for item in chosen if item is not None
+                   if not (item.files and item.files[0].blob.sha in local))
+        if size > BIG_DOWNLOAD:
+            asks.append(f"Para tener los datos hay que descargar {engine.size_text(size)}.")
+        if asks and QMessageBox.question(
+                self, "Montar el flujo", "\n\n".join(asks + ["¿Continuar?"])) != QMessageBox.Yes:
+            return
+        added = canvas.add_flow(tutorial, book.steps_markdown(tutorial), extra)
+        self._load_for_canvas(chosen[own])
+        self._tell_added(added, missing, None in chosen)
+        canvas.show(added.nodes)
+
+    def _settings_for(self, dataset):
+        """Los ajustes de otro Gualbe Datasets que carga este dataset al crearse."""
+        request = self._make_request(dataset)
+        return {"loaded_source": self._source_of(request), "shown_key": dataset.key}
+
+    def _tell_added(self, added, missing, empty=False):
+        text = "Añadido al lienzo: " + view.plural(len(added.nodes), "widget", "widgets") + \
+            " y " + view.plural(added.links, "enlace", "enlaces") + "."
+        if missing:
+            text += f" Falta{'n' if len(missing) > 1 else ''} {', '.join(missing)}."
+        if added.unlinked:
+            text += f" Sin conectar: {', '.join(added.unlinked)}."
+        if empty:
+            text += " Hay otro Gualbe Datasets vacío: elige en él el archivo que piden los pasos."
+        self.book_panel.say(text + " Para quitarlo, «Deshacer» en el lienzo.")
 
     # ------------------------------------------------------------- workflows ----
 
@@ -1444,6 +1861,7 @@ class OWGualbeDatasets(OWWidget, ReleasingConcurrentMixin):
             timer.stop()
         self.preview_worker.shutdown()
         self.catalog_worker.shutdown()
+        self.book_worker.shutdown()
         self.shutdown()
         super().onDeleteWidget()
 

@@ -3,6 +3,20 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.10.0 (2026-12-25)
+
+- **Gualbe Datasets**: nuevo panel a la derecha con el tutorial de cada dataset, tomado del
+  [libro de datasets](https://gualbe.github.io/libro-datasets-orange/). Lo tienen 195 datasets y, una vez
+  abierto, se puede leer sin conexión. Desde la página se puede:
+  - **montar en el lienzo el flujo recomendado**, con sus widgets conectados y una nota con los pasos, y
+    quitarlo con un solo «Deshacer»;
+  - añadir un widget suelto pulsando su nombre;
+  - ver o cargar cada archivo del dataset;
+  - localizar una columna y cambiar su rol;
+  - marcar los pasos hechos, que se guardan con el workflow.
+- **Gualbe Datasets**: nuevo botón **Solo con tutorial**, que deja a la vista únicamente los datasets
+  que están en el libro. Las tarjetas de estos llevan un libro dibujado.
+
 ## 0.9.1 (2026-12-24)
 
 - **Gualbe Datasets**: más sitio para las tarjetas de los datasets, que ahora ocupan casi la mitad de la

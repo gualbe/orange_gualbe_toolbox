@@ -266,8 +266,19 @@ FICHA("owgualbedatasets", "Explora los casi mil datasets del repositorio **gualb
 P("Es el único widget del add-on que necesita **conexión a Internet**, y solo la primera vez que cargas cada dataset: después queda guardado en tu ordenador.")
 H("La ventana de Gualbe Datasets", 2)
 FIG("gd_vista", "Gualbe Datasets con un dataset en vista previa.")
-LEYENDA("**Repositorio**: cuántos datasets hay y de cuándo es la lista. **Actualizar** la pide de nuevo y **Descargas** gestiona lo que ya tienes guardado.", "**Explorar por**: carpetas del repositorio o categorías (contenido, tarea, características, formato y tamaño).", "**Buscar**, dentro de la carpeta o categoría elegida.", "**Tarjetas**: azul, una tabla; rosa, un conjunto de imágenes. Una flecha verde marca lo ya descargado.", "**Dataset elegido**: su ruta en GitHub, el formato y sus cifras.", "**Cargar**: lo envía por la salida.", "**Pestañas**: imágenes, vista previa, columnas, información y opciones de lectura. Solo aparecen las que hacen falta. Arrastra la línea de encima para repartir el espacio.")
+LEYENDA("**Repositorio**: cuántos datasets hay y de cuándo es la lista. **Actualizar** la pide de nuevo y **Descargas** gestiona lo que ya tienes guardado.", "**Explorar por**: carpetas del repositorio o categorías (contenido, tarea, características, formato y tamaño).", "**Solo con tutorial**: deja a la vista únicamente los datasets explicados en el libro. Hay 195.", "**Buscar**, dentro de la carpeta o categoría elegida.", "**Tarjetas**: azul, una tabla; rosa, un conjunto de imágenes. Una flecha verde marca lo ya descargado; un libro, que tiene tutorial.", "**Dataset elegido**: su ruta en GitHub, el formato y sus cifras.", "**Cargar**: lo envía por la salida.", "**Pestañas**: imágenes, vista previa, columnas, información y opciones de lectura. Solo aparecen las que hacen falta. Arrastra la línea de encima para repartir el espacio.", "**Tutorial**: la página del libro sobre ese dataset. Se oculta con ✕ y vuelve con el botón **Tutorial**.")
 caja("consejo", "**Un clic enseña; doble clic carga.** Mirar un dataset no cambia la salida, así que puedes curiosear sin estropear el flujo.", titulo="La regla que hay que recordar")
+H("El tutorial del dataset", 3)
+P("El panel de la derecha enseña la página del **libro de datasets** (`gualbe.github.io/libro-datasets-orange`) sobre lo que estás viendo: qué contiene, qué se puede predecir, qué significa cada columna y un flujo de Orange para trabajarlo. No es solo para leer: lo que aparece como botón o enlace **actúa sobre el widget y sobre el lienzo**.")
+FIG2("gd_tut_columnas", "gd_tut_flujo", "Izquierda: el diccionario, con el rol de cada columna. Derecha: el flujo recomendado y sus pasos.", 8.0, 8.0)
+T(["En la página", "Qué hace"], [
+  ["**Ver** y **Cargar**", "Abren o cargan ese archivo, sin buscarlo entre las tarjetas."],
+  ["Nombre de una columna", "La localiza en la vista previa."],
+  ["**Atributo ▾**, **Clase ▾**…", "Cambian el rol de la columna sin salir del diccionario."],
+  ["Nombre de un widget", "Lo añade al lienzo, ya conectado a estos datos."],
+  ["**Montar este flujo en el lienzo**", "Añade todos los widgets del dibujo, conectados, y una nota con los pasos."],
+  ["Casilla de un paso", "Lo marca como hecho. Se guarda con el workflow."]], [6.0, 11.0])
+caja("consejo", "Montar un flujo se quita con un solo **Deshacer** en el lienzo. Los widgets llegan con sus opciones de fábrica: los pasos de la nota dicen qué cambiar en cada uno.", titulo="Prueba sin miedo")
 
 EJER(11, "Encontrar un dataset y ponerlo a trabajar", "Buscar por tarea, leer la ficha antes de cargar y comprobar qué variables distinguen las clases.", "`wine`, del repositorio de GitHub", "Inicial")
 FIG("gd_flujo", "Flujo del ejercicio 11.", 7)
@@ -279,6 +290,10 @@ i("Pulsa **Cargar**. El botón pasa a decir **✓ Cargado**.", "Abre **Rank**: o
 FIG2("gd_rank", "gd_puntos", "Izquierda: las variables, de más a menos informativas. Derecha: las dos mejores separan bastante bien las tres variedades.", 7.0, 9.4)
 caja("comprueba", "- **178 filas** y **14 columnas**: 13 numéricas y una categórica, sin valores perdidos.", "- En Rank, `Flavanoids` va primero (0,429 en **Gain ratio**) y `Proline`, segundo (0,391).")
 caja("reto", "Haz un solo clic en **wine_quality_red**, sin cargarlo. ¿Cuántas filas tiene y qué hay que predecir? ¿Qué enseña Scatter Plot en ese momento?")
+H("Un paso más: el flujo del tutorial", 3)
+i = Pasos()
+i("Vuelve a hacer clic en **Wine (cultivares italianos)**. En el tutorial, pulsa **Flujo** en el índice de arriba.", "Pulsa **Montar este flujo en el lienzo**. Aparecen cinco widgets conectados a tus datos y una nota con los pasos.", "Sigue la nota. Si no te convence, pulsa **Deshacer** una vez y todo queda como estaba.")
+FIG("gd_montado", "El flujo del tutorial de Wine, montado en el lienzo con un clic.", 7.5)
 
 EJER(12, "Un conjunto de imágenes", "Mirar un ZIP de imágenes sin descargarlo, probar con unas pocas y entender la tabla que sale.", "`traffic_signs_imagenes`, del repositorio de GitHub", "Medio")
 i = Pasos()
@@ -328,6 +343,7 @@ T(["Problema", "Causa probable", "Solución"], [
   ["Nomogram Pro: fidelidad baja", "El modelo combina atributos", "Úsalo solo como orientación y fíjate en el rombo"],
   ["Los cambios de Data Table Pro no se recuperan", "La tabla de entrada ha cambiado", "Es una protección: repítelos sobre los datos nuevos"],
   ["Gualbe Datasets: no carga un dataset", "No hay conexión y no estaba descargado", "Conéctate la primera vez; después ya no hace falta"],
+  ["Gualbe Datasets: no aparece el tutorial", "El dataset no está en el libro, o es la primera vez que lo abres y no hay conexión", "Pulsa **Solo con tutorial** para ver los que lo tienen. Si es la conexión, **Reintentar**"],
   ["Gualbe Datasets: el botón dice **Cargar** y no sale nada", "Un clic solo enseña el dataset", "Pulsa **Cargar** o haz doble clic en la tarjeta"]], [5.6, 5.5, 5.9], 9)
 H("Glosario", 2)
 T(["Término", "Significado"], [

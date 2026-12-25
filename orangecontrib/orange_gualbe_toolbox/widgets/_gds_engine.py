@@ -114,6 +114,7 @@ class Server:
                  "?recursive=1")
     raw: str = f"https://raw.githubusercontent.com/{REPOSITORY}/{BRANCH}/"
     web: str = f"https://github.com/{REPOSITORY}/"
+    book: str = "https://gualbe.github.io/libro-datasets-orange/"
 
     def file_url(self, path):
         return self.raw + urllib.parse.quote(path)
@@ -428,7 +429,7 @@ class Cache:
         return _folder_size(self.root)
 
     def clear(self):
-        for kind in ("files", "images", "index", "tmp"):
+        for kind in ("files", "images", "index", "book", "tmp"):
             shutil.rmtree(self._path(kind), ignore_errors=True)
 
     def read_json(self, name):
@@ -601,10 +602,39 @@ class Catalog:
     files: Dict[str, Blob]
     date: str = ""
     origin: str = ""
+    tutorials: Dict[str, str] = field(default_factory=dict)  # dataset → ficha del libro
 
     @property
     def size(self):
         return sum(blob.size for blob in self.files.values())
+
+    def link_book(self, slugs):
+        """Asocia cada dataset con su ficha, si la tiene."""
+        slugs = set(slugs)
+        self.tutorials = {}
+        for key, dataset in self.datasets.items():
+            entry = dataset.entry
+            if entry is not None:
+                slug = entry.slug or entry.folder.rsplit("/", 1)[-1]
+                if slug in slugs:
+                    self.tutorials[key] = slug
+        return self
+
+    def only(self, keys):
+        """El mismo catálogo, solo con estos datasets y sus carpetas."""
+        datasets = {key: item for key, item in self.datasets.items() if key in keys}
+        folders = {}
+
+        def copy(folder):
+            children = [child for child in map(copy, folder.children) if child is not None]
+            own = [item for item in folder.datasets if item.key in datasets]
+            if not children and not own and folder.path:
+                return None
+            folders[folder.path] = Folder(folder.path, children, own, folder.documents,
+                                          folder.inline)
+            return folders[folder.path]
+        root = copy(self.root)
+        return Catalog(root, folders, datasets, self.files, self.date, self.origin, self.tutorials)
 
     def dataset_of(self, path):
         """El dataset al que pertenece un archivo del repositorio."""
@@ -794,9 +824,21 @@ def read_snapshot(path=SNAPSHOT):
         return None
 
 
+def _book_slugs(cache, embedded):
+    """Las fichas del libro según la última consulta o, si no la hay, según el paquete."""
+    for slugs in (cache.read_json("book.json").get("slugs"), (embedded or {}).get("book")):
+        if isinstance(slugs, list) and slugs:
+            return [str(slug) for slug in slugs]
+    return []
+
+
 def stored_catalog(cache, snapshot=SNAPSHOT):
     """El último catálogo guardado o, si no hay, el que lleva el paquete."""
     embedded = read_snapshot(snapshot)
+    return _stored_catalog(cache, embedded).link_book(_book_slugs(cache, embedded))
+
+
+def _stored_catalog(cache, embedded):
     zips = dict((embedded or {}).get("zips", {}))
     zips.update(cache.read_json("zips.json"))
     saved = cache.read_json("catalog.json")
@@ -883,16 +925,33 @@ def refresh_catalog(server, cache, progress):
     saved = cache.read_json("catalog.json")
     if saved.get("format") != CATALOG_FORMAT:
         saved = {}
+    embedded = read_snapshot()
     payload = fetch_payload(server, progress, saved)
-    if payload is None:
-        saved["checked"] = time.time()
-        cache.write_json("catalog.json", saved)
-        return None
+    before = _book_slugs(cache, embedded)
+    slugs = _refresh_book(server, cache, progress) or before
+    changed = payload is not None
+    payload = payload if changed else saved
     payload["checked"] = time.time()
     cache.write_json("catalog.json", payload)
-    zips = dict((read_snapshot() or {}).get("zips", {}))
+    if not changed and slugs == before:
+        return None
+    zips = dict((embedded or {}).get("zips", {}))
     zips.update(cache.read_json("zips.json"))
-    return _payload_catalog(payload, zips, "online")
+    catalog = _payload_catalog(payload, zips, "online")
+    return catalog.link_book(slugs) if catalog is not None else None
+
+
+def _refresh_book(server, cache, progress):
+    """Las fichas que tiene ahora el libro; si no responde, valen las que ya se conocían."""
+    # pylint: disable=import-outside-toplevel,cyclic-import
+    from orangecontrib.orange_gualbe_toolbox.widgets import _gds_book as book
+    try:
+        slugs = book.fetch_slugs(server, progress)
+    except ImportFailure:
+        return None
+    if slugs:
+        cache.write_json("book.json", {"slugs": slugs})
+    return slugs
 
 
 # --------------------------------------------------------------------- ZIP ----

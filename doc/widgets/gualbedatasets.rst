@@ -5,10 +5,11 @@ Gualbe Datasets
 
 Explora el repositorio `gualbe/datasets <https://github.com/gualbe/datasets>`_ de GitHub,
 mira por dentro cualquiera de sus datasets y cárgalo: tablas en muchos formatos, conjuntos
-de imágenes y archivos ZIP.
+de imágenes y archivos ZIP. Si el dataset está en el
+`libro de datasets <https://gualbe.github.io/libro-datasets-orange/>`_, su tutorial se abre al lado.
 
 .. image:: ../../assets/captura_gualbedatasets.png
-   :alt: El widget Gualbe Datasets con el árbol de carpetas, las tarjetas de los datasets y la vista previa de uno
+   :alt: El widget Gualbe Datasets con el árbol de carpetas, las tarjetas de los datasets, la vista previa de uno y su tutorial
    :width: 100%
 
 Para qué sirve
@@ -48,6 +49,8 @@ anteriores.
 
 - **Buscar** filtra la carpeta o categoría en la que estás, también sus subcarpetas, por
   nombre, título, tarea, característica o formato. No distingue mayúsculas ni tildes.
+- **Solo con tutorial** deja a la vista únicamente los datasets explicados en el libro, en las carpetas,
+  en las categorías y en el buscador. Un **libro** en la tarjeta indica que lo tiene.
 - Una **flecha verde** marca lo que ya está descargado.
 - Arrastra la **línea que separa los dos paneles** para dar más sitio a las tarjetas o al dataset. Con
   un doble clic vuelve al reparto inicial.
@@ -84,6 +87,50 @@ Encima hay unas listas que solo aparecen cuando hay algo que elegir: **Formato**
 
 De una tabla grande se lee solo el principio. Entonces las cifras llevan **≥** o **≈**, porque
 son de esa parte; al cargarla serán las definitivas.
+
+El tutorial
+-----------
+
+El panel de la derecha enseña la página del libro sobre el dataset que estás viendo: qué contiene, qué
+se puede predecir, qué significa cada columna, en qué fijarse al modelar y un flujo de Orange para
+trabajarlo. Cambia solo al elegir otro dataset. Se oculta con **✕**, vuelve con el botón **Tutorial** y
+su ancho se ajusta arrastrando la línea que lo separa.
+
+La página también sirve para trabajar:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - En la página
+     - Qué hace
+   * - Índice de arriba
+     - Salta a una sección.
+   * - **Ver** y **Cargar**
+     - Enseñan o cargan ese archivo del dataset. **✓ Cargado** indica cuál sale del widget.
+   * - Nombre de una columna
+     - La localiza en la vista previa.
+   * - **Atributo ▾**, **Clase ▾**, **Meta ▾**, **Omitir ▾**
+     - El rol de la columna en este momento. Un clic permite cambiarlo.
+   * - Nombre de un widget
+     - Lo añade al lienzo, conectado a estos datos si admite conexión.
+   * - **Montar este flujo en el lienzo**
+     - Añade los widgets del dibujo ya conectados, y una nota con los pasos. Si los datos no estaban
+       cargados, los carga.
+   * - Casilla de un paso
+     - Lo marca como hecho. Se guarda con el workflow.
+   * - Enlace a otro dataset
+     - Lo abre en el widget. Los demás enlaces se abren en tu navegador.
+
+Al montar un flujo:
+
+- Un solo **Deshacer** en el lienzo quita todo lo añadido.
+- Los widgets llegan con sus opciones de fábrica: los pasos de la nota dicen qué cambiar en cada uno.
+- Donde el libro usa *Datasets* o *File*, los datos salen de este widget. Si hacen falta dos archivos,
+  se añade otro **Gualbe Datasets** con el segundo; vacío, si es un archivo que tienes que poner tú.
+- Donde el dibujo une datos con *Hierarchical Clustering*, se intercala **Distances**, que es lo que
+  Orange necesita.
+- Si falta algún widget porque es de un add-on que no tienes, se avisa antes y puedes montar el resto.
 
 Tipos y roles
 -------------
@@ -142,12 +189,15 @@ Conexión, descargas y espacio
 - Lo **descargado** se guarda en tu ordenador: volver a cargarlo es inmediato y no necesita
   conexión. **Descargas** dice cuánto ocupa, abre la carpeta y permite borrarlo. Los archivos más
   antiguos se borran solos a partir de 2 GB; las imágenes no, porque los datos cargados las usan.
-- El widget solo se conecta con GitHub y no envía ningún dato tuyo.
+- El **tutorial** se pide a la web del libro solo cuando la ventana está abierta y el panel, a la vista.
+  Después se guarda, así que también se puede leer sin conexión.
+- El widget solo se conecta con GitHub, donde también está la web del libro, y no envía ningún dato tuyo.
 
 Guardado con el workflow
 ------------------------
 
-Se guardan el dataset cargado, las opciones y los cambios en las columnas. Al abrir el workflow se
+Se guardan el dataset cargado, las opciones, los cambios en las columnas y los pasos hechos del
+tutorial. Al abrir el workflow se
 vuelve a cargar: desde tu ordenador si está descargado y, si no, desde GitHub. Si mientras tanto el
 archivo ha cambiado en el repositorio, se sigue usando la versión descargada y el widget avisa de
 que hay otra; en un ordenador que no la tenga, se carga la actual.
@@ -163,6 +213,8 @@ Lo que ocurre cuando hay problemas
      - Qué hace el widget
    * - No hay conexión
      - Puedes explorar la lista y cargar lo que ya esté descargado.
+   * - Un tutorial no se puede abrir
+     - Lo explica y ofrece **Reintentar**. El dataset funciona igual.
    * - El archivo ya no está en el repositorio
      - Lo dice y recomienda **Actualizar**.
    * - Una tabla muy grande

@@ -50,7 +50,7 @@ español (F1 o icono **?**).
 |---|---|
 | **SMOTE** | Balancea las clases generando instancias sintéticas de las minoritarias. Muestra la distribución antes y después. |
 | **File Import Pro** | Importa datos desde un archivo o una URL (CSV, TSV, TAB, XLS/XLSX y ARFF) con vista previa y edición de columnas. |
-| **Gualbe Datasets** | Explora por carpetas o categorías los datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub y los carga: tablas, conjuntos de imágenes y ZIP, con vista previa. |
+| **Gualbe Datasets** | Explora por carpetas o categorías los datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub y los carga: tablas, conjuntos de imágenes y ZIP, con vista previa y con el tutorial de cada dataset al lado. |
 | **Test & Score Pro** | Evalúa modelos como Test & Score y los compara con tests estadísticos rigurosos, gráficos e informe exportable. |
 | **Data Table Pro** | Muestra varias tablas en pestañas y las edita como una hoja de cálculo: ordenar, reordenar columnas, editar, buscar y reemplazar, tipos y roles; salen las tablas de la pestaña activa. |
 | **Nomogram Pro** | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos y aproximado, con su fidelidad, para el resto; los valores se cambian arrastrando y la predicción es la del modelo real. |
@@ -102,7 +102,7 @@ Las opciones y las ediciones se guardan con el workflow.
 ### Gualbe Datasets
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_gualbedatasets.png" alt="Widget Gualbe Datasets: carpetas del repositorio, tarjetas de los datasets y galería de un conjunto de imágenes" width="760">
+  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_gualbedatasets.png" alt="Widget Gualbe Datasets: carpetas del repositorio, tarjetas de los datasets, galería de un conjunto de imágenes y su tutorial" width="760">
 </p>
 
 Casi mil datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets), sin salir
@@ -112,6 +112,10 @@ de Orange.
   con buscador.
 - **Mirar sin cargar**: un clic enseña las primeras filas, las columnas con su significado, la
   descripción y una galería de imágenes. Baja solo lo necesario y no cambia la salida.
+- **Tutorial al lado**: casi 200 datasets tienen su página en el
+  [libro de datasets](https://gualbe.github.io/libro-datasets-orange/), que se abre junto a la vista
+  previa. Desde ella se cargan los archivos, se cambian los roles, se añaden widgets y se **monta en el
+  lienzo el flujo recomendado**. Un filtro deja solo los que tienen tutorial.
 - **Formatos**: CSV, TSV, TAB, ARFF, Excel y JSON, también comprimidos; ZIP con varias tablas, y
   conjuntos de imágenes, listos para los widgets de *Image Analytics*.
 - **Tipos y roles** tomados de la documentación de cada dataset, si la tiene, y editables.
@@ -279,7 +283,7 @@ académico, puedes tomar los metadatos de
 (GitHub ofrece «Cite this repository» con el formato APA o BibTeX), por ejemplo:
 
 > Asencio Cortés, G. (2026). *orange_gualbe_toolbox: utilidades visuales de ciencia
-> de datos para Orange Data Mining* (versión 0.9.1) [Software]. Zenodo.
+> de datos para Orange Data Mining* (versión 0.10.0) [Software]. Zenodo.
 > https://doi.org/10.5281/zenodo.24144757
 
 **Componentes de terceros.** El add-on depende de Orange Data Mining (GPL-3.0 o

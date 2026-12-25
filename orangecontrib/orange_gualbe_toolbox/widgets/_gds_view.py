@@ -29,6 +29,7 @@ FOLDER = "folder"
 KIND_COLORS = {TABLE: "#3F83C5", IMAGES: "#C2559A", ARCHIVE: "#CC8427", FOLDER: "#7B68EE"}
 KIND_LABELS = {TABLE: "Tablas", IMAGES: "Conjuntos de imágenes", ARCHIVE: "ZIP con tablas"}
 LOADED_COLOR = "#2E9E5B"
+BOOK_COLOR = "#7B68EE"
 CARD_HEIGHT = 74
 CARD_WIDTH = 250
 THUMBNAIL = 112
@@ -84,6 +85,33 @@ def kind_icon(kind, size=16):
     return QIcon(pixmap)
 
 
+def draw_book(painter, rect, color):
+    """Un libro abierto: la marca de los datasets con tutorial."""
+    painter.save()
+    painter.setRenderHint(QPainter.Antialiasing)
+    painter.translate(rect.topLeft())
+    painter.scale(rect.width() / 16, rect.height() / 12)
+    painter.setPen(Qt.NoPen)
+    painter.setBrush(QColor(color))
+    for side in (1, -1):
+        path = QPainterPath(QPointF(8 + side * 0.6, 2.4))
+        path.cubicTo(8 + side * 2.5, 0.6, 8 + side * 5, 0.6, 8 + side * 7.6, 1.2)
+        path.lineTo(8 + side * 7.6, 10)
+        path.cubicTo(8 + side * 5, 9.4, 8 + side * 2.5, 9.6, 8 + side * 0.6, 11.4)
+        path.closeSubpath()
+        painter.drawPath(path)
+    painter.restore()
+
+
+def book_icon():
+    pixmap = QPixmap(32, 32)
+    pixmap.fill(Qt.transparent)
+    painter = QPainter(pixmap)
+    draw_book(painter, QRectF(1, 5, 30, 22.5), BOOK_COLOR)
+    painter.end()
+    return QIcon(pixmap)
+
+
 def _blend(first, second, share):
     return QColor(*(round(a * (1 - share) + b * share) for a, b in
                     zip((first.red(), first.green(), first.blue()),
@@ -116,6 +144,16 @@ def dataset_lines(dataset):
     return " · ".join(parts), f"{formats} — {engine.size_text(dataset.size)}"
 
 
+class ShortLabel(QLabel):
+    """Un texto que, si no cabe, acaba en puntos suspensivos en vez de cortarse."""
+
+    def paintEvent(self, _):
+        painter = QPainter(self)
+        painter.setPen(self.palette().color(self.foregroundRole()))
+        painter.drawText(self.rect(), int(self.alignment()), self.fontMetrics().elidedText(
+            self.text(), Qt.ElideRight, self.width()))
+
+
 class CardsModel(QAbstractListModel):
     """Carpetas y datasets del sitio que se está explorando."""
     ItemRole = Qt.UserRole + 1
@@ -125,10 +163,12 @@ class CardsModel(QAbstractListModel):
         self.items = []
         self.loaded_key = None
         self.local = frozenset()
+        self.tutorials = {}
 
-    def set_items(self, items):
+    def set_items(self, items, tutorials=None):
         self.beginResetModel()
         self.items = list(items)
+        self.tutorials = tutorials or {}
         self.endResetModel()
 
     def set_marks(self, loaded_key, local):
@@ -168,6 +208,8 @@ class CardsModel(QAbstractListModel):
             lines.append("Tareas: " + ", ".join(item.tasks))
         if item.tags:
             lines.append("Características: " + ", ".join(item.tags))
+        if item.key in self.tutorials:
+            lines.append("Tiene tutorial en el libro de datasets.")
         if item.key == self.loaded_key:
             lines.append("Es el que sale del widget.")
         elif self.is_local(item):
@@ -229,6 +271,10 @@ class CardDelegate(QStyledItemDelegate):
         badge = "✓ cargado" if loaded else "↓" if not is_folder and model.is_local(item) else ""
         for number, ((line, face, color), height) in enumerate(zip(lines, heights)):
             room = width
+            if number == 0 and not is_folder and item.key in model.tutorials:
+                draw_book(painter, QRectF(left + width - 14, top + height / 2 - 5.5, 14, 10.5),
+                          BOOK_COLOR)
+                room -= 20
             painter.setFont(face)
             if badge and number == len(lines) - 1:
                 metrics = QFontMetrics(face)
@@ -332,8 +378,12 @@ class _Handle(QSplitterHandle):
         painter.setRenderHint(QPainter.Antialiasing)
         middle = QRectF(self.rect()).center()
         painter.setPen(QPen(_blend(window, text, 0.18), 1))
-        painter.drawLine(QPointF(0, middle.y()), QPointF(self.width(), middle.y()))
-        grip = QRectF(0, 0, 56, 5)
+        if self.orientation() == Qt.Vertical:
+            painter.drawLine(QPointF(0, middle.y()), QPointF(self.width(), middle.y()))
+            grip = QRectF(0, 0, 56, 5)
+        else:
+            painter.drawLine(QPointF(middle.x(), 0), QPointF(middle.x(), self.height()))
+            grip = QRectF(0, 0, 5, 56)
         grip.moveCenter(middle)
         painter.setPen(Qt.NoPen)
         painter.setBrush(palette.color(QPalette.Highlight) if active else _blend(window, text, 0.4))
@@ -344,15 +394,15 @@ class _Handle(QSplitterHandle):
 
 
 class SharedSplitter(QSplitter):
-    """Dos paneles, uno sobre otro, que conservan su proporción.
+    """Dos paneles, uno sobre otro o uno junto a otro, que conservan su proporción.
 
     La proporción solo la cambia el usuario. Al variar el tamaño de la ventana o lo que
     necesita un panel se vuelve a aplicar, así que un momento de estrechez no deja huella.
     """
     share_changed = pyqtSignal(float)
 
-    def __init__(self, default, parent=None):
-        super().__init__(Qt.Vertical, parent)
+    def __init__(self, default, parent=None, orientation=Qt.Vertical):
+        super().__init__(orientation, parent)
         self.default = self.share = default
         self.setHandleWidth(13)
         self.setChildrenCollapsible(False)
@@ -371,12 +421,13 @@ class SharedSplitter(QSplitter):
 
     def _on_moved(self, *_):
         top, bottom = self.sizes()
-        if top + bottom:
+        if top and bottom:  # con un panel oculto no hay nada que repartir
             self.share = top / (top + bottom)
             self.share_changed.emit(self.share)
 
     def _apply(self):
-        room = self.height() - self.handleWidth()
+        room = (self.height() if self.orientation() == Qt.Vertical else self.width()) \
+            - self.handleWidth()
         if self.count() == 2 and room > 0:
             top = round(room * self.share)
             self.setSizes([top, room - top])

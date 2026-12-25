@@ -20,7 +20,11 @@ from AnyQt.QtWidgets import QApplication  # noqa: E402
 import Orange  # noqa: E402
 from Orange.data import Table  # noqa: E402
 
-app = QApplication([])
+# El navegador de Qt se importa antes que la aplicación, como hace Orange.
+from orangecontrib.orange_gualbe_toolbox.widgets import _gds_panel  # noqa: E402
+
+app = QApplication(["orange"])
+_gds_panel.BookPanel.view_class = _gds_panel.WebView
 
 from orangecontrib.orange_gualbe_toolbox.widgets.owfileimport import OWFileImport  # noqa: E402
 from orangecontrib.orange_gualbe_toolbox.widgets.owgualbedatasets import OWGualbeDatasets  # noqa: E402
@@ -74,7 +78,8 @@ datasets.show()
 def esperar_datasets():
     for _ in range(3):
         esperar(datasets)
-        while any(t.task is not None for t in (datasets.preview_worker, datasets.catalog_worker)) \
+        while any(t.task is not None for t in (datasets.preview_worker, datasets.catalog_worker,
+                                                   datasets.book_worker)) \
                 or datasets._restore_timer.isActive() or datasets._preview_timer.isActive():
             app.processEvents()
             time.sleep(0.01)
@@ -86,7 +91,11 @@ datasets.go_to(["folder", "ciencia_de_datos/11_imagenes"])
 datasets.show_dataset(senales)
 datasets.load_shown()
 esperar_datasets()
-capturar(datasets, "captura_gualbedatasets.png", 1180, 760)
+datasets.resize(1500, 800)
+for _ in range(100):  # lo que tarda la página en pintarse
+    app.processEvents()
+    time.sleep(0.01)
+capturar(datasets, "captura_gualbedatasets.png", 1500, 800)
 
 pro = OWTestScorePro()
 pro.show()

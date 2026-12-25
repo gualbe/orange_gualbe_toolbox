@@ -31,12 +31,15 @@ from orangewidget.settings import set_widget_settings_dir_components
 TEMPORAL = tempfile.mkdtemp(prefix="toolbox_gds_")
 set_widget_settings_dir_components(TEMPORAL, "aislado")
 
-from AnyQt.QtCore import QCoreApplication, QEvent, Qt
+from AnyQt.QtCore import QT_VERSION, QCoreApplication, QEvent, QPoint, Qt, QUrl
+from AnyQt.QtGui import QGuiApplication
 from AnyQt.QtTest import QTest
 from AnyQt.QtWidgets import QApplication, QMessageBox
 from Orange.data import DiscreteVariable, StringVariable
 
+from orangecontrib.orange_gualbe_toolbox.widgets import _gds_book as libro
 from orangecontrib.orange_gualbe_toolbox.widgets import _gds_engine as motor
+from orangecontrib.orange_gualbe_toolbox.widgets import _gds_panel as panel
 from orangecontrib.orange_gualbe_toolbox.widgets import _gds_view as vista
 from orangecontrib.orange_gualbe_toolbox.widgets import owgualbedatasets as modulo
 from orangecontrib.orange_gualbe_toolbox.widgets._fileimport import (
@@ -44,7 +47,8 @@ from orangecontrib.orange_gualbe_toolbox.widgets._fileimport import (
 )
 
 warnings.simplefilter("ignore")
-app = QApplication.instance() or QApplication([])
+# Con un nombre: el navegador de Qt aborta si la lista está vacía.
+app = QApplication.instance() or QApplication(["pruebas"])
 fallos = total = 0
 excepciones = []
 sys.excepthook = lambda *e: excepciones.append("".join(traceback.format_exception(*e)))
@@ -179,6 +183,7 @@ class GitHub(http.server.BaseHTTPRequestHandler):
     rangos = True
     modo = ""             # "limite", "caido", "lento"
     peticiones = []
+    paginas = {}          # las del libro
 
     def log_message(self, *args):
         pass
@@ -214,6 +219,14 @@ class GitHub(http.server.BaseHTTPRequestHandler):
             datos = json.dumps({"tree": lista + [{"path": "curso", "type": "tree"}]}).encode()
             return self.responde(200, datos, ETag=etag,
                                  Last_Modified="Thu, 24 Dec 2026 10:00:00 GMT")
+        if ruta.startswith("/libro/"):
+            pagina = self.paginas.get(ruta[len("/libro/"):])
+            if pagina is None:
+                return self.responde(404)
+            etag = '"%s"' % hashlib.sha1(pagina.encode()).hexdigest()
+            if self.headers.get("If-None-Match") == etag:
+                return self.responde(304)
+            return self.responde(200, pagina.encode(), ETag=etag)
         datos = self.archivos.get(ruta[len("/raw/"):])
         if datos is None:
             return self.responde(404)
@@ -230,9 +243,10 @@ servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), GitHub)
 servidor.daemon_threads = True
 threading.Thread(target=servidor.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{servidor.server_port}/"
-LOCAL = motor.Server(tree=BASE + "tree", raw=BASE + "raw/", web="https://example.org/")
+LOCAL = motor.Server(tree=BASE + "tree", raw=BASE + "raw/", web="https://example.org/",
+                     book=BASE + "libro/")
 CORTADO = motor.Server(tree="http://127.0.0.1:9/tree", raw="http://127.0.0.1:9/raw/",
-                       web="https://example.org/")
+                       web="https://example.org/", book="http://127.0.0.1:9/libro/")
 numero = 0
 
 
@@ -500,7 +514,7 @@ def crear(cache, ajustes=None, server=LOCAL):
 
 def ocupado(w):
     return w.task is not None or w.preview_worker.task is not None \
-        or w.catalog_worker.task is not None or any(
+        or w.catalog_worker.task is not None or w.book_worker.task is not None or any(
             t.isActive() for t in (w._preview_timer, w._search_timer, w._convert_timer,
                                    w._restore_timer))
 
@@ -855,12 +869,569 @@ def prueba_ancha():
     con_archivo("tablas/ancha.csv", texto.encode(), prueba)
 
 
+# ------------------------------------------------------------------- libro ----
+
+GH = "https://github.com/gualbe/datasets/blob/main/curso/"
+RAW = "https://raw.githubusercontent.com/gualbe/datasets/main/curso/"
+
+
+def nodo(nombre, x, y):
+    return (f'<circle cx="{x}" cy="{y}" r="22" fill="#fff"><title>{nombre}</title></circle>'
+            f'<circle cx="{x}" cy="{y}" r="13" fill="#000"/>')
+
+
+def flecha(x1, y1, x2, y2, rotulo=""):
+    """Como las dibuja el libro: curvas de lado a lado y rectas entre los de una columna."""
+    if x1 == x2:
+        d, x, y = f"M{x1},{y1 + 42.0} L{x2},{y2 - 26.0}", x1 + 16.6, (y1 + y2) / 2 + 10.5
+    else:
+        d = f"M{x1 + 24.0},{y1} C{x1 + 70},{y1} {x2 - 70},{y2} {x2 - 26.0},{y2}"
+        x, y = (x1 + x2) / 2 - 1, (y1 + y2) / 2 - 2.5
+    texto = f'<text x="{x}" y="{y}" font-size="9.5" fill="#55636f">{rotulo}</text>' if rotulo else ""
+    return f'<path d="{d}" fill="none" marker-end="url(#pa)"/>', texto
+
+
+def ficha(numero, titulo, archivos, diccionario, dibujo, pasos, addon="Ninguno", extra=""):
+    """Una página inventada con el mismo formato que las del libro."""
+    filas = "".join(f"<tr>\n<td><code>{n}</code></td>\n<td class=\"n\">{f}</td>\n<td class=\"n\">{e}</td>"
+                    "<td></td></tr>" for n, f, e in archivos)
+    tablas = "".join(
+        f'<table class="dic"><caption>Columnas de <code>{n}</code> (valores)</caption><thead><tr><th>'
+        "Columna</th></tr></thead><tbody>" + "".join(
+            f'<tr class="{"tgt" if o else ""}"><td class="c">{c}'
+            + ('<span class="role">objetivo</span>' if o else "")
+            + f'</td><td class="t">numérica</td><td>{s}</td><td class="v">1</td></tr>'
+            for c, o, s in columnas) + "</tbody></table>" for n, columnas in diccionario)
+    secciones = "".join(
+        f'<div class="sec"><div class="sn">{i}</div><div class="body"><h4><span class="sn-in">{i}</span>'
+        f"{t}</h4>{c}</div></div>" for i, (t, c) in enumerate((
+            ("Descripción", "<p>La columna <code>edad</code> y el valor <code>0</code>. Prueba "
+             "<strong>Rank</strong> y <em>Inventado</em>.</p>"),
+            ("Fuente", '<a href="https://example.org/a?b=1&amp;c=2">Fuente</a>'),
+            ("Variable objetivo", "<p>x</p>"), ("Diccionario", tablas), ("Al modelar", "<p>y</p>"),
+            ("Flujo", f'<div class="pipe"><svg class="viz">{dibujo}</svg></div><ol>'
+             + "".join(f"<li>{p}</li>" for p in pasos) + "</ol>"), ("Más", extra)), 1))
+    return (
+        '<!DOCTYPE html><html><head><title>t</title><script src="../../assets/app.js"></script></head>'
+        '<body><nav><a href="../../">menú de la web</a></nav><main id="contenido">'
+        f'<article class="ficha" id="x"><div class="fn">{numero}</div><h3>{titulo}</h3>'
+        f'<script>alert(1)</script><p onclick="alert(2)">Hola.</p>'
+        f'<dl class="facts"><div><dt>Add-on de Orange</dt><dd>{addon}</dd></div></dl>'
+        f'<table class="files"><thead><tr><th>Fichero</th></tr></thead><tbody>{filas}</tbody></table>'
+        f'<div class="rx multi"><h4>Radiografía</h4><svg><text>g</text></svg></div>{secciones}</article>'
+        '<nav class="pn"><a class="next" href="../../fichas/anforas/">Siguiente</a>'
+        '<a href="../../fichas/lejana/">Otra</a><a href="../../capitulos/02/">Capítulo</a></nav>'
+        '<footer class="pie">© autor</footer></main></body></html>')
+
+
+def dibujo(nodos, flechas):
+    partes = [flecha(*nodos[a][1:], *nodos[b][1:], r) for a, b, r in flechas]
+    return "".join(d for d, _ in partes) + "".join(t for _, t in partes) + \
+        "".join(nodo(*n) for n in nodos)
+
+
+FLUJO = dibujo(
+    [("Datasets", 56.0, 138.0), ("Distributions", 198.5, 52.0), ("Preprocess", 198.5, 138.0),
+     ("Logistic Regression", 341.0, 52.0), ("Test and Score", 483.5, 138.0), ("Nomogram", 483.5, 52.0),
+     ("Hierarchical Clustering", 341.0, 224.0), ("Widget Inventado", 626.0, 224.0)],
+    [(0, 1, "Data"), (0, 2, ""), (2, 3, ""), (2, 4, "Preprocessed Data"), (3, 4, "Learner"),
+     (3, 5, "Model"), (2, 6, ""), (6, 7, "Selected Data")])
+FICHA = ficha(
+    "2.02", "Corazón &amp; más",
+    [("corazon", "120 × 4", f'<a href="{GH}salud/corazon/corazon.csv">CSV</a> · '
+      f'<a href="{RAW}salud/corazon/corazon.xlsx">XLSX</a>')],
+    [("corazon", [("edad", False, "Años"), ("sexo", False, "Sexo"), ("a &gt; b", False, "No está"),
+                  ("enfermo", True, "Clase")])],
+    FLUJO, ["<strong>Datasets</strong> → «Corazón».", "<strong>Rank</strong>: <ul><li>uno</li><li>dos</li>"
+            "</ul>", "<strong>Nomogram</strong> con <code>edad</code>."], "Uno &amp; Dos")
+FICHA_FOTOS = ficha(
+    "11.01", "Ánforas",
+    [("anforas", "5 × 3", f'<a href="{GH}fotos/anforas/anforas.csv">CSV</a>'),
+     ("anforas_imagenes.zip", "6 imágenes", f'<a href="{RAW}fotos/anforas/anforas_imagenes.zip">ZIP</a>')],
+    [("anforas", [("Altura", False, "cm"), ("Tipo", True, "Tipo")])],
+    dibujo([("Import Images", 56.0, 138.0), ("File", 56.0, 224.0), ("Merge Data", 198.5, 138.0),
+            ("Data Table", 198.5, 224.0)], [(0, 2, "Data"), (1, 2, "Extra Data"), (2, 3, "")]),
+    ["<strong>Import Images</strong>."])
+PAGINAS = {
+    "sitemap.xml": "<urlset>" + "".join(f"<url><loc>https://x/fichas/{s}/</loc></url>"
+                                        for s in ("corazon", "anforas", "lejana")) + "</urlset>",
+    "assets/estilo.css": "@font-face { src: url(x) } .marca { color: red }",
+    "fichas/corazon/": FICHA, "fichas/anforas/": FICHA_FOTOS}
+
+
+def con_libro(prueba):
+    """Las demás pruebas no tienen libro: así no arrancan un navegador cada vez."""
+    def ejecutar():
+        GitHub.paginas = dict(PAGINAS)
+        try:
+            prueba()
+        finally:
+            GitHub.paginas = {}
+    ejecutar.__name__ = prueba.__name__
+    return ejecutar
+
+
+@con_libro
+def prueba_libro():
+    """El índice, la descarga y la lectura de las fichas, sin ventanas."""
+    inicio = len(GitHub.peticiones)
+    cache = cache_nueva()
+    cat = motor.refresh_catalog(LOCAL, cache, Progress())
+    corazon, csv, fotos = ("curso/salud/corazon/corazon", "curso/fotos/anforas/anforas",
+                           "curso/fotos/anforas/anforas_imagenes.zip")
+    check(cat.tutorials == {corazon: "corazon", csv: "anforas", fotos: "anforas"},
+          f"datasets con ficha: {cat.tutorials}")
+    check(motor.stored_catalog(cache).tutorials == cat.tutorials, "se recuerda al volver a abrir")
+    check(motor.refresh_catalog(LOCAL, cache, Progress()) is None, "sin cambios no hay catálogo nuevo")
+    GitHub.paginas["sitemap.xml"] = "<loc>https://x/fichas/anforas/</loc>"
+    nuevo = motor.refresh_catalog(LOCAL, cache, Progress())
+    check(nuevo is not None and set(nuevo.tutorials) == {csv, fotos}, "el libro cambia, el repositorio no")
+    del GitHub.paginas["sitemap.xml"]
+    check(motor.refresh_catalog(LOCAL, cache, Progress()) is None
+          and set(motor.stored_catalog(cache).tutorials) == {csv, fotos},
+          "si el libro no responde, vale lo que se sabía")
+    GitHub.paginas["sitemap.xml"] = PAGINAS["sitemap.xml"]
+    incluido = motor.stored_catalog(cache_nueva())
+    check(len(incluido.tutorials) > 190 and len(set(incluido.tutorials.values())) > 130,
+          "la lista incluida en el paquete")
+
+    solo = cat.only(cat.tutorials)
+    check(set(solo.datasets) == set(cat.tutorials) and "tablas" not in solo.folders
+          and set(solo.folders) == {"", "curso", "curso/salud", "curso/salud/corazon", "curso/fotos",
+                                    "curso/fotos/anforas"}
+          and len(solo.root.all_datasets()) == 3 and len(cat.folders) > len(solo.folders),
+          "solo lo que tiene ficha, y el catálogo original intacto")
+    check(cat.only(()).root.all_datasets() == [], "sin ninguna ficha")
+
+    paginas = list(libro.fetch_tutorial("corazon", LOCAL, cache, Progress()))
+    check(len(paginas) == 1, "la primera vez, solo la de la web")
+    t, estilo = paginas[0]
+    check((t.title, t.number, t.addon) == ("Corazón & más", "2.02", "Uno & Dos"), "título y add-on")
+    check([f.paths for f in t.files] == [["curso/salud/corazon/corazon.csv",
+                                         "curso/salud/corazon/corazon.xlsx"]], "archivos")
+    check([(c.name, c.target) for c in t.tables[0][1]] == [
+        ("edad", False), ("sexo", False), ("a > b", False), ("enfermo", True)], "columnas")
+    check([(a, b, r) for a, b, r in t.flow.links] == [
+        (0, 1, "Data"), (0, 2, ""), (2, 3, ""), (2, 4, "Preprocessed Data"), (3, 4, "Learner"),
+        (3, 5, "Model"), (2, 6, ""), (6, 7, "Selected Data")], f"flujo: {t.flow.links}")
+    check(t.flow.sources() == [0] and len(t.steps) == 3 and "<li>dos</li>" in t.steps[1],
+          "pasos, también con listas dentro")
+    vertical = libro.parse_flow(dibujo(
+        [("A", 100.0, 52.0), ("B", 100.0, 138.0), ("C", 100.0, 224.0)], [(0, 1, "x"), (1, 2, "")]))
+    check(vertical.links == [(0, 1, "x"), (1, 2, "")], f"flechas verticales: {vertical.links}")
+
+    pagina = libro.compose(t, estilo, frozenset({"rank", "nomogram", "file", "datasets"}),
+                           {"cargar-0": ("<Hecho>", "gb done"), "paso-1": ("✓", "paso hecho")})
+    for trozo, texto in (
+            ("alert(", "sin scripts de la página"), ("onclick", "sin manejadores"),
+            ("menú de la web", "sin el menú"), ("@font-face", "sin tipografías"), ("../../", "sin rutas "
+             "relativas"), ("gualbe:widget/Inventado\"", "lo que no es un widget no se puede añadir"),
+            ("gualbe:widget/Datasets\"><strong", "los que abren datos no se ofrecen en el texto")):
+        check(trozo not in pagina, texto)
+    for trozo, texto in (
+            ('href="gualbe:rol/0-3"', "roles"), ('href="gualbe:flujo/"', "botón del flujo"),
+            ('href="gualbe:widget/Rank"', "widgets del texto"), ('href="gualbe:ficha/anforas"', "otra ficha"),
+            (f'href="{BASE}libro/capitulos/02/"', "capítulos a la web"), ("© autor", "autoría"),
+            ('href="https://example.org/a?b=1&amp;c=2"', "enlaces externos"),
+            ('class="gb done" href="gualbe:cargar/0">&lt;Hecho&gt;<', "estado inicial"),
+            ('class="paso hecho"', "paso hecho"), ("Añade 7 widgets", "cuántos se añaden"),
+            ('<a class="col" href="gualbe:columna/0-0"><code>edad</code></a>', "columnas en el texto")):
+        check(trozo in pagina, f"ficha adaptada: {texto}")
+    check(pagina.count("<code>0</code>") == 1 and "<a class=\"col\" href=\"gualbe:columna/0-0\"><code>0"
+          not in pagina, "un valor no es una columna")
+    simple = libro.compose(t, estilo, frozenset(), {}, rich=False)
+    check("<svg" not in simple and "gualbe:flujo/" in simple and "<script" not in simple, "sin gráficos")
+    check(libro.read_order("gualbe:widget/Test%20%26%20Score%2F") == ("widget", "Test & Score/")
+          and libro.read_order("https://x/") is None, "órdenes")
+    nota = libro.steps_markdown(t)
+    check(nota.startswith("**2.02 Corazón & más**") and "3. **Nomogram** con edad." in nota
+          and nota.endswith(t.url), "la nota del lienzo")
+
+    # Una ficha con otro formato pierde botones, no se rompe.
+    raro = libro.parse_page("<article><h3>Nada</h3></article>", "x", "https://x/fichas/x/")
+    check(raro.title == "Nada" and "Nada" in libro.compose(raro), "ficha con otro formato")
+    check(falla(lambda: libro.parse_page("<html></html>", "x", "y"), "formato"), "no es una ficha")
+
+    antes = len(GitHub.peticiones)
+    check(len(list(libro.fetch_tutorial("corazon", LOCAL, cache, Progress()))) == 1
+          and len(GitHub.peticiones) == antes, "recién leída no se vuelve a pedir")
+    check(list(libro.fetch_tutorial("corazon", CORTADO, cache, Progress()))[0][0].title
+          == "Corazón & más", "sin conexión, la guardada")
+    guardada = cache.read_json("book/corazon.json")
+    cache.write_json("book/corazon.json", {**guardada, "checked": 0})
+    check(len(list(libro.fetch_tutorial("corazon", LOCAL, cache, Progress()))) == 1
+          and cache.read_json("book/corazon.json")["checked"] > 0, "si no ha cambiado, no se repite")
+    cache.write_json("book/corazon.json", {**guardada, "checked": 0})
+    GitHub.paginas["fichas/corazon/"] = FICHA.replace("Hola.", "Adiós.")
+    dos = list(libro.fetch_tutorial("corazon", LOCAL, cache, Progress()))
+    check(len(dos) == 2 and "Hola." in dos[0][0].body and "Adiós." in dos[1][0].body,
+          "primero la guardada y luego la nueva")
+    check(falla(lambda: list(libro.fetch_tutorial("lejana", LOCAL, cache, Progress())), "ya no está"),
+          "ficha retirada")
+    check(falla(lambda: list(libro.fetch_tutorial("anforas", CORTADO, cache, Progress())), "conectar"),
+          "sin conexión y sin guardar")
+    agentes = {p[2] for p in GitHub.peticiones[inicio:]}
+    check(agentes == {motor.USER_AGENT}, f"peticiones sin datos personales: {agentes}")
+
+
+def en_pagina(w, codigo):
+    """El resultado de un código en la página del navegador integrado."""
+    salida = []
+    w.book_panel.view.page().runJavaScript(codigo, 0, lambda valor: salida.append(valor))
+    limite = time.time() + 5
+    while not salida and time.time() < limite:
+        app.processEvents()
+        time.sleep(0.005)
+    return salida[0] if salida else None
+
+
+def pausa(segundos):
+    limite = time.time() + segundos
+    while time.time() < limite:
+        app.processEvents()
+        time.sleep(0.005)
+
+
+def pulsa(w, enlace):
+    """Un clic de ratón en un enlace de la ficha."""
+    vista_ = w.book_panel.view
+    if vista_.rich:
+        punto = en_pagina(w, "(() => { const e = document.querySelector('a[href=\"" + enlace + "\"]');"
+                             "if (!e) return ''; e.scrollIntoView({block: 'center'});"
+                             "const r = e.getClientRects()[0];"
+                             "return (r.left + r.width / 2) + ' ' + (r.top + r.height / 2); })()")
+        check(bool(punto), f"está el enlace {enlace}")
+        if not punto:
+            return
+        pausa(0.15)
+        x, y = (int(float(v)) for v in punto.split())
+        QTest.mouseClick(vista_.focusProxy() or vista_, Qt.LeftButton, Qt.NoModifier, QPoint(x, y))
+        pausa(0.3)
+    else:
+        check(f'href="{enlace.replace("&", "&amp;")}"' in vista_.toHtml(), f"está el enlace {enlace}")
+        vista_.anchorClicked.emit(QUrl(enlace))
+    esperar(w)
+
+
+def rotulo(w, nombre):
+    """El texto de un control, tal como se ve en la página."""
+    if w.book_panel.view.rich:
+        return en_pagina(w, f"document.getElementById('{nombre}').textContent")
+    texto = w.book_panel._state[nombre][0]
+    return texto if texto in w.book_panel.view.toPlainText() else None
+
+
+def espera_pagina(w):
+    """Hasta que la página está puesta y sus controles dicen lo que tienen que decir."""
+    esperar(w)
+    panel_ = w.book_panel
+    if panel_.tutorial is None or not panel_.view.rich:
+        return
+    limite = time.time() + 15
+    while time.time() < limite:
+        esperado = {nombre: texto for nombre, (texto, _) in panel_._state.items()}
+        if en_pagina(w, "JSON.stringify(Object.fromEntries(" + json.dumps(list(esperado)) + ".map("
+                     "n => [n, (document.getElementById(n) || {}).textContent])))") \
+                == json.dumps(esperado, ensure_ascii=False, separators=(",", ":")):
+            return
+        time.sleep(0.01)
+    check(False, "la página no refleja el estado del widget")
+
+
+@con_libro
+def prueba_tutorial():
+    """El panel, con el navegador integrado y sin él."""
+    corazon = "curso/salud/corazon/corazon"
+    abiertos = []
+    original = panel.QDesktopServices.openUrl
+    abrir = staticmethod(lambda url: abiertos.append(url.toString()))
+    panel.QDesktopServices.openUrl = modulo.QDesktopServices.openUrl = abrir
+    clase = panel.BookPanel.view_class
+    # Sin pantalla, el navegador de Qt 6.8 cierra el programa: ahí solo se prueba el de texto.
+    con_navegador = panel.WebView is not None and (
+        QGuiApplication.platformName() != "offscreen" or QT_VERSION < 0x060800)
+    print(f"prueba_tutorial: con navegador integrado: {'sí' if con_navegador else 'no'}")
+    try:
+        for vista_ in (panel.WebView, panel.TextView)[0 if con_navegador else 1:]:
+            panel.BookPanel.view_class = vista_
+            quien = vista_.__name__
+            w = crear(cache_nueva())
+            esperar(w)
+            check(w.book_panel.view is None, f"{quien}: con la ventana cerrada no se abre nada")
+            w.show()
+            esperar(w)
+            check(w.book_panel.isVisible() and "Elige un dataset" in w.book_panel.hint_label.text()
+                  and w.book_panel.view is None, f"{quien}: al empezar, una explicación")
+            ver(w, "tablas/iris")
+            check("no tiene tutorial" in w.book_panel.hint_label.text()
+                  and w.book_panel.hint_button.isVisible(), f"{quien}: dataset sin ficha")
+            w.show_dataset(w.catalog.datasets[corazon])
+            espera_pagina(w)
+            check(w.book_panel.tutorial is not None and w.book_panel.tutorial.slug == "corazon"
+                  and w.book_panel.stack.currentWidget() is w.book_panel.view, f"{quien}: la ficha")
+            check(rotulo(w, "rol-0-0") == "Atributo ▾" and rotulo(w, "rol-0-3") == "Clase ▾"
+                  and w.book_panel._state["rol-0-2"][1] == "rol off", f"{quien}: roles actuales")
+            check(w.salidas == [], f"{quien}: mirar la ficha no cambia la salida")
+            pulsa(w, "gualbe:cargar/0")
+            check(w.salidas and len(w.salidas[-1]) == 120 and rotulo(w, "cargar-0") == "✓ Cargado",
+                  f"{quien}: cargar desde la ficha")
+            pulsa(w, "gualbe:columna/0-1")
+            check({i.column() for i in w.preview_view.selectionModel().selectedIndexes()} == {1}
+                  and w.tabs.currentWidget() is w.preview_view, f"{quien}: localizar una columna")
+            pulsa(w, "gualbe:columna/0-2")
+            check("no está en los datos" in w.book_panel.notice.text(), f"{quien}: columna que falta")
+            w._set_role(1, META)
+            esperar(w)
+            check([v.name for v in w.salidas[-1].domain.metas] == ["dolor", "sexo"]
+                  or "sexo" in [v.name for v in w.salidas[-1].domain.metas], f"{quien}: cambiar el rol")
+            check(rotulo(w, "rol-0-1") == "Meta ▾", f"{quien}: y la ficha lo dice")
+            pulsa(w, "gualbe:flujo/")
+            check("dentro de un workflow" in w.book_panel.notice.text(), f"{quien}: sin lienzo lo dice")
+            w._on_book("paso", "1")
+            w._on_book("paso", "2")
+            w._on_book("paso", "1")
+            check(w.steps_done == {"corazon": [2]}, f"{quien}: pasos hechos")
+            pulsa(w, "https://example.org/a?b=1&c=2")
+            check(abiertos[-1:] == ["https://example.org/a?b=1&c=2"]
+                  and w.book_panel.tutorial.slug == "corazon", f"{quien}: enlaces externos, fuera")
+            pulsa(w, "gualbe:ficha/lejana")
+            check(abiertos[-1].endswith("fichas/lejana/"), f"{quien}: ficha sin dataset, a la web")
+            pulsa(w, "gualbe:ficha/anforas")
+            espera_pagina(w)
+            check(w.request.dataset.key == "curso/fotos/anforas/anforas"
+                  and w.book_panel.tutorial.slug == "anforas", f"{quien}: enlace a otra ficha")
+            pulsa(w, "gualbe:ver/1")
+            check(w.request.dataset.key.endswith("anforas_imagenes.zip")
+                  and w.book_panel._state["ver-1"][0] == "A la vista", f"{quien}: ver otro archivo")
+            for orden in (("ver", "9"), ("rol", "7-7"), ("columna", "x"), ("paso", ""), ("nada", "1"),
+                          ("cargar", "-1")):
+                w._on_book(*orden)
+            esperar(w)
+            ajustes = w.settingsHandler.pack_data(w)
+            w.book_panel.close_button.click()
+            check(not w.book_panel.isVisible() and not w.show_book and not w.book_button.isChecked(),
+                  f"{quien}: ocultar el tutorial")
+            antes = len(GitHub.peticiones)
+            w.show_dataset(w.catalog.datasets[corazon])
+            esperar(w)
+            check(not any("/libro/" in p[0] for p in GitHub.peticiones[antes:]),
+                  f"{quien}: oculto no pide páginas")
+            w.book_button.click()
+            espera_pagina(w)
+            check(w.book_panel.isVisible() and w.book_panel.tutorial.slug == "corazon",
+                  f"{quien}: volver a enseñarlo")
+            cerrar(w)
+            w = crear(cache_nueva(), ajustes)
+            w.show()
+            espera_pagina(w)
+            check(w.steps_done == {"corazon": [2]} and w.book_panel.tutorial is not None
+                  and w.book_panel.tutorial.slug == "anforas", f"{quien}: al abrir el workflow")
+            cerrar(w)
+    finally:
+        panel.BookPanel.view_class = clase
+        panel.QDesktopServices.openUrl = modulo.QDesktopServices.openUrl = original
+
+    # Sin conexión: se explica y se puede reintentar.
+    panel.BookPanel.view_class = panel.TextView
+    w = crear(cache_nueva())
+    w.show()
+    esperar(w)
+    w.server = CORTADO
+    ver(w, corazon)
+    check("No se puede conectar" in w.book_panel.hint_label.text()
+          and w.book_panel.hint_button.text() == "Reintentar", "tutorial sin conexión")
+    w.server = LOCAL
+    w.book_panel.hint_button.click()
+    esperar(w)
+    check(w.book_panel.tutorial is not None, "reintentar")
+
+    # El filtro.
+    w.go_to(["folder", "tablas"])
+    todos = w.tree.topLevelItem(0).text(1)
+    w.only_button.click()
+    check(w.only_book and w.place == ["folder", "curso"] and w.tree.topLevelItem(0).text(1) == "3"
+          and w.only_button.text() == "✓ Solo con tutorial (3)",
+          f"filtro: entra donde hay tutoriales {w.place}")
+    w.search_edit.setText("anforas")
+    w._show_place()
+    check({d.key for d in w.cards.model().items} == {k for k in w.catalog.tutorials if "anforas" in k},
+          "buscar dentro del filtro")
+    w.mode_group.button(modulo.CATEGORIES).click()
+    w.go_to(["kind", motor.TABLE])
+    check(len(w.cards.model().items) == 2, "categorías con el filtro")
+    w.go_to(["kind", motor.ARCHIVE])
+    w._filter_catalog()
+    check(w.place[0] == "folder", "una categoría vacía no se queda abierta")
+    ajustes = w.settingsHandler.pack_data(w)
+    w.only_button.click()
+    check(not w.only_book and len(w.explored.datasets) == len(w.catalog.datasets), "quitar el filtro")
+    w.mode_group.button(modulo.FOLDERS).click()
+    check(w.tree.topLevelItem(0).text(1) == todos, "y vuelve todo")
+    ver(w, "tablas/iris")
+    w.book_panel.hint_button.click()
+    check(w.only_book and w.only_button.isChecked(), "del aviso al filtro")
+    cerrar(w)
+    w = crear(cache_nueva(), ajustes)
+    esperar(w)
+    check(w.only_button.isChecked() and len(w.explored.datasets) == 3, "el filtro se guarda")
+    cerrar(w)
+    for malo in ({"steps_done": 3}, {"steps_done": {"corazon": "x"}}, {"main_share": "x"},
+                 {"main_share": 4.0}, {"show_book": None}, {"only_book": "si"}):
+        w = crear(cache_nueva(), malo)
+        w.show()
+        esperar(w)
+        ver(w, corazon)
+        check(w.book_panel.tutorial is not None or not w.show_book, f"ajustes raros: {malo}")
+        check(w.minimumSizeHint().width() <= 1100, "cabe en una pantalla pequeña")
+        cerrar(w)
+    panel.BookPanel.view_class = clase
+
+
+@con_libro
+def prueba_lienzo():
+    """Montar el flujo en un lienzo de verdad, y quitarlo con un solo «Deshacer»."""
+    from importlib.metadata import EntryPoint
+
+    from Orange.canvas.config import Config
+    from orangecanvas import config
+    from orangecanvas.document.schemeedit import SchemeEditWidget
+    from orangecanvas.registry import WidgetRegistry
+    from orangecanvas.registry.qt import QtWidgetRegistry
+    from orangewidget.workflow.discovery import WidgetDiscovery
+    from orangewidget.workflow.widgetsscheme import WidgetsScheme
+
+    config.set_default(Config())
+    config.data_dir = lambda: TEMPORAL
+    registro = WidgetRegistry()
+    WidgetDiscovery(registro).run([
+        EntryPoint("Orange", "Orange.widgets", "orange.widgets"),
+        EntryPoint("Toolbox", "orangecontrib.orange_gualbe_toolbox.widgets", "orange.widgets")])
+    registro = QtWidgetRegistry(registro)
+    propio = next(d for d in registro.widgets() if d.name == "Gualbe Datasets")
+    modulo.OWGualbeDatasets.server = LOCAL
+    modulo.OWGualbeDatasets.cache_folder = cache_nueva().root
+    clase, panel.BookPanel.view_class = panel.BookPanel.view_class, panel.TextView
+    preguntas, pregunta = [], QMessageBox.question
+    respuesta = [QMessageBox.Yes]
+    QMessageBox.question = staticmethod(lambda *a: (preguntas.append(a[2]), respuesta[0])[1])
+
+    def lienzo(clave):
+        editor = SchemeEditWidget()
+        editor.setRegistry(registro)
+        esquema = WidgetsScheme()
+        esquema.widget_manager.set_creation_policy(esquema.widget_manager.OnDemand)
+        editor.setScheme(esquema)
+        yo = editor.createNewNode(propio, position=(200, 200))
+        w = esquema.widget_for_node(yo)
+        w.show()
+        esperar(w)
+        w.show_dataset(w.catalog.datasets[clave])
+        esperar(w)
+        return editor, esquema, yo, w
+
+    def enlaces(esquema):
+        return {(e.source_node.title, e.source_channel.name, e.sink_node.title, e.sink_channel.name)
+                for e in esquema.links}
+
+    def separados(esquema):
+        cajas = [lienzo_.NODE.translated(*n.position) for n in esquema.nodes]
+        cajas += [lienzo_._annotation_rect(a) for a in esquema.annotations]
+        return not any(a.intersects(b) for i, a in enumerate(cajas) for b in cajas[i + 1:])
+
+    from orangecontrib.orange_gualbe_toolbox.widgets import _gds_canvas as lienzo_
+    try:
+        editor, esquema, yo, w = lienzo("curso/salud/corazon/corazon")
+        check(w.book_panel.tutorial is not None and "gualbe:widget/Rank" in w.book_panel.view.toHtml(),
+              "los widgets instalados se pueden añadir desde el texto")
+        respuesta[0] = QMessageBox.No
+        w._on_book("flujo", "")
+        check(len(esquema.nodes) == 1 and "Widget Inventado" in preguntas[-1]
+              and "Uno & Dos" in preguntas[-1], f"falta un widget: se pregunta {preguntas}")
+        respuesta[0] = QMessageBox.Yes
+        w._on_book("flujo", "")
+        esperar(w)
+        esperado = {
+            ("Gualbe Datasets", "Data", "Distributions", "Data"),
+            ("Gualbe Datasets", "Data", "Preprocess", "Data"),
+            ("Preprocess", "Preprocessed Data", "Logistic Regression", "Data"),
+            ("Logistic Regression", "Learner", "Test and Score", "Learner"),
+            ("Logistic Regression", "Model", "Nomogram", "Classifier"),
+            ("Preprocess", "Preprocessed Data", "Test and Score", "Data"),
+            ("Preprocess", "Preprocessed Data", "Distances", "Data"),
+            ("Distances", "Distances", "Hierarchical Clustering", "Distances")}
+        reales = {tuple(x.replace(" & ", " and ") for x in e) for e in enlaces(esquema)}
+        check(reales == esperado, f"enlaces del flujo: {reales ^ esperado}")
+        check(len(esquema.nodes) == 8 and separados(esquema), "widgets y nota sin solaparse")
+        check(len(esquema.annotations) == 1 and "Corazón & más" in esquema.annotations[0].content
+              and esquema.annotations[0].content_type == "text/markdown", "nota con los pasos")
+        check(w._output is not None and len(w._output.table) == 120, "y los datos se cargan solos")
+        check("7 widgets y 8 enlaces" in w.book_panel.notice.text()
+              and "Widget Inventado" in w.book_panel.notice.text(), w.book_panel.notice.text())
+        w._on_book("flujo", "")
+        check(len(esquema.nodes) == 15 and separados(esquema), "montarlo otra vez: en otro sitio")
+        editor.undoStack().undo()
+        editor.undoStack().undo()
+        check(len(esquema.nodes) == 1 and not esquema.links and not esquema.annotations,
+              "cada flujo se deshace de una vez")
+        w._add_widget("Rank")
+        check(enlaces(esquema) == {("Gualbe Datasets", "Data", "Rank", "Data")} and separados(esquema),
+              "añadir un widget suelto")
+        w._add_widget("Rank")
+        check(len(esquema.nodes) == 3 and separados(esquema)
+              and len({n.title for n in esquema.nodes}) == 3, "y otro, sin pisar el primero")
+        w.onDeleteWidget()
+        editor.deleteLater()
+
+        # Imágenes y tabla: este widget se queda con lo que enseña y se añade otro para lo demás.
+        for clave, otro in (("curso/fotos/anforas/anforas", "anforas_imagenes.zip"),
+                            ("curso/fotos/anforas/anforas_imagenes.zip", "anforas.csv")):
+            editor, esquema, yo, w = lienzo(clave)
+            w._on_book("flujo", "")
+            esperar(w)
+            segundo = [n for n in esquema.nodes if n is not yo and n.description is propio]
+            check(len(segundo) == 1 and len(esquema.nodes) == 4 and len(esquema.links) == 3
+                  and separados(esquema), f"{clave}: otro Gualbe Datasets")
+            otro_w = esquema.widget_for_node(segundo[0])
+            esperar(otro_w)
+            check(otro_w._output is not None
+                  and otro_w._output_request.file.blob.path.endswith(otro)
+                  and w._output_request.dataset.key == clave, f"{clave}: cada uno con sus datos")
+            canales = {e.source_node is yo: e.sink_channel.name for e in esquema.links
+                       if e.sink_node.title == "Merge Data"}
+            check(canales == {clave.endswith(".zip"): "Data", not clave.endswith(".zip"): "Extra Data"},
+                  f"{clave}: cada uno por su entrada {canales}")
+            for uno in (w, otro_w):
+                uno.onDeleteWidget()
+            editor.deleteLater()
+
+        # El dibujo pide un archivo que no es de la ficha: otro widget, vacío, y se dice.
+        GitHub.paginas["fichas/anforas/"] = FICHA_FOTOS.replace("<title>Import Images", "<title>File")
+        modulo.OWGualbeDatasets.cache_folder = cache_nueva().root
+        editor, esquema, yo, w = lienzo("curso/fotos/anforas/anforas")
+        w._on_book("flujo", "")
+        esperar(w)
+        otro_w = esquema.widget_for_node(next(
+            n for n in esquema.nodes if n is not yo and n.description is propio))
+        esperar(otro_w)
+        check(otro_w._output is None and otro_w.request is None and w._output is not None
+              and len(esquema.links) == 3 and "vacío" in w.book_panel.notice.text(),
+              f"archivo que pone el usuario: {w.book_panel.notice.text()}")
+        for uno in (w, otro_w):
+            uno.onDeleteWidget()
+        editor.deleteLater()
+        app.processEvents()
+    finally:
+        QMessageBox.question = pregunta
+        panel.BookPanel.view_class = clase
+
+
 PRUEBAS = (prueba_catalogo, prueba_tablas, prueba_zip, prueba_imagenes, prueba_cache,
-           prueba_explorar, prueba_cargar, prueba_workflow, prueba_errores_de_red, prueba_separador,
-           prueba_ancha)
+           prueba_libro, prueba_tutorial, prueba_lienzo, prueba_explorar, prueba_cargar,
+           prueba_workflow, prueba_errores_de_red, prueba_separador, prueba_ancha)
 
 if __name__ == "__main__":
-    for prueba in PRUEBAS:
+    # Sin argumentos, todas; o solo las que se nombren: `test_gualbedatasets.py prueba_libro`.
+    for prueba in [p for p in PRUEBAS if not sys.argv[1:] or p.__name__ in sys.argv[1:]]:
         inicio = time.time()
         try:
             prueba()
