@@ -359,6 +359,10 @@ Las capturas de la ayuda y el README se regeneran con `assets/generar_imagenes.p
 `tests/comprobar_wheel_ejemplos.py <wheel>` no lo lanza `probar.sh`: comprueba que Orange encuentra y
 abre los ejemplos desde el paquete.
 
+El sdist lleva `tests/` con sus datos (`MANIFEST.in`) y se puede probar desde él; lo que necesita
+`assets/` o `manual/` se salta y lo dice («SALTADO: …»). Si un test usa un tipo de dato nuevo, añádelo
+a `MANIFEST.in`.
+
 ## Ficheros comunes con los otros add-ons
 
 Iguales en todos salvo el nombre del paquete: `.github/workflows/publish.yml`,
