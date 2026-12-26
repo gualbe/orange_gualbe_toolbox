@@ -15,7 +15,11 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"))
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+if not os.path.isdir(ASSETS):
+    print("SALTADO: necesita assets/, que está en el repositorio y no en el sdist")
+    sys.exit(0)
+sys.path.insert(0, ASSETS)
 
 import ejemplos_lienzo as lienzo  # noqa: E402  (antes que nada de Orange)
 from generar_ejemplos import EJEMPLOS, VINO  # noqa: E402
@@ -114,7 +118,9 @@ MANUAL = os.path.join(lienzo.REPO, "manual", "datos")
 
 def comprueba_carpeta_movida():
     print("En otra carpeta, con los datos al lado")
-    for f in sorted(os.listdir(MANUAL)):
+    if not os.path.isdir(MANUAL):
+        print("  SALTADO: comparar los datos con los del manual necesita manual/, que está en el repositorio")
+    for f in sorted(os.listdir(MANUAL)) if os.path.isdir(MANUAL) else ():
         if not f.startswith("."):
             check(filecmp.cmp(os.path.join(MANUAL, f), os.path.join(lienzo.CARPETA, f), shallow=False),
                   f"{f} es el del manual")

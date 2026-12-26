@@ -3,6 +3,12 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.10.1 (2026-12-26)
+
+- Los widgets no cambian. El paquete de código fuente que se publica en PyPI (sdist) lleva ahora los
+  datos de sus pruebas, que se pueden pasar desde él. Las de los workflows de ejemplo necesitan archivos
+  que solo están en el repositorio: se saltan y lo dicen.
+
 ## 0.10.0 (2026-12-25)
 
 - **Gualbe Datasets**: nuevo panel a la derecha con el tutorial de cada dataset, tomado del
