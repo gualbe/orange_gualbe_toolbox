@@ -51,6 +51,50 @@ def _etiquetas(carpeta):
     return r
 
 
+def _autores(cita):
+    """«Pérez, 1965», «Pérez y Ruiz, 1982» o «Pérez y otros, 2013», de una referencia que empieza
+    por «Pérez, A., Ruiz, B. C. (1982)». Si no empieza así, None."""
+    m = re.match(r"([^()]+?)[ ,]*\((\d{4}[a-z]?)\)", " ".join(cita.split()))
+    if not m:
+        return None
+    quien = [x.strip(" &") for x in re.findall(r"([^,]+), (?:[^\W\d_]\.[ -]?)+,?", m[1] + " ")]
+    quien = [re.sub(r"^(?:y|and|e) ", "", x) for x in quien] or [m[1].rstrip(".")]      # o una institución
+    return f"{' y '.join(quien) if len(quien) < 3 else quien[0] + ' y otros'}, {m[2]}"
+
+
+def _cita(doc):
+    """Cambia cada cita, ``[ABC]_``, por «(Pérez, 1965)»; las que van seguidas, en un solo paréntesis."""
+    de = {}
+    for x in doc.findall(nodes.citation):
+        etiqueta = x.next_node(nodes.label).astext()
+        for i in x["ids"]:
+            de[i] = _autores(x.next_node(nodes.paragraph).astext()) or etiqueta
+    for padre in {id(x.parent): x.parent for x in doc.findall(nodes.citation_reference)}.values():
+        nuevos, grupo, hueco = [], [], []
+        for x in [*padre.children, None]:
+            if isinstance(x, nodes.citation_reference):
+                grupo.append(de[x["refid"]])
+                hueco = []                  # lo que separaba dos citas seguidas
+            elif grupo and isinstance(x, nodes.Text) and not x.strip():
+                hueco = [x]
+            else:
+                if grupo:
+                    nuevos += [nodes.Text(f"({'; '.join(grupo)})"), *hueco]
+                    grupo, hueco = [], []
+                if x is not None:
+                    nuevos.append(x)
+        padre.children = nuevos
+
+
+def _formula(x):
+    """El texto de un bloque sangrado si es una fórmula: solo texto, con un signo de relación."""
+    if all(isinstance(p, nodes.paragraph) and all(isinstance(t, nodes.Text) for t in p.children) for p in x.children):
+        t = "\n".join(p.astext() for p in x.children)
+        if re.search(r"[=≈≃≅≡∝<>≤≥≪≫]", t):
+            return t
+    return None
+
+
 def _linea(n):
     """HTML del contenido en línea de un nodo."""
     s = []
@@ -81,7 +125,8 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
     los enumera.
     ``negritas``: los párrafos que son solo una negrita salen como apartados.
 
-    Se salta las imágenes que ya estén en la página.
+    Se salta las imágenes que ya estén en la página. Una cita de Sphinx, ``[ABC]_``, se lee
+    «(Pérez, 1965)», y sus referencias salen como lista. Una fórmula sangrada, como código.
     """
     with open(ruta, encoding="utf-8") as f:
         doc = publish_doctree(f.read(), source_path=ruta, settings_overrides=dict(
@@ -90,6 +135,7 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
     destinos = {" ".join(k.split()).casefold(): v for k, v in (referencias or {}).items()}
     titulos = _etiquetas(os.path.dirname(os.path.abspath(ruta)))
     bilingue = any("lang-es" in x["classes"] for x in doc.findall(nodes.container))
+    _cita(doc)
     for x in doc.findall(nodes.reference):
         if "etiqueta" not in x:
             continue
@@ -110,10 +156,11 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
 
     def celda(n):
         """HTML de una celda o de un elemento de lista, que puede llevar de todo dentro."""
-        if all(isinstance(x, nodes.paragraph) for x in n.children):
-            return Html("<br>".join(_linea(x) for x in n.children))
+        hijos = [x for x in n.children if not isinstance(x, nodes.label)]       # la etiqueta de una cita
+        if all(isinstance(x, nodes.paragraph) for x in hijos):
+            return Html("<br>".join(_linea(x) for x in hijos))
         antes, sitio.pag.trozos = sitio.pag.trozos, []
-        for x in n.children:
+        for x in hijos:
             if isinstance(x, nodes.paragraph):
                 sitio.html(f"<div>{_linea(x)}</div>")
             else:
@@ -122,7 +169,8 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
         return s
 
     def recorre(n, niv):
-        for x in (n if isinstance(n, list) else n.children):
+        hijos = n if isinstance(n, list) else n.children
+        for i, x in enumerate(hijos):
             # los avisos leves de docutils no son texto; con uno serio (3 o más) ya se habría parado
             if isinstance(x, (nodes.title, nodes.comment, nodes.target, nodes.system_message)):
                 continue
@@ -131,9 +179,10 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
                     recorre(x, niv)
                 continue
             if isinstance(x, nodes.section):
-                t = x.next_node(nodes.title).astext()
-                if t in omite:
-                    faltan.discard(t)
+                entero = x.next_node(nodes.title).astext()
+                t = entero.split(" / ")[-1] if bilingue else entero
+                if {t, entero} & set(omite):
+                    faltan.difference_update({t, entero})
                     continue
                 sitio.h(niv, t, referencia=False)
                 recorre(x, niv + 1)
@@ -150,6 +199,14 @@ def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negri
                 sitio.pasos([celda(i) for i in x.children], desde=x.get("start", 1))
             elif isinstance(x, nodes.definition_list):
                 sitio.ficha([(_linea(i.next_node(nodes.term)), celda(i.next_node(nodes.definition))) for i in x.children])
+            elif isinstance(x, nodes.citation):
+                if not i or not isinstance(hijos[i - 1], nodes.citation):       # las seguidas, en una lista
+                    k = next((k for k in range(i, len(hijos)) if not isinstance(hijos[k], nodes.citation)), len(hijos))
+                    # sin autor y año, en el texto queda la etiqueta: se deja también aquí
+                    sitio.puntos([Html(("" if _autores(c.next_node(nodes.paragraph).astext()) else
+                                        f"[{esc(c.next_node(nodes.label).astext())}] ") + celda(c)) for c in hijos[i:k]])
+            elif isinstance(x, nodes.block_quote) and _formula(x):
+                sitio.codigo(_formula(x))
             elif isinstance(x, nodes.literal_block):
                 sitio.codigo(x.astext())
             elif isinstance(x, nodes.table):

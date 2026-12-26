@@ -14,8 +14,9 @@ Solo necesita la biblioteca estándar. Sale con 1 si encuentra algún problema.
 - Todo el texto del Word está en la web: títulos, párrafos, celdas y pies de figura.
 - El buscador (el de verdad, con JavaScriptCore en macOS) encuentra cada título y una
   palabra propia de cada página.
+- No quedan marcas sin convertir: negritas, citas «[ABC]_», enlaces.
 - Las descargas, también lo que va dentro de un zip, son iguales a los ficheros del repo, y
-  ningún workflow se ofrece sin los datos que usa.
+  ningún workflow se ofrece sin los datos que usa, en la misma subcarpeta.
 """
 import base64
 import binascii
@@ -63,15 +64,32 @@ def _texto_ows(datos):
 
 
 def datos_de_ows(ruta):
-    """Ficheros de la carpeta de un .ows que ese workflow nombra (sus datos)."""
+    """Los datos de un .ows: los ficheros que nombra de su carpeta y, si nombra una subcarpeta
+    como valor de un ajuste o al principio de una ruta, todo lo que tenga dentro."""
     if not ruta.endswith(".ows"):
         return []
     with open(ruta, "rb") as f:
         texto = _texto_ows(f.read())
     carpeta = os.path.dirname(os.path.abspath(ruta))
-    return [os.path.join(carpeta, f) for f in sorted(os.listdir(carpeta))
-            if not f.startswith((".", "__")) and not f.endswith((".ows", ".py")) and os.path.isfile(os.path.join(carpeta, f))
-            and re.search(r"(?<![\w-])" + re.escape(f) + r"(?!\w)", texto)]
+    r = []
+    for f in sorted(os.listdir(carpeta)):
+        x = os.path.join(carpeta, f)
+        if f.startswith((".", "__")) or f.endswith((".ows", ".py")):
+            continue
+        if not os.path.isdir(x):
+            if re.search(r"(?<![\w-])" + re.escape(f) + r"(?!\w)", texto):
+                r.append(x)
+        # el nombre de una carpeta puede ser una palabra de las notas: aquí, solo entre comillas,
+        # en una ruta o como texto suelto de un pickle
+        elif re.search(r"(?:['\"/\\]|\ufffd[\0-\x1f])" + re.escape(f) + r"['\"/\\\ufffd]", texto):
+            r += ficheros_de(x)
+    return r
+
+
+def ficheros_de(carpeta):
+    """Todos los ficheros de una carpeta, sin los ocultos, en orden."""
+    return sorted(os.path.join(d, f) for d, _, fs in os.walk(carpeta) for f in fs
+                  if not any(x.startswith((".", "__")) for x in [f, *os.path.relpath(d, carpeta).split(os.sep)] if x != "."))
 
 
 class Pagina(HTMLParser):
@@ -176,7 +194,7 @@ def revisa_paginas(docs):
             falla(n, "lleva un script incrustado")
         if re.search(r"[\0\1\2]", p.fuente):
             falla(n, "ha quedado una marca de enlace sin resolver")
-        for x in re.findall(r"\*\*[^*\n<]+\*\*|(?<![\w`])__\w[^_\n<]*__", "".join(p.prosa)):
+        for x in re.findall(r"\*\*[^*\n<]+\*\*|(?<![\w`])__\w[^_\n<]*__|\[[\w.-]+\]_(?!\w)", "".join(p.prosa)):
             falla(n, f"marcas sin convertir: {x}")
 
         for href, a in p.enlaces:
@@ -371,15 +389,18 @@ def revisa_descargas(docs, docx):
         donde = os.path.relpath(r, docs)
         if r.endswith(".zip"):
             with zipfile.ZipFile(r) as z:
-                dentro = {os.path.basename(x): z.read(x) for x in z.namelist() if not x.endswith("/")}
+                dentro = {x: z.read(x) for x in z.namelist() if not x.endswith("/")}
         else:
             dentro = {os.path.basename(r): open(r, "rb").read()}
-        for nombre, datos in dentro.items():
+        for ruta, datos in dentro.items():
+            sitio, _, nombre = ruta.rpartition("/")
             bien = igual(donde, nombre, datos)
             n += bool(bien)
-            for falta in [os.path.basename(x) for x in (datos_de_ows(bien[0]) if bien else ())]:
-                if falta not in dentro:
-                    falla(donde, f"{nombre} usa {falta}, que no se descarga con él: usa descarga()")
+            # los datos, en el mismo lugar respecto al workflow que en el repo
+            for x in datos_de_ows(bien[0]) if bien else ():
+                falta = os.path.relpath(x, os.path.dirname(bien[0])).replace(os.sep, "/")
+                if f"{sitio}/{falta}".lstrip("/") not in dentro:
+                    falla(donde, f"{nombre} usa {falta}, que no se descarga con él o está en otro sitio: usa descarga()")
     return n
 
 

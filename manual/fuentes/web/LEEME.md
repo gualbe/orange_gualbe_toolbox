@@ -33,7 +33,7 @@ La configuración está descrita en la propia clase. Después, en el orden del m
 | `caja(tono, rótulo, *párrafos)` | Recuadro: verde, rojo, azul, violeta, acento o gris |
 | `figura(ruta, pie, alt, ancho, borde, numerada)` | Se amplía al pulsarla. PNG → WebP; SVG, tal cual. Con una lista de `(ruta, ancho, alt)` como `ruta`, varias lado a lado con un solo pie y un solo número |
 | `codigo(texto)`, `iconos([(icono, nombre, texto)])` | |
-| `descarga(ruta, rótulo, con=[])` | Botón. Un `.ows` con datos de su carpeta sale en un zip con ellos, y se avisa de que hay que descomprimirlo. `con`: más ficheros para el zip |
+| `descarga(ruta, rótulo, con=[])` | Botón. Un `.ows` con datos de su carpeta sale en un zip con ellos, y se avisa de que hay que descomprimirlo. Si los datos son una subcarpeta (`{'ajuste': 'fotos'}` o `fotos/a.jpg`), va entera y en su sitio. `con`: más ficheros o carpetas para el zip |
 | `with bloque("lado"):` | Dos columnas: un `bloque("texto")` y una figura. `"dos"`: figuras en pareja, cada una con su pie |
 | `html(trozo)` | Lo que no cubra lo anterior |
 | `escribe()` | Lo escribe todo, con el índice del buscador |
@@ -56,7 +56,10 @@ puede ser también el título de una página, con `_` en lugar de espacios.
    ayuda son párrafos en negrita. Los `:ref:` se leen y se enlazan solos si el título es el mismo
    en la ayuda y en el manual (sin contar el número). Para los demás, `referencias={"etiqueta":
    "Título en el manual"}` o `{"etiqueta": ("Título en el manual", "texto")}`. Al terminar,
-   `escribe()` enumera los que se han quedado sin enlace.
+   `escribe()` enumera los que se han quedado sin enlace. Las citas de Sphinx (`[ABC]_` y
+   `.. [ABC] Pérez, A. (1965). …`, en la misma página) se leen «(Pérez, 1965)», y las referencias
+   salen como lista; si una no empieza por autores y año, se queda con su etiqueta. Una fórmula
+   sangrada sale como código. De un título de apartado «Inglés / Español», queda el español.
 5. Añade los workflows de ejemplo, con su captura y `descarga()`, que ya incluye sus datos.
 6. Pon la llamada al final de `generar.sh`, seguida de `comprobar.py`.
 
@@ -71,5 +74,5 @@ python3 manual/fuentes/web/comprobar.py [docs] [manual.docx]
 
 Compara el sitio con el Word, párrafo a párrafo y celda a celda. Para eso los títulos del Word
 deben llevar los estilos de título. También revisa enlaces, anclas, imágenes, textos
-alternativos, recursos externos, rutas personales y descargas, y prueba el buscador de verdad
-(solo en macOS).
+alternativos, recursos externos, rutas personales, marcas o citas sin convertir y descargas (los
+datos de cada workflow, en su sitio), y prueba el buscador de verdad (solo en macOS).
