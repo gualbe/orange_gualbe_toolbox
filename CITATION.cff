@@ -3,12 +3,13 @@ message: "Si usas este software, cítalo con los metadatos de este fichero."
 type: software
 title: "orange_gualbe_toolbox: utilidades visuales de ciencia de datos para Orange Data Mining"
 abstract: >-
-  Add-on de Orange Data Mining con utilidades visuales de ciencia de datos:
-  balanceo de clases con SMOTE, importación robusta de archivos y URL, y
-  evaluación y comparación estadística de modelos (Test & Score Pro), con
-  validación por ventana deslizante para series temporales, y visualización y
-  edición de varias tablas (Data Table Pro), y exploración y carga de los datasets del
-  repositorio gualbe/datasets de GitHub (Gualbe Datasets).
+  Add-on de Orange Data Mining con seis utilidades visuales de ciencia de datos:
+  balanceo de clases (SMOTE); importación robusta de archivos y URL (File Import
+  Pro); visualización y edición de varias tablas (Data Table Pro); exploración y
+  carga de los datasets del repositorio gualbe/datasets de GitHub (Gualbe
+  Datasets); nomogramas de modelos de clasificación y regresión (Nomogram Pro);
+  y evaluación y comparación estadística de modelos, con validación por ventana
+  deslizante para series temporales (Test & Score Pro).
 authors:
   - family-names: "Asencio Cortés"
     given-names: "Gualberto"

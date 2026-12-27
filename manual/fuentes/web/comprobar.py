@@ -419,7 +419,7 @@ def main():
     print(f"{len(paginas)} páginas, {sum(len(p.enlaces) for p in paginas.values())} enlaces, "
           f"{sum(len(p.imagenes) for p in paginas.values())} imágenes")
     if not docx:
-        print("AVISO: no hay ningún Word en manual/ con el que comparar el texto; lo hace manual/fuentes/generar.sh")
+        print("AVISO: no hay ningún Word en manual/ con el que comparar el texto; lo hace el guion de manual/fuentes/")
     for r in docx:
         c = compara(docs, r, paginas)
         print(f"{os.path.basename(r)}: " + ", ".join(f"{v} {k}" for k, v in c.items()))
