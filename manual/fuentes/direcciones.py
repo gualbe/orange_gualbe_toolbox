@@ -30,6 +30,8 @@ for ruta in lista.stdout.splitlines():
     local = ruta[len("docs/"):]
     if not local.endswith(".html") and not local.startswith("descargas/"):
         continue
+    if local.endswith(".docx"):     # el Word ya no se publica, a propósito (0.11.0)
+        continue
     n += 1
     if not os.path.isfile(os.path.join(WEB, local)):
         faltan.append(local)

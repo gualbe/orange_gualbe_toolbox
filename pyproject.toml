@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "orange_gualbe_toolbox"
-version = "0.10.1"
-description = "Utilidades visuales de ciencia de datos para Orange Data Mining."
+version = "0.11.0"
+description = "Visual data science tools for Orange Data Mining: data import and editing, SMOTE, rigorous model comparison and nomograms"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
@@ -13,11 +13,13 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [
     {name = "Gualberto Asencio Cortés", email = "gualbe@gmail.com"},
 ]
-keywords = ["orange3 add-on"]
+keywords = ["Orange Data Mining", "orange3 add-on", "SMOTE", "model evaluation", "time series", "nomogram"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Natural Language :: Spanish",
     "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Visualization",
 ]
 dependencies = [
@@ -33,6 +35,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/gualbe/orange_gualbe_toolbox"
+"User manual" = "https://gualbe.github.io/orange_gualbe_toolbox/"
+Changelog = "https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CHANGELOG.md"
 Repository = "https://github.com/gualbe/orange_gualbe_toolbox"
 Issues = "https://github.com/gualbe/orange_gualbe_toolbox/issues"
 

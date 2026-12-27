@@ -3,7 +3,7 @@
 # Part of orange_gualbe_toolbox. See the LICENSE and NOTICE files for details.
 """Versión web del manual: el mismo texto de capitulos.py, en HTML.
 
-Uso: manual_web.py [carpeta de la web [carpeta con el Word y el PDF]]
+Uso: manual_web.py [carpeta de la web [carpeta con el PDF]]
 Por defecto, docs/ y manual/ del repo. Lo llama montar.sh, después de imagenes.py ($TRABAJO/fig).
 Los textos salen de capitulos.py, de la ayuda (doc/widgets/*.rst) y de los workflows de
 ejemplo; aquí solo está lo propio de la web: la portada y los resúmenes de las tarjetas."""
@@ -43,8 +43,7 @@ CONFIG = dict(
                 "completar, comparar modelos y explicar el elegido"),
         datos=[f"Versión {VERSION}", "Diciembre de 2026", "Gualberto Asencio Cortés"],
         empezar="capítulo 1"),
-    descargas=[("Descargar PDF", os.path.join(MANUAL, "Manual_Toolbox_Gualbe.pdf")),
-               ("Descargar Word", os.path.join(MANUAL, "Manual_Toolbox_Gualbe.docx"))],
+    descargas=[("Descargar PDF", os.path.join(MANUAL, "Manual_Toolbox_Gualbe.pdf"))],
     enlaces=[("Código en GitHub", GITHUB), ("Paquete en PyPI", "https://pypi.org/project/orange-gualbe-toolbox/")],
     url_publica="https://gualbe.github.io/orange_gualbe_toolbox/")
 

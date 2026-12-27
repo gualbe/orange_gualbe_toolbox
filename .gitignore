@@ -9,5 +9,8 @@ dist/
 orangecontrib/orange_gualbe_toolbox/_help/
 .venv/
 
+# El manual en Word se queda en este equipo: se publican el PDF y la web
+*.docx
+
 # Ajustes locales de Claude Code
 .claude/settings.local.json

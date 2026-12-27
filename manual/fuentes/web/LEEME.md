@@ -13,7 +13,8 @@ igual** y no nombra ninguno. Lo propio de cada uno va en su adaptador,
 | `estatico/` | Estilos, scripts y fuentes tipográficas (OFL, con sus licencias) |
 
 Necesita Pillow y docutils, además de lo que ya use el manual. El resultado va a `docs/`, en la
-raíz del repo. `Sitio` solo sustituye una carpeta que haya escrito él, y si algo falla deja la
+raíz del repo. Se publican la web y el PDF. El Word se queda en el equipo donde se genera
+(`*.docx`, en `.gitignore`): no lo pongas en `descargas`. `Sitio` solo sustituye una carpeta que haya escrito él, y si algo falla deja la
 anterior entera.
 
 ## Lo que ofrece `Sitio(salida, config)`
@@ -73,6 +74,7 @@ python3 manual/fuentes/web/comprobar.py [docs] [manual.docx]
 ```
 
 Compara el sitio con el Word, párrafo a párrafo y celda a celda. Para eso los títulos del Word
-deben llevar los estilos de título. También revisa enlaces, anclas, imágenes, textos
+deben llevar los estilos de título. Si no hay Word, como en un clon nuevo, avisa y revisa lo
+demás. Falla si hay un Word en la web o un enlace a uno. También revisa enlaces, anclas, imágenes, textos
 alternativos, recursos externos, rutas personales, marcas o citas sin convertir y descargas (los
 datos de cada workflow, en su sitio), y prueba el buscador de verdad (solo en macOS).

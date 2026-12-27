@@ -97,6 +97,8 @@ máximo (del orden de 1e-15). Si la comprobación falla, pasa al modo aproximado
   0,25); si no, el pie muestra la puntuación y la probabilidad real se da debajo.
 - Si el modelo no da probabilidades (SGD con pérdida *hinge*, SVM lineal), el pie muestra su
   **puntuación de decisión** y la frontera en la que cambia la clase.
+- Las escalas son las de los **atributos originales**, aunque el modelo los transforme antes de
+  aprender (indicadores de las categorías, normalización, imputación o discretización).
 - Los atributos que el modelo **discretiza** (Naive Bayes, o un *Discretize* en su preprocesado)
   se dibujan por **tramos**, como categóricos.
 

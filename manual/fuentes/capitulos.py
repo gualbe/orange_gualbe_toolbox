@@ -24,7 +24,8 @@ H("Lo imprescindible de Orange", 2)
 B("**Añadir un widget**: haz clic en él en el panel izquierdo, o haz clic derecho en el lienzo y escribe su nombre.",
   "**Conectar**: arrastra desde el borde derecho de un widget hasta el borde izquierdo de otro.",
   "**Abrir**: doble clic sobre el widget. **Renombrar**: selecciónalo y pulsa **F2**.",
-  "**Ayuda**: con el widget abierto, pulsa **F1** o el icono **?** de su barra inferior. Los seis tienen su ayuda en español.")
+  "**Ayuda**: con el widget abierto, pulsa **F1** o el icono **?** de su barra inferior. Los seis tienen su ayuda en español.",
+  "**Este manual**: se abre desde el menú **Help → Add-on User Manuals → Toolbox Gualbe**. Es la versión web, así que hace falta conexión.")
 H("Elegir qué viaja por una conexión", 3)
 P("Muchos widgets tienen varias salidas o entradas, y Orange elige una pareja por su cuenta. Cuando no sea la que quieres, haz **doble clic sobre la línea** y arrastra de la casilla de salida a la de entrada correctas. Si la entrada admite un solo enlace, el anterior se quita solo.", sig=True)
 FIG("dialogo", "La ventana **Edit Links**: aquí la salida __Data__ de Data Table Pro va a la entrada __Data__ de Impute.", 9)
@@ -369,5 +370,5 @@ T(["Ejercicio", "Solución"], [
   ["12", "Aparece `sign`, el nombre de la señal en inglés, como meta. Las categorías siguen siendo la clase."],
   ["Caso final", "No hay una única respuesta. Si llamar es barato y perder un cliente es caro, compensa la versión **con SMOTE**: en el ejercicio 6 detecta más del doble de abandonos, a cambio de más llamadas innecesarias."]], [2.6, 14.4])
 H("Para saber más", 2)
-B("Ayuda completa de cada widget: **F1** o el icono **?** de su ventana.", "Código, novedades y avisos de errores: https://github.com/gualbe/orange_gualbe_toolbox", "Página del paquete: https://pypi.org/project/orange-gualbe-toolbox/", "Para citar el add-on: https://doi.org/10.5281/zenodo.24144757")
+B("Ayuda completa de cada widget: **F1** o el icono **?** de su ventana.", "Este manual, desde Orange: **Help → Add-on User Manuals → Toolbox Gualbe**.", "Código, novedades y avisos de errores: https://github.com/gualbe/orange_gualbe_toolbox", "Página del paquete: https://pypi.org/project/orange-gualbe-toolbox/", "Para citar el add-on: https://doi.org/10.5281/zenodo.24144757")
 P("Toolbox Gualbe es software libre, con licencia GPL 3.0 o posterior.")

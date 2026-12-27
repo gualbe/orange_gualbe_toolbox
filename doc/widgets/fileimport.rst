@@ -133,7 +133,8 @@ La vista previa lee solo el principio del archivo y muestra las primeras 100 fil
 tal como quedarán. Con **Apply Automatically** activo, la carga completa empieza
 sola después. Si lo desactivas, ajusta todo con calma y pulsa **Apply**.
 
-La lectura va en segundo plano con barra de progreso, y **Cancelar** la detiene.
+La lectura va en segundo plano con barra de progreso, y **Cancelar** la detiene. Los
+archivos de texto se leen con el motor C de pandas, el más rápido.
 
 Lo que ocurre cuando hay problemas
 ----------------------------------

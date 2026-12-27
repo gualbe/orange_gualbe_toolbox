@@ -1,7 +1,7 @@
 # Fuentes del manual
 
-Programas y capturas con los que se hacen `../Manual_Toolbox_Gualbe.docx` y `.pdf`, y la versión web,
-`docs/` en la raíz del repositorio (no es `doc/`, la ayuda de Orange). Hacen falta un Mac con
+Programas y capturas con los que se hacen `../Manual_Toolbox_Gualbe.pdf` y la versión web, `docs/` en la
+raíz del repositorio (no es `doc/`, la ayuda de Orange). Hacen falta un Mac con
 LibreOffice y un Python con los paquetes de `requisitos.txt` (python-docx, Pillow, PyMuPDF y docutils).
 Para repetir capturas, además, Orange.app. Desde esta carpeta, la primera vez:
 
@@ -16,7 +16,8 @@ export MANUAL_PYTHON=~/venv-manual/bin/python
    en `manual.py`, y lo que solo tiene la web (portada y tarjetas), en `manual_web.py`.
 2. Ejecute `./montar.sh` y revise, en la carpeta temporal que indica al terminar, `manual/`, las
    miniaturas `pag/hoja*.png` y la web, `docs/index.html`.
-3. Si está bien, `./montar.sh --guardar` sustituye el Word, el PDF y `docs/`.
+3. Si está bien, `./montar.sh --guardar` sustituye el PDF, `docs/` y el Word. El Word
+   se queda en este equipo: git no lo sube y la web no lo ofrece. Después, `git add -A docs`.
 
 Si solo cambia la ayuda (`doc/widgets/*.rst`) o un workflow de ejemplo, que la web también incluye,
 basta con `./montar.sh --web --guardar`: el Word y el PDF no se tocan.

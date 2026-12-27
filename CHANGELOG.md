@@ -3,6 +3,18 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-toolbox/).
 
+## 0.11.0 (2026-12-27)
+
+- Nuevo: el manual de usuario se abre desde Orange, en **Help → Add-on User Manuals → Toolbox Gualbe**.
+  En ese submenú aparecen los manuales de todos los add-ons `orange_gualbe` instalados que ya incluyan
+  esta novedad.
+- La página del add-on en GitHub y en PyPI está ahora en inglés y en español. El detalle de cada widget
+  está en su ayuda (F1) y en el manual.
+- Ayuda de **Nomogram Pro**: explica que las escalas son las de los atributos originales, aunque el
+  modelo los transforme. La de **SMOTE** y la de **Test & Score Pro** dicen que calculan en segundo plano.
+- El manual se publica en PDF y en la web; ya no en Word.
+- Los seis widgets no cambian: no hay que repetir nada.
+
 ## 0.10.1 (2026-12-26)
 
 - Los widgets no cambian. El paquete de código fuente que se publica en PyPI (sdist) lleva ahora los

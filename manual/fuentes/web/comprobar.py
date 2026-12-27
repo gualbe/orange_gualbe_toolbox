@@ -11,7 +11,9 @@ Solo necesita la biblioteca estándar. Sale con 1 si encuentra algún problema.
 - Imágenes: existen, llevan texto alternativo y dimensiones, y no sobra ninguna.
 - Ningún recurso externo cargado, ninguna conexión desde los scripts, ninguna ruta personal.
 - Cada página: idioma, título, descripción, un solo h1, títulos en orden, ids sin repetir.
-- Todo el texto del Word está en la web: títulos, párrafos, celdas y pies de figura.
+- Todo el texto del Word está en la web: títulos, párrafos, celdas y pies de figura. El Word se
+  queda en el equipo donde se genera: sin él (un clon nuevo), avisa y revisa lo demás.
+- No hay ningún Word en la web, ni un enlace a uno.
 - El buscador (el de verdad, con JavaScriptCore en macOS) encuentra cada título y una
   palabra propia de cada página.
 - No quedan marcas sin convertir: negritas, citas «[ABC]_», enlaces.
@@ -42,6 +44,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 VACIAS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 BLOQUES = {"p", "li", "td", "th", "div", "h1", "h2", "h3", "h4", "dt", "dd", "figcaption", "pre", "ul", "ol", "br", "tr"}
 PERSONAL = re.compile(r"/Users/|/home/\w|[A-Z]:\\+Users|file://|/private/|/var/folders", re.I)
+WORD = (".docx", ".doc")
 problemas = []
 
 
@@ -202,6 +205,8 @@ def revisa_paginas(docs):
                 falla(n, "enlace sin destino")
                 continue
             u = urlsplit(href)
+            if unquote(u.path).lower().endswith(WORD):
+                falla(n, f"enlaza un Word, que no se publica: {href}")
             if u.scheme in ("http", "https"):
                 continue
             if u.scheme or u.netloc or u.path.startswith("/"):
@@ -259,6 +264,8 @@ def revisa_ficheros(docs):
     yo = os.path.basename(os.path.expanduser("~"))
     personal = re.compile(PERSONAL.pattern + (rf"|\b{re.escape(yo)}/" if len(yo) > 3 else ""), re.I)
     for r in ficheros(docs):
+        if r.lower().endswith(WORD):
+            falla(r, "es un Word, que no se publica: quítalo de las descargas")
         with open(os.path.join(docs, r), "rb") as f:
             texto = texto_de(r, f.read())
         ext = r.rsplit(".", 1)[-1].lower()
@@ -372,9 +379,9 @@ def revisa_descargas(docs, docx):
         ds[:] = [x for x in ds if x not in (".git", "build", "dist", ".venv", "docs")]
         for f in fs:
             repo.setdefault(f, []).append(os.path.join(d, f))
-    # el Word y el PDF se comparan con los de la carpeta del Word indicado
+    # el PDF se compara con el de la carpeta del Word indicado
     for d in {os.path.dirname(os.path.abspath(r)) for r in docx}:
-        repo.update({f: [os.path.join(d, f)] for f in os.listdir(d) if f.endswith((".docx", ".pdf"))})
+        repo.update({f: [os.path.join(d, f)] for f in os.listdir(d) if f.endswith(".pdf")})
 
     def igual(donde, nombre, datos):
         """Los originales iguales a este fichero."""
@@ -412,7 +419,7 @@ def main():
     print(f"{len(paginas)} páginas, {sum(len(p.enlaces) for p in paginas.values())} enlaces, "
           f"{sum(len(p.imagenes) for p in paginas.values())} imágenes")
     if not docx:
-        falla("manual/", "no hay ningún .docx con el que comparar")
+        print("AVISO: no hay ningún Word en manual/ con el que comparar el texto; lo hace manual/fuentes/generar.sh")
     for r in docx:
         c = compara(docs, r, paginas)
         print(f"{os.path.basename(r)}: " + ", ".join(f"{v} {k}" for k, v in c.items()))

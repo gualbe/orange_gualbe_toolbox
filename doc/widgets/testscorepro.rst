@@ -174,6 +174,8 @@ Cada gráfico se guarda con **Guardar imagen…** en PNG, SVG o PDF. Cambiar la 
 o el ROPE recalcula los tests y los gráficos **sin volver a entrenar**. Tampoco se
 reentrenan los modelos que no hayan cambiado.
 
+La evaluación va en segundo plano y se puede cancelar.
+
 Cómo elegir e interpretar los tests
 -----------------------------------
 

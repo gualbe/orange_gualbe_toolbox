@@ -100,6 +100,8 @@ Parámetros
   gráfico muestra una vista previa y la salida no cambia hasta que pulses
   **Apply**.
 
+El cálculo va en segundo plano: puedes seguir trabajando en Orange mientras tanto.
+
 Gráfico
 -------
 

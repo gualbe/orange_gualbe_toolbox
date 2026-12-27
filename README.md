@@ -1,252 +1,197 @@
 # orange_gualbe_toolbox
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/banner.svg" alt="orange_gualbe_toolbox" width="860">
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/orange-gualbe-toolbox/"><img src="https://img.shields.io/pypi/v/orange-gualbe-toolbox?label=PyPI&color=blue" alt="PyPI"></a>
+  <a href="https://github.com/gualbe/orange_gualbe_toolbox/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a>
+  <a href="https://orangedatamining.com/"><img src="https://img.shields.io/badge/Orange3-add--on-F7941D" alt="Orange3 add-on"></a>
   <a href="https://doi.org/10.5281/zenodo.24144757"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24144757.svg" alt="DOI"></a>
 </p>
 
-Utilidades visuales de ciencia de datos para Orange Data Mining.
+**[English](#english)** · **[Español](#español)**
 
-Add-on para [Orange Data Mining](https://orangedatamining.com/) con la categoría
-de widgets **Toolbox Gualbe**.
+## English
 
-## Instalación
+Add-on for [Orange Data Mining](https://orangedatamining.com/) that covers the whole path of an analysis: finding and
+importing data, cleaning them, balancing the classes, comparing models rigorously and explaining the chosen one. It adds
+the **Toolbox Gualbe** category, with six visual widgets that work with their default settings.
 
-Desde Orange: menú **Options → Add-ons…**, botón **Add more…**, escribe
-`orange_gualbe_toolbox` y reinicia Orange.
+The interface and the help of the widgets are in Spanish only. The widget names below are the ones you will see in
+Orange.
 
-O con `pip`, en el mismo entorno de Python que Orange:
+### Widgets
+
+| Widget | What it does |
+|---|---|
+| **Gualbe Datasets** | Browses almost a thousand datasets of the [gualbe/datasets](https://github.com/gualbe/datasets) repository on GitHub, by folder or category, and loads them: tables, image sets and ZIP files, with a preview. Almost 200 have a tutorial, shown beside them. |
+| **File Import Pro** | Imports data from a file or a URL (CSV, TSV, TAB, XLS/XLSX and ARFF), with a preview and editable names, types and roles. |
+| **Data Table Pro** | Shows several tables in tabs and edits them like a spreadsheet: sort, reorder columns, edit cells, find and replace, change types and roles. It outputs the table of the active tab. |
+| **SMOTE** | Balances the classes by generating synthetic instances of the smaller ones, and shows the distribution before and after. It chooses the algorithm that suits the attributes: SMOTE, SMOTENC or SMOTEN. |
+| **Test & Score Pro** | Evaluates models like Test & Score, also with a sliding window for time series, and compares them with rigorous statistical tests, charts and a report in HTML or PDF. |
+| **Nomogram Pro** | Nomogram of any classification or regression model: exact for additive models and approximate, with its fidelity, for the rest. Drag the values to see how the prediction changes. |
+
+### Installation
+
+In Orange: **Options → Add-ons… → Add more…**, type `orange_gualbe_toolbox`, and restart Orange. Or with `pip`, in the
+same Python environment as Orange:
 
 ```bash
 pip install orange_gualbe_toolbox
 ```
 
-## Manual de usuario
+It needs Orange 3.32 or later. The other packages it uses, such as imbalanced-learn and baycomp, are installed with it.
+Tested on macOS with Orange 3.40 and 3.41; not yet on Windows or Linux.
 
-Manual práctico y visual en español, con doce ejercicios paso a paso y un caso completo:
+### Example workflows
 
-- [Manual en la web](https://gualbe.github.io/orange_gualbe_toolbox/), con buscador, la ayuda
-  completa de cada widget y los ejemplos para descargar
-- [PDF](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.pdf) · [Word](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/Manual_Toolbox_Gualbe.docx)
+In Orange, **Help → Example Workflows**: five workflows ready to open, with their data, whose titles start with “Toolbox
+Gualbe”. Their notes are in Spanish:
 
-Archivos de los ejercicios:
-[clientes_telecom.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/clientes_telecom.csv),
-[ventas.xlsx](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/ventas.xlsx) y
-[pasajeros_aereos.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/pasajeros_aereos.csv). Los clientes y las ventas son
-ficticios; los pasajeros son la serie clásica de Box y Jenkins (1949-1960).
+1. Import a difficult CSV and clean it.
+2. Why this customer would leave: explaining a model.
+3. SMOTE only in the training data.
+4. Forecasting a time series without cheating.
+5. Starting with a dataset from GitHub. It is the only one that needs an Internet connection.
 
-## Workflows de ejemplo
+### User manual
 
-En Orange, menú **Help → Example Workflows**: cinco flujos listos para abrir, con sus datos,
-cuyo título empieza por «Toolbox Gualbe»: importar y limpiar, explicar un modelo, usar SMOTE sin
-trampas, predecir una serie temporal y empezar con un dataset de GitHub (el único que necesita
-conexión a Internet).
+In Orange, **Help → Add-on User Manuals → Toolbox Gualbe**. It is a practical, visual guide in Spanish, with twelve
+step-by-step exercises and a complete case. The help of each widget (F1) is also in Spanish.
 
-## Widgets
+- [Manual on the web (Spanish)](https://gualbe.github.io/orange_gualbe_toolbox/), with a search box, the complete help of each widget and the examples to download
+- [Manual in PDF (Spanish)](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/manual/Manual_Toolbox_Gualbe.pdf)
 
-Todos los widgets son visuales, con valores por defecto sensatos y su ayuda en
-español (F1 o icono **?**).
+Files for the exercises: [clientes_telecom.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/clientes_telecom.csv),
+[ventas.xlsx](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/ventas.xlsx) and
+[pasajeros_aereos.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/pasajeros_aereos.csv).
+The customers and the sales are fictitious; the passengers are the classic series by Box and Jenkins (1949–1960).
+
+### Typical workflow
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/manual/fuentes/cap/e11_flujo.png" alt="Workflow on the Orange canvas: File Import Pro, Data Table Pro and Impute; from there, the data go to Logistic Regression, to Nomogram Pro and to Test &amp; Score Pro, which also receives Random Forest and Naive Bayes" width="760">
+</p>
+
+1. **File Import Pro** or **Gualbe Datasets** brings the data.
+2. **Data Table Pro** corrects values, names, types and roles. Connect its *Data* output: Orange picks *Selected Data*,
+   which carries only the selected rows.
+3. **Impute** fills in the missing values.
+4. **Test & Score Pro** says which model is better, and whether the difference is real or may be due to chance.
+5. **Nomogram Pro** explains the chosen model and answers “what if…?” questions.
+
+If the classes are very uneven, add **SMOTE**, but only to the training data: with synthetic rows in the test data, the
+evaluation would be too optimistic.
+
+### Development
+
+How to build, test and publish it: [`DESARROLLO.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/DESARROLLO.md) (in
+Spanish). What changed in each version:
+[`CHANGELOG.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CHANGELOG.md) (in Spanish).
+
+### License and authorship
+
+**Author:** Gualberto Asencio Cortés · Copyright © 2026.
+
+Free software under the [GPL-3.0-or-later](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/LICENSE), with the
+additional terms in [`NOTICE`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/NOTICE): keep the attribution to the
+author, mark modified versions as such, and publish them under another name.
+
+**Third-party components.** It depends on Orange Data Mining (GPL-3.0 or later, Bioinformatics Laboratory, University of
+Ljubljana), imbalanced-learn (MIT), scikit-learn, pandas, NumPy and SciPy (BSD-3-Clause), openpyxl (MIT), xlrd (BSD),
+baycomp (MIT) and Matplotlib (Matplotlib license), which are installed separately. Some parts are adapted from the Orange
+code: they keep its copyright and license, and the additional terms do not apply to them.
+[`NOTICE`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/NOTICE) lists them. The widget icons are original.
+
+### Citing
+
+With its general Zenodo DOI, which always leads to the latest version:
+
+> Asencio Cortés, G. (2026). *orange_gualbe_toolbox: utilidades visuales de ciencia de datos para Orange Data Mining*
+> [Software]. Zenodo. https://doi.org/10.5281/zenodo.24144757
+
+The metadata are in [`CITATION.cff`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CITATION.cff); GitHub gives them
+in APA or BibTeX format with “Cite this repository”. Each release also has its own DOI on Zenodo.
+
+## Español
+
+Add-on para [Orange Data Mining](https://orangedatamining.com/) que cubre el camino completo de un análisis: encontrar e
+importar los datos, limpiarlos, balancear las clases, comparar modelos con rigor y explicar el elegido. Añade la
+categoría **Toolbox Gualbe**, con seis widgets visuales que funcionan con sus valores por defecto.
+
+La interfaz y la ayuda de los widgets están en español.
+
+### Widgets
 
 | Widget | Qué hace |
 |---|---|
-| **SMOTE** | Balancea las clases generando instancias sintéticas de las minoritarias. Muestra la distribución antes y después. |
-| **File Import Pro** | Importa datos desde un archivo o una URL (CSV, TSV, TAB, XLS/XLSX y ARFF) con vista previa y edición de columnas. |
-| **Gualbe Datasets** | Explora por carpetas o categorías los datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub y los carga: tablas, conjuntos de imágenes y ZIP, con vista previa y con el tutorial de cada dataset al lado. |
-| **Test & Score Pro** | Evalúa modelos como Test & Score y los compara con tests estadísticos rigurosos, gráficos e informe exportable. |
-| **Data Table Pro** | Muestra varias tablas en pestañas y las edita como una hoja de cálculo: ordenar, reordenar columnas, editar, buscar y reemplazar, tipos y roles; salen las tablas de la pestaña activa. |
-| **Nomogram Pro** | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos y aproximado, con su fidelidad, para el resto; los valores se cambian arrastrando y la predicción es la del modelo real. |
+| **Gualbe Datasets** | Explora por carpetas o categorías casi mil datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets) de GitHub y los carga: tablas, conjuntos de imágenes y ZIP, con vista previa. Casi 200 tienen un tutorial, que se abre al lado. |
+| **File Import Pro** | Importa datos desde un archivo o una URL (CSV, TSV, TAB, XLS/XLSX y ARFF), con vista previa y nombres, tipos y roles editables. |
+| **Data Table Pro** | Muestra varias tablas en pestañas y las edita como una hoja de cálculo: ordenar, reordenar columnas, editar celdas, buscar y reemplazar, tipos y roles. Sale la tabla de la pestaña activa. |
+| **SMOTE** | Balancea las clases generando instancias sintéticas de las minoritarias y muestra la distribución antes y después. Elige solo el algoritmo que corresponde a los atributos: SMOTE, SMOTENC o SMOTEN. |
+| **Test & Score Pro** | Evalúa modelos como Test & Score, también con ventana deslizante para series temporales, y los compara con tests estadísticos rigurosos, gráficos e informe en HTML o PDF. |
+| **Nomogram Pro** | Nomograma de cualquier modelo de clasificación o regresión: exacto para los aditivos y aproximado, con su fidelidad, para el resto. Arrastra los valores para ver cómo cambia la predicción. |
 
-### SMOTE
+### Instalación
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_smote.png" alt="Widget SMOTE: barras por clase antes y después del balanceo" width="760">
-</p>
-
-Recibe una tabla con variable objetivo categórica y devuelve la misma tabla, con
-sus filas originales intactas, más las instancias sintéticas al final.
-
-- **Elige el algoritmo solo**: `SMOTE` con atributos numéricos, `SMOTENC` con
-  atributos mixtos y `SMOTEN` si todos son categóricos.
-- **Estrategias**: igualar todas las clases a la mayoritaria, solo la minoritaria,
-  todas menos la minoritaria o llegar a un porcentaje de la mayoritaria.
-- **Reproducible**: número de vecinos *k* y semilla aleatoria configurables.
-- En las filas sintéticas las metas quedan desconocidas y, si la tabla tiene
-  pesos, el peso es 1.
-- Trabaja en segundo plano y explica en el propio widget qué hacer si faltan
-  valores, si una clase tiene pocas instancias o si no hay nada que balancear.
-
-Balancea solo los datos de entrenamiento: las filas sintéticas en el conjunto de
-prueba darían una evaluación demasiado optimista.
-
-### File Import Pro
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_fileimport.png" alt="Widget File Import Pro: resumen de lo cargado, tabla de columnas y vista previa de filas" width="760">
-</p>
-
-Reúne en un solo widget lo mejor de **File** y **CSV File Import** de Orange.
-
-- **Origen**: archivo local (con recientes y arrastrar y soltar) o URL http/https.
-- **Formatos**: CSV, TSV, TAB de Orange, XLS, XLSX y ARFF, también comprimidos. El
-  formato, la codificación, el separador y la cabecera se detectan solos.
-- **Vista previa** al instante, leyendo solo el principio del archivo.
-- **Columnas**: nombre, tipo y rol editables, también varias a la vez, sin volver a
-  leer el archivo.
-- **Importación avanzada** plegada: codificación, separador, comillas, decimales,
-  miles, filas a saltar, cabecera, valores perdidos, comentarios y máximo de filas.
-- **Rápido y robusto**: carga en segundo plano y cancelable con el motor C de
-  pandas, y mensajes claros ante archivos vacíos o dañados, filas irregulares, Excel
-  con contraseña, URL con errores o que devuelven una página web, etc.
-
-Las opciones y las ediciones se guardan con el workflow.
-
-### Gualbe Datasets
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_gualbedatasets.png" alt="Widget Gualbe Datasets: carpetas del repositorio, tarjetas de los datasets, galería de un conjunto de imágenes y su tutorial" width="760">
-</p>
-
-Casi mil datasets del repositorio [gualbe/datasets](https://github.com/gualbe/datasets), sin salir
-de Orange.
-
-- **Explorar** por carpetas o por categorías (contenido, tarea, características, formato y tamaño),
-  con buscador.
-- **Mirar sin cargar**: un clic enseña las primeras filas, las columnas con su significado, la
-  descripción y una galería de imágenes. Baja solo lo necesario y no cambia la salida.
-- **Tutorial al lado**: casi 200 datasets tienen su página en el
-  [libro de datasets](https://gualbe.github.io/libro-datasets-orange/), que se abre junto a la vista
-  previa. Desde ella se cargan los archivos, se cambian los roles, se añaden widgets y se **monta en el
-  lienzo el flujo recomendado**. Un filtro deja solo los que tienen tutorial.
-- **Formatos**: CSV, TSV, TAB, ARFF, Excel y JSON, también comprimidos; ZIP con varias tablas, y
-  conjuntos de imágenes, listos para los widgets de *Image Analytics*.
-- **Tipos y roles** tomados de la documentación de cada dataset, si la tiene, y editables.
-- **Lo descargado se guarda**: volver a cargarlo es inmediato y no necesita conexión.
-
-### Test & Score Pro
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_testscorepro.png" alt="Widget Test &amp; Score Pro: recomendación del mejor modelo y tabla de puntuaciones" width="760">
-</p>
-
-Parte de **Test & Score** de Orange, con sus mismas entradas, muestreos y salidas (y uno más, la
-ventana deslizante), y responde
-a la pregunta clave: ¿la diferencia entre modelos es real o se debe al azar?
-
-- **Tests rigurosos**: t corregido de Nadeau-Bengio y t bayesiano correlacionado (las particiones
-  de una validación cruzada no son independientes), Wilcoxon, Friedman con Nemenyi y Holm, McNemar,
-  corrección por comparaciones múltiples, tamaños de efecto e intervalos de confianza.
-- **Cada test dice en qué se apoya** y avisa si no se cumple.
-- **Gráficos**: distribución por particiones, diferencias críticas, matriz de comparaciones y
-  probabilidades bayesianas, exportables como imagen.
-- **Recomendación** del mejor modelo, justificada, en lenguaje llano.
-- **Salidas adicionales**: puntuaciones por modelo, por partición y por horizonte, comparaciones,
-  rangos y mejor modelo.
-- **Ventana deslizante para series temporales**: entrena con el pasado y evalúa con el bloque
-  siguiente, con entrenamiento creciente o de tamaño fijo, test, hueco y paso en filas o en tiempo,
-  inicio y fin por fecha y vista previa de las ventanas. Con varias variables objetivo compara los
-  modelos en cada **horizonte**, y los compara con el test de **Diebold-Mariano**.
-- **Informe** autocontenido en HTML o PDF, reproducible.
-- En segundo plano y cancelable. Cambiar la métrica o los tests no vuelve a entrenar.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_ventana.png" alt="Test &amp; Score Pro con ventana deslizante: opciones de la ventana y vista previa de las iteraciones" width="760">
-</p>
-
-### Data Table Pro
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_datatablepro.png" alt="Data Table Pro con tres tablas en pestañas, celdas editadas, barras y coincidencias resaltadas" width="760">
-</p>
-
-Parte del **Data Table** de Orange y lo convierte en un editor de tablas:
-
-- **Varias tablas**, cada una en su pestaña. Dos salidas, **Data** (tabla completa con los
-  cambios) y **Selected Data** (filas seleccionadas), que son siempre las de la pestaña activa;
-  cada salida se llama como el nodo de origen.
-- **Ordenar** pulsando una columna (ascendente, descendente y vuelta al orden original) y
-  **reordenar columnas** arrastrando la cabecera: las salidas respetan los dos órdenes.
-- **Editar celdas** con validación por tipo, y **deshacer y rehacer** (Ctrl+Z, Ctrl+Y).
-- **Buscar y reemplazar**, también con expresiones regulares y grupos, distinguiendo o no
-  mayúsculas, en toda la tabla, en las columnas o en las filas seleccionadas, con las
-  coincidencias resaltadas.
-- **Prefijo y sufijo** en columnas de texto y categóricas.
-- **Renombrar columnas** y cambiar su **tipo** (categórica, numérica, fecha y hora, texto) y su
-  **rol** (atributo, objetivo, meta), con varios objetivos; las conversiones fallidas se cuentan.
-- **Vista**: filtro rápido de filas, barras en las numéricas, colores de las categóricas, celdas
-  editadas resaltadas, colores propios de fondo y de texto, estadísticas de cada columna en su
-  cabecera y copiar al portapapeles.
-- Los cambios se **guardan con el workflow** y se repiten mientras la entrada no cambie.
-- Pensado para tablas grandes: con 300.000 filas, abrir, ordenar, convertir o reemplazar en una
-  columna tardan menos de un segundo, y buscar en toda la tabla, unos 2 segundos la primera vez.
-- Solo reenvía las salidas que cambian, para no recalcular lo que cuelga del nodo.
-
-### Nomogram Pro
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_nomogrampro.png" alt="Nomogram Pro con una regresión logística: escalas de puntos por atributo, contribuciones de la instancia y probabilidad al pie" width="760">
-</p>
-
-Parte del **Nomogram** de Orange, que solo admite regresión logística y Naive Bayes, y lo amplía:
-
-- **Clasificación y regresión**, con **todos los modelos del panel Model**.
-- **Modo exacto** para los modelos aditivos (regresión logística, Naive Bayes, regresión lineal,
-  Ridge, Lasso, Elastic Net, SGD, SVM lineal y PLS): la suma de puntos reproduce el modelo, y el
-  widget lo comprueba numéricamente. Los coeficientes se llevan a los atributos originales aunque
-  el modelo los preprocese (indicadores, normalización, imputación, discretización).
-- **Modo aproximado** para el resto (árboles, bosques, boosting con xgboost y catboost, kNN, SVM
-  con núcleo, redes neuronales, reglas, *stacking*…): dependencia parcial o ajuste aditivo directo,
-  el más fiel, con su **fidelidad** (R², error medio y acuerdo en la clase, medidos en filas
-  apartadas) siempre a la vista.
-- La predicción mostrada es **siempre la del modelo real**, y el widget avisa si la suma de
-  puntos se aleja de ella. Banda de **incertidumbre**: dispersión entre los árboles de un bosque o
-  error típico en regresión.
-- **Interactivo**: arrastra los valores o escríbelos; contribuciones de la instancia frente a la
-  media, distribución de los datos bajo cada escala, colores por signo, curvas para los efectos
-  que suben y bajan, orden por rango, importancia o contribución, y los N más importantes con el
-  resto sumado aparte.
-- Entradas **Data** (referencia) e **Instance** (valores iniciales); salidas **Features**,
-  **Instance** y **Contributions** (puntos que suman el total del widget y contribuciones que,
-  con la base, dan la predicción). Cálculo en segundo plano, con muestra acotada: un *Random
-  Forest* de 100 árboles tarda menos de medio segundo con 20 atributos y unos 3 con 300; el
-  resultado no depende del orden de las filas ni del ordenador.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/assets/captura_nomogrampro_regresion.png" alt="Nomogram Pro con un Random Forest de regresión: aproximación con su fidelidad y banda de dispersión de los árboles" width="760">
-</p>
-
-## Ayuda de los widgets
-
-La ayuda (F1 / icono "?") se genera con Sphinx dentro del propio paquete y debe
-reconstruirse antes de empaquetar:
+En Orange: **Options → Add-ons… → Add more…**, escribe `orange_gualbe_toolbox` y reinicia Orange. O con `pip`, en el
+mismo entorno de Python que Orange:
 
 ```bash
-pip install sphinx
-python -m sphinx -b html doc orangecontrib/orange_gualbe_toolbox/_help/html
+pip install orange_gualbe_toolbox
 ```
 
-## Mantenimiento y publicación en PyPI
+Necesita Orange 3.32 o posterior. Los demás paquetes que usa, como imbalanced-learn y baycomp, se instalan con él.
+Probado en macOS con Orange 3.40 y 3.41; en Windows y Linux, todavía no.
 
-Este repositorio es la **fuente de verdad** del add-on. La publicación en
-[PyPI](https://pypi.org/project/orange-gualbe-toolbox/) es automática mediante
-[Trusted Publishing](https://docs.pypi.org/trusted-publishers/): al publicar una
-release `vX.Y.Z` en GitHub, el workflow `.github/workflows/publish.yml` genera la
-ayuda, construye el paquete, lo sube a PyPI y adjunta los ficheros a la release.
-El workflow rechaza la publicación si la etiqueta no coincide con la versión de
-`pyproject.toml`.
+### Workflows de ejemplo
 
-Los workflows de ejemplo se describen en `assets/generar_ejemplos.py`, que los monta con los
-widgets reales y los guarda en `orangecontrib/orange_gualbe_toolbox/tutorials/`. Con el Python de
-Orange.app:
+En Orange, **Help → Example Workflows**: cinco flujos listos para abrir, con sus datos, cuyo título empieza por «Toolbox
+Gualbe»:
 
-```bash
-python assets/generar_ejemplos.py
-```
+1. Importar un CSV difícil y limpiarlo.
+2. Por qué se marcharía este cliente: explicar un modelo.
+3. SMOTE solo en el entrenamiento.
+4. Predecir una serie temporal sin hacer trampas.
+5. Empezar con un dataset de GitHub. Es el único que necesita conexión a Internet.
 
-El manual (`manual/`, Word y PDF) y su versión web (`docs/`, que publica GitHub Pages) salen del
-mismo texto con `manual/fuentes/montar.sh`; lo explica
-[`manual/fuentes/LEEME.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/manual/fuentes/LEEME.md).
-No confundas `docs/` con `doc/`, la ayuda de los widgets.
+### Manual de usuario
 
-## Licencia y autoría
+En Orange, **Help → Add-on User Manuals → Toolbox Gualbe**. Es una guía práctica y visual, con doce ejercicios paso a
+paso y un caso completo. La ayuda de cada widget se abre con F1.
+
+- [Manual en la web](https://gualbe.github.io/orange_gualbe_toolbox/), con buscador, la ayuda completa de cada widget y los ejemplos para descargar
+- [Manual en PDF](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/manual/Manual_Toolbox_Gualbe.pdf)
+
+Archivos de los ejercicios: [clientes_telecom.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/clientes_telecom.csv),
+[ventas.xlsx](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/ventas.xlsx) y
+[pasajeros_aereos.csv](https://github.com/gualbe/orange_gualbe_toolbox/raw/main/manual/datos/pasajeros_aereos.csv).
+Los clientes y las ventas son ficticios; los pasajeros son la serie clásica de Box y Jenkins (1949-1960).
+
+### Flujo de trabajo típico
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_toolbox/main/manual/fuentes/cap/e11_flujo.png" alt="Flujo en el lienzo de Orange: File Import Pro, Data Table Pro e Impute; desde ahí, los datos van a Logistic Regression, a Nomogram Pro y a Test &amp; Score Pro, que recibe también Random Forest y Naive Bayes" width="760">
+</p>
+
+1. **File Import Pro** o **Gualbe Datasets** trae los datos.
+2. **Data Table Pro** corrige valores, nombres, tipos y roles. Conecta su salida *Data*: Orange elige *Selected Data*,
+   que solo lleva las filas seleccionadas.
+3. **Impute** rellena los valores que faltan.
+4. **Test & Score Pro** dice qué modelo es mejor y si la diferencia es real o puede deberse al azar.
+5. **Nomogram Pro** explica el modelo elegido y responde a preguntas del tipo «¿y si…?».
+
+Si las clases son muy desiguales, añade **SMOTE**, pero solo a los datos de entrenamiento: con filas sintéticas en los
+de prueba, la evaluación sería demasiado optimista.
+
+### Desarrollo
+
+Cómo se construye, se prueba y se publica: [`DESARROLLO.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/DESARROLLO.md).
+Qué cambió en cada versión: [`CHANGELOG.md`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CHANGELOG.md).
+
+### Licencia y autoría
 
 **Autor:** Gualberto Asencio Cortés · Copyright © 2026.
 
@@ -275,17 +220,6 @@ debes publicarla con otro nombre de paquete y de proyecto (que no contenga esos
 nombres), indicar que es una versión modificada de `orange_gualbe_toolbox` y no
 presentarla como oficial ni como obra del autor.
 
-**Cómo citar.** Cita el add-on con su DOI general de Zenodo,
-[10.5281/zenodo.24144757](https://doi.org/10.5281/zenodo.24144757), que remite siempre a la última versión (cada
-release tiene además su propio DOI en Zenodo). Si usas el add-on en un trabajo
-académico, puedes tomar los metadatos de
-[`CITATION.cff`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CITATION.cff)
-(GitHub ofrece «Cite this repository» con el formato APA o BibTeX), por ejemplo:
-
-> Asencio Cortés, G. (2026). *orange_gualbe_toolbox: utilidades visuales de ciencia
-> de datos para Orange Data Mining* (versión 0.10.1) [Software]. Zenodo.
-> https://doi.org/10.5281/zenodo.24144757
-
 **Componentes de terceros.** El add-on depende de Orange Data Mining (GPL-3.0 o
 posterior, Bioinformatics Laboratory, Universidad de Liubliana), imbalanced-learn
 (MIT), scikit-learn, pandas, NumPy y SciPy (BSD-3-Clause), openpyxl (MIT), xlrd
@@ -297,3 +231,13 @@ y soltar de File Import Pro (de File) y la lectura del nombre de un archivo desc
 (de `Orange.data.io`). Conservan el copyright y la licencia de Orange y los términos
 adicionales no se les aplican; [`NOTICE`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/NOTICE)
 detalla qué ficheros y qué partes son. Los iconos de los widgets son originales.
+
+### Cómo citar
+
+Con su DOI general de Zenodo, que remite siempre a la última versión:
+
+> Asencio Cortés, G. (2026). *orange_gualbe_toolbox: utilidades visuales de ciencia de datos para Orange Data Mining*
+> [Software]. Zenodo. https://doi.org/10.5281/zenodo.24144757
+
+Los metadatos están en [`CITATION.cff`](https://github.com/gualbe/orange_gualbe_toolbox/blob/main/CITATION.cff); GitHub los da
+en formato APA o BibTeX con «Cite this repository». Cada release tiene además su propio DOI en Zenodo.
