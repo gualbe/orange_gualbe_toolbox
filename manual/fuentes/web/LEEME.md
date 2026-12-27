@@ -62,7 +62,8 @@ puede ser también el título de una página, con `_` en lugar de espacios.
    salen como lista; si una no empieza por autores y año, se queda con su etiqueta. Una fórmula
    sangrada sale como código. De un título de apartado «Inglés / Español», queda el español.
 5. Añade los workflows de ejemplo, con su captura y `descarga()`, que ya incluye sus datos.
-6. Pon la llamada al final de `generar.sh`, seguida de `comprobar.py`.
+6. Pon la llamada al final del guion de `manual/fuentes/` que monta el manual, seguida de
+   `comprobar.py`.
 
 No copies textos del manual al adaptador. Ahí solo van la portada y los resúmenes de las
 tarjetas (sin resumen, la tarjeta usa el primer párrafo de la página).
